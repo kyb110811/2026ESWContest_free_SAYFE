@@ -1,0 +1,127 @@
+{
+  "seed": 20261107,
+  "scenes": 500,
+  "calibration_ids": {
+    "FP16": {
+      "CAM1": "429945eee0d34f43a71171e393f05e71",
+      "CAM2": "a5791e29f5464c48a64fb73ef8b714a5"
+    },
+    "FP16_copy": {
+      "CAM1": "9dc8020e69fa48ed8f7cd33f4d2bcc60",
+      "CAM2": "c5157cd617324a56a55cf9e7a3dd5ae6"
+    }
+  },
+  "camera_distribution": {
+    "CAM1": 235,
+    "CAM2": 265
+  },
+  "person_count_distribution": {
+    "1": 159,
+    "2": 172,
+    "3": 169
+  },
+  "truth_rule": "2D Ground distance from excavator center <= 0.25 m",
+  "prediction_rule": "one camera: 23 px expanded excavator bbox touches person bbox",
+  "versions": {
+    "FP16": {
+      "person": {
+        "TP": 338,
+        "FN": 131,
+        "FP": 114,
+        "TN": 427,
+        "total": 1010
+      },
+      "site": {
+        "TP": 260,
+        "FN": 41,
+        "FP": 80,
+        "TN": 119,
+        "total": 500
+      },
+      "by_camera": {
+        "CAM1": {
+          "person": {
+            "TP": 209,
+            "FN": 19,
+            "FP": 47,
+            "TN": 200,
+            "total": 475
+          },
+          "site": {
+            "TP": 143,
+            "FN": 6,
+            "FP": 34,
+            "TN": 52,
+            "total": 235
+          }
+        },
+        "CAM2": {
+          "person": {
+            "TP": 129,
+            "FN": 112,
+            "FP": 67,
+            "TN": 227,
+            "total": 535
+          },
+          "site": {
+            "TP": 117,
+            "FN": 35,
+            "FP": 46,
+            "TN": 67,
+            "total": 265
+          }
+        }
+      }
+    },
+    "FP16_copy": {
+      "person": {
+        "TP": 380,
+        "FN": 89,
+        "FP": 89,
+        "TN": 452,
+        "total": 1010
+      },
+      "site": {
+        "TP": 272,
+        "FN": 29,
+        "FP": 49,
+        "TN": 150,
+        "total": 500
+      },
+      "by_camera": {
+        "CAM1": {
+          "person": {
+            "TP": 158,
+            "FN": 70,
+            "FP": 51,
+            "TN": 196,
+            "total": 475
+          },
+          "site": {
+            "TP": 127,
+            "FN": 22,
+            "FP": 20,
+            "TN": 66,
+            "total": 235
+          }
+        },
+        "CAM2": {
+          "person": {
+            "TP": 222,
+            "FN": 19,
+            "FP": 38,
+            "TN": 256,
+            "total": 535
+          },
+          "site": {
+            "TP": 145,
+            "FN": 7,
+            "FP": 29,
+            "TN": 84,
+            "total": 265
+          }
+        }
+      }
+    }
+  }
+}

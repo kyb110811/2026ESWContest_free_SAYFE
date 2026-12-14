@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAYFE</title>
+  <link rel="stylesheet" href="/static/zones.css">
+  <link rel="stylesheet" href="/static/zones_expanded.css?v=11">
+  <script src="/static/zones_expanded.js?v=10" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><b>SAY<span>FE</span></b><span class="tagline">모두의 안전을, 각자의 언어로.</span></div>
+  </header>
+  <main>
+    <section class="zone-grid" id="zones" data-collapsed-zone="" aria-label="구역별 관측">
+      <article class="zone" data-zone="A"><div class="zone-head"><h2>208동</h2><span class="zone-state" role="status" aria-live="polite">확인 중</span></div>
+        <div class="zone-content" id="zone-a-content"><div class="video-grid"><figure class="video-card"><img src="/video/CAM1" alt="CAM1 실시간 영상"><figcaption><b>CAM1</b><span class="camera-stats"><span>사람 <strong id="people-CAM1">—</strong>명</span><span>추론 <strong id="fps-CAM1">—</strong> FPS</span></span></figcaption></figure>
+          <figure class="video-card"><img src="/video/CAM2" alt="CAM2 실시간 영상"><figcaption><b>CAM2</b><span class="camera-stats"><span>사람 <strong id="people-CAM2">—</strong>명</span><span>추론 <strong id="fps-CAM2">—</strong> FPS</span></span></figcaption></figure></div></div>
+        <div class="zone-footer"><button id="toggle-zone-a" class="zone-toggle" type="button" aria-controls="zone-a-content" aria-expanded="true" aria-label="208동 접기" title="208동 접기">▾</button></div>
+      </article>
+      <article class="zone" id="zone-b" data-zone="B"><div class="zone-head"><h2>104동</h2><span class="zone-state" role="status" aria-live="polite">확인 중</span></div>
+        <div class="zone-content" id="zone-b-content"><div class="video-grid"><figure class="video-card"><img src="/video/CAM3" alt="CAM3 실시간 영상"><figcaption><b>CAM3</b><span class="camera-stats"><span>영상 <strong id="fps-CAM3">—</strong> FPS</span></span></figcaption></figure></div>
+          <p class="video-message" id="camera3-message"></p></div>
+        <div class="zone-footer"><button id="toggle-zone-b" class="zone-toggle" type="button" aria-controls="zone-b-content" aria-expanded="true" aria-label="104동 접기" title="104동 접기">▾</button></div>
+      </article>
+    </section>
+  </main>
+  <footer class="bottom-bar">
+    <div class="reset-controls">
+      <label class="reset-confirm"><input id="reset-confirm" type="checkbox" disabled> 작업자 이탈을 직접 확인했습니다</label>
+      <button id="reset-button" type="button" disabled aria-describedby="reset-reason">관리자 RESET</button>
+      <span id="reset-reason" role="status">위험 이력 확인 중</span>
+    </div>
+  </footer>
+</body>
+</html>

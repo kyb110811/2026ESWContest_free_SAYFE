@@ -86,7 +86,7 @@ sender's sampling interval and receiver UI publication interval.
 Run with the existing environment, without launching `main.py`:
 
 ```bash
-/home/hansungelec/venvs/sayfe_vision/bin/python -s -B -m unittest discover -s tests -v
+/home/user/venvs/sayfe_vision/bin/python -s -B -m unittest discover -s tests -v
 ```
 
 The new tests substitute every TCP connection and use fake cameras, detector and

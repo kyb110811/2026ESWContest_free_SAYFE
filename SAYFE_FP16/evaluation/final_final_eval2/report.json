@@ -1,0 +1,173 @@
+{
+  "seed": 20261108,
+  "world_scenes": 1000,
+  "evaluations_per_version": 3000,
+  "coverage_rule": "every person visible in CAM1 or CAM2",
+  "candidates_considered": 1243,
+  "scenes_rejected_for_no_camera_visibility": 243,
+  "people_per_scene": {
+    "1": 403,
+    "2": 293,
+    "3": 304
+  },
+  "visibility": {
+    "both": 1102,
+    "CAM1": 424,
+    "CAM2": 375,
+    "none": 0
+  },
+  "hidden_camera_observations_by_blocker": {
+    "excavator": 787,
+    "person": 125
+  },
+  "occlusion_threshold_fraction": 0.55,
+  "truth": "Ground XY inside excavator footprint rectangle: +/-0.11 m X, +/-0.07 m Y",
+  "risk_box_offset_px": 35,
+  "copy_ground_clearance_radius_m": 0.25,
+  "shared_board_calibration_ids": {
+    "CAM1": "9dc8020e69fa48ed8f7cd33f4d2bcc60",
+    "CAM2": "c5157cd617324a56a55cf9e7a3dd5ae6"
+  },
+  "calibration_ids": {
+    "FP16": {
+      "CAM1": "429945eee0d34f43a71171e393f05e71",
+      "CAM2": "a5791e29f5464c48a64fb73ef8b714a5"
+    },
+    "FP16_copy": {
+      "CAM1": "9dc8020e69fa48ed8f7cd33f4d2bcc60",
+      "CAM2": "c5157cd617324a56a55cf9e7a3dd5ae6"
+    }
+  },
+  "identity_merge_scenes": {
+    "FP16": 121,
+    "FP16_copy": 35
+  },
+  "results": {
+    "dual": {
+      "FP16": {
+        "person": {
+          "TP": 639,
+          "FN": 10,
+          "FP": 689,
+          "TN": 563,
+          "total": 1901,
+          "recall": 0.9845916795069337,
+          "specificity": 0.4496805111821086
+        },
+        "site": {
+          "TP": 506,
+          "FN": 2,
+          "FP": 363,
+          "TN": 129,
+          "total": 1000,
+          "recall": 0.9960629921259843,
+          "specificity": 0.2621951219512195
+        }
+      },
+      "FP16_copy": {
+        "person": {
+          "TP": 649,
+          "FN": 0,
+          "FP": 341,
+          "TN": 911,
+          "total": 1901,
+          "recall": 1.0,
+          "specificity": 0.7276357827476039
+        },
+        "site": {
+          "TP": 508,
+          "FN": 0,
+          "FP": 216,
+          "TN": 276,
+          "total": 1000,
+          "recall": 1.0,
+          "specificity": 0.5609756097560976
+        }
+      }
+    },
+    "CAM1": {
+      "FP16": {
+        "person": {
+          "TP": 408,
+          "FN": 241,
+          "FP": 454,
+          "TN": 798,
+          "total": 1901,
+          "recall": 0.6286594761171033,
+          "specificity": 0.6373801916932907
+        },
+        "site": {
+          "TP": 420,
+          "FN": 88,
+          "FP": 259,
+          "TN": 233,
+          "total": 1000,
+          "recall": 0.8267716535433071,
+          "specificity": 0.4735772357723577
+        }
+      },
+      "FP16_copy": {
+        "person": {
+          "TP": 408,
+          "FN": 241,
+          "FP": 454,
+          "TN": 798,
+          "total": 1901,
+          "recall": 0.6286594761171033,
+          "specificity": 0.6373801916932907
+        },
+        "site": {
+          "TP": 420,
+          "FN": 88,
+          "FP": 259,
+          "TN": 233,
+          "total": 1000,
+          "recall": 0.8267716535433071,
+          "specificity": 0.4735772357723577
+        }
+      }
+    },
+    "CAM2": {
+      "FP16": {
+        "person": {
+          "TP": 447,
+          "FN": 202,
+          "FP": 580,
+          "TN": 672,
+          "total": 1901,
+          "recall": 0.6887519260400616,
+          "specificity": 0.536741214057508
+        },
+        "site": {
+          "TP": 428,
+          "FN": 80,
+          "FP": 319,
+          "TN": 173,
+          "total": 1000,
+          "recall": 0.84251968503937,
+          "specificity": 0.3516260162601626
+        }
+      },
+      "FP16_copy": {
+        "person": {
+          "TP": 447,
+          "FN": 202,
+          "FP": 580,
+          "TN": 672,
+          "total": 1901,
+          "recall": 0.6887519260400616,
+          "specificity": 0.536741214057508
+        },
+        "site": {
+          "TP": 428,
+          "FN": 80,
+          "FP": 319,
+          "TN": 173,
+          "total": 1000,
+          "recall": 0.84251968503937,
+          "specificity": 0.3516260162601626
+        }
+      }
+    }
+  }
+}

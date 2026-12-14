@@ -7,14 +7,15 @@ from pathlib import Path
 import threading
 import time
 import uuid
+from zone_settings import ZoneSettings
 
 import numpy as np
 
 
 EXPLOSION_RELATED_LABELS = (
     'Explosion', 'Artillery fire', 'Bang', 'Boom', 'Burst, pop',
-    'Eruption', 'Firecracker', 'Fireworks', 'Fusillade',
-    'Gunshot, gunfire', 'Sonic boom',
+    'Cap gun', 'Eruption', 'Firecracker', 'Fireworks', 'Fusillade',
+    'Gunshot, gunfire', 'Machine gun', 'Smash, crash', 'Sonic boom',
 )
 
 
@@ -74,18 +75,26 @@ class EventDetector:
                                          if label in EXPLOSION_RELATED_LABELS]
         self.active,self.last_hit,self.last_event = set(),{},{}
 
-    def update(self, scores, now, camera_id):
+    def adjusted_scores(self, scores):
         scores = np.asarray(scores,dtype=float)
         if scores.shape!=(len(self.labels),) or not np.isfinite(scores).all() or (scores<0).any() or (scores>1).any():
             raise ValueError('Invalid model probabilities')
-        effective_scores = scores.copy()
-        effective_scores[self.explosion_index] = min(1., float(scores[self.explosion_source_indices].sum()))
-        # Rank the combined Explosion against other sounds once, without
-        # letting its contributing classes compete with the combined score.
-        ranking = effective_scores.copy()
+        adjusted = scores.copy()
+        adjusted[self.explosion_index] = min(1., float(scores[self.explosion_source_indices].sum()))
+        return adjusted
+
+    def ranking_scores(self, adjusted_scores):
+        ranking = adjusted_scores.copy()
         for i in self.explosion_source_indices:
             if i != self.explosion_index:
                 ranking[i] = 0.
+        return ranking
+
+    def update(self, scores, now, camera_id):
+        effective_scores = self.adjusted_scores(scores)
+        # Rank the combined Explosion against other sounds once, without
+        # letting its contributing classes compete with the combined score.
+        ranking = self.ranking_scores(effective_scores)
         top = int(np.argmax(ranking))
         events = []
         for i in self.indices:
@@ -141,6 +150,7 @@ class Journal:
 class AudioState:
     def __init__(self, config, journal=None):
         self.config,self.journal = config,journal
+        self.zone_settings = ZoneSettings()
         self.lock = threading.RLock()
         self.run_id = uuid.uuid4().hex
         self.running = True
@@ -153,6 +163,8 @@ class AudioState:
                                'inference_count':0,'input_resets':0} for c in config['cameras']}
 
     def event(self, kind, **fields):
+        if kind in ('audio_danger_started', 'audio_danger_ended'):
+            fields['zone'] = self.zone_settings.snapshot().get(fields.get('camera_id'))
         row = dict(kind=kind,event_id=uuid.uuid4().hex,run_id=self.run_id,
                    time=datetime.now(timezone.utc).isoformat(),**fields)
         with self.lock:

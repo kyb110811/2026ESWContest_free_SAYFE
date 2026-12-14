@@ -1,0 +1,170 @@
+{
+  "seed": 20261108,
+  "world_scenes": 1000,
+  "evaluations_per_version": 3000,
+  "people_per_scene": {
+    "1": 376,
+    "2": 319,
+    "3": 305
+  },
+  "visibility": {
+    "both": 1044,
+    "CAM1": 383,
+    "CAM2": 312,
+    "none": 190
+  },
+  "hidden_camera_observations_by_blocker": {
+    "excavator": 1057,
+    "person": 162
+  },
+  "occlusion_threshold_fraction": 0.55,
+  "truth": "Ground XY inside excavator footprint rectangle: +/-0.11 m X, +/-0.07 m Y",
+  "risk_box_offset_px": 35,
+  "copy_ground_clearance_radius_m": 0.25,
+  "shared_board_calibration_ids": {
+    "CAM1": "9dc8020e69fa48ed8f7cd33f4d2bcc60",
+    "CAM2": "c5157cd617324a56a55cf9e7a3dd5ae6"
+  },
+  "calibration_ids": {
+    "FP16": {
+      "CAM1": "429945eee0d34f43a71171e393f05e71",
+      "CAM2": "a5791e29f5464c48a64fb73ef8b714a5"
+    },
+    "FP16_copy": {
+      "CAM1": "9dc8020e69fa48ed8f7cd33f4d2bcc60",
+      "CAM2": "c5157cd617324a56a55cf9e7a3dd5ae6"
+    }
+  },
+  "identity_merge_scenes": {
+    "FP16": 89,
+    "FP16_copy": 27
+  },
+  "results": {
+    "dual": {
+      "FP16": {
+        "person": {
+          "TP": 612,
+          "FN": 193,
+          "FP": 604,
+          "TN": 520,
+          "total": 1929,
+          "recall": 0.760248447204969,
+          "specificity": 0.4626334519572954
+        },
+        "site": {
+          "TP": 536,
+          "FN": 60,
+          "FP": 299,
+          "TN": 105,
+          "total": 1000,
+          "recall": 0.8993288590604027,
+          "specificity": 0.2599009900990099
+        }
+      },
+      "FP16_copy": {
+        "person": {
+          "TP": 620,
+          "FN": 185,
+          "FP": 299,
+          "TN": 825,
+          "total": 1929,
+          "recall": 0.7701863354037267,
+          "specificity": 0.7339857651245552
+        },
+        "site": {
+          "TP": 523,
+          "FN": 73,
+          "FP": 175,
+          "TN": 229,
+          "total": 1000,
+          "recall": 0.87751677852349,
+          "specificity": 0.5668316831683168
+        }
+      }
+    },
+    "CAM1": {
+      "FP16": {
+        "person": {
+          "TP": 428,
+          "FN": 377,
+          "FP": 402,
+          "TN": 722,
+          "total": 1929,
+          "recall": 0.5316770186335403,
+          "specificity": 0.6423487544483986
+        },
+        "site": {
+          "TP": 455,
+          "FN": 141,
+          "FP": 215,
+          "TN": 189,
+          "total": 1000,
+          "recall": 0.7634228187919463,
+          "specificity": 0.46782178217821785
+        }
+      },
+      "FP16_copy": {
+        "person": {
+          "TP": 428,
+          "FN": 377,
+          "FP": 402,
+          "TN": 722,
+          "total": 1929,
+          "recall": 0.5316770186335403,
+          "specificity": 0.6423487544483986
+        },
+        "site": {
+          "TP": 455,
+          "FN": 141,
+          "FP": 215,
+          "TN": 189,
+          "total": 1000,
+          "recall": 0.7634228187919463,
+          "specificity": 0.46782178217821785
+        }
+      }
+    },
+    "CAM2": {
+      "FP16": {
+        "person": {
+          "TP": 437,
+          "FN": 368,
+          "FP": 518,
+          "TN": 606,
+          "total": 1929,
+          "recall": 0.5428571428571428,
+          "specificity": 0.5391459074733096
+        },
+        "site": {
+          "TP": 452,
+          "FN": 144,
+          "FP": 259,
+          "TN": 145,
+          "total": 1000,
+          "recall": 0.7583892617449665,
+          "specificity": 0.3589108910891089
+        }
+      },
+      "FP16_copy": {
+        "person": {
+          "TP": 437,
+          "FN": 368,
+          "FP": 518,
+          "TN": 606,
+          "total": 1929,
+          "recall": 0.5428571428571428,
+          "specificity": 0.5391459074733096
+        },
+        "site": {
+          "TP": 452,
+          "FN": 144,
+          "FP": 259,
+          "TN": 145,
+          "total": 1000,
+          "recall": 0.7583892617449665,
+          "specificity": 0.3589108910891089
+        }
+      }
+    }
+  }
+}

@@ -62,6 +62,10 @@ function render(snapshot) {
     }
     if (!result) hazards.append(document.createTextNode('최신 입력 판정 없음'));
     for (const item of result?.top || []) top.append(scoreRow(item.label,item.score));
+    const explosion=(result?.hazards || []).find(item=>item.label==='Explosion');
+    if (explosion && !(result?.top || []).some(item=>item.label==='Explosion')) {
+      top.append(scoreRow('Explosion · 보정 점수',explosion.score,explosion.active));
+    }
     card.querySelector('.hazards').replaceChildren(hazards);
     card.querySelector('.top').replaceChildren(top);
     renderAll(card,camera);

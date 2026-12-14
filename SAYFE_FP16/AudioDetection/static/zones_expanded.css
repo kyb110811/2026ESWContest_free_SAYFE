@@ -1,0 +1,53 @@
+html,body{height:100%}
+body{background:#eef2f7;font-size:32px;overflow:hidden}
+.masthead{height:82px;min-height:82px;padding:0 clamp(12px,1.4vw,28px)}
+.brand b{font-size:56px}
+.brand .tagline{font-size:24px;font-weight:600;letter-spacing:0;color:#66758e}
+.zone-toggle{flex:none;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:0;background:transparent;color:#233b5a;padding:0;font-family:inherit;font-size:20px;font-weight:700;line-height:1;cursor:pointer}
+.zone-toggle:hover{color:#315e9b}
+.zone-toggle:focus-visible{outline:4px solid #315e9b;outline-offset:3px}
+main{max-width:none;height:calc(100svh - 164px);min-height:0;padding:8px clamp(10px,1.2vw,24px) 10px}
+.bottom-bar{height:82px;min-height:82px;background:#fff;border-top:1px solid #dce3ee}
+.bottom-bar{display:flex;align-items:center;justify-content:flex-end;padding:8px clamp(10px,1.2vw,24px)}
+.reset-controls{display:flex;align-items:center;justify-content:flex-end;gap:14px;min-width:0}
+.reset-confirm{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;white-space:nowrap;cursor:pointer}
+.reset-confirm input{width:22px;height:22px;margin:0;accent-color:#276a50;cursor:pointer}
+.reset-confirm input:disabled{cursor:not-allowed}
+#reset-button{border:0;border-radius:8px;padding:11px 18px;background:#b8323e;color:#fff;font-family:inherit;font-size:18px;font-weight:800;white-space:nowrap;cursor:pointer}
+#reset-button:disabled{background:#d9e0e9;color:#718198;cursor:not-allowed}
+#reset-button:focus-visible,.reset-confirm input:focus-visible{outline:3px solid #7199cf;outline-offset:3px}
+#reset-reason{max-width:210px;color:#62738b;font-size:13px;line-height:1.3}
+.zone-grid{position:relative;height:100%;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;align-items:stretch}
+.zone[data-zone="B"]{order:-1}
+.zone-grid:not([data-collapsed-zone=""]){grid-template-columns:minmax(0,1fr)}
+.zone-grid[data-collapsed-zone="B"] .zone[data-zone="A"] .zone-head h2,.zone-grid[data-collapsed-zone="A"] .zone[data-zone="B"] .zone-head h2{display:none}
+.zone-grid[data-collapsed-zone="B"] .zone[data-zone="A"] .zone-head,.zone-grid[data-collapsed-zone="A"] .zone[data-zone="B"] .zone-head{justify-content:flex-start}
+.zone-grid[data-collapsed-zone="B"] .zone[data-zone="B"]{position:absolute;z-index:2;bottom:10px;right:52px;width:auto;height:auto;border:0;background:transparent;box-shadow:none;overflow:visible}
+.zone-grid[data-collapsed-zone="A"] .zone[data-zone="A"]{position:absolute;z-index:2;bottom:10px;right:10px;width:auto;height:auto;border:0;background:transparent;box-shadow:none;overflow:visible}
+.zone-grid[data-collapsed-zone="B"] .zone[data-zone="B"] .zone-head,.zone-grid[data-collapsed-zone="A"] .zone[data-zone="A"] .zone-head,.zone-grid[data-collapsed-zone="B"] .zone[data-zone="B"] .zone-content,.zone-grid[data-collapsed-zone="A"] .zone[data-zone="A"] .zone-content{display:none}
+.zone-grid[data-collapsed-zone="B"] .zone[data-zone="B"] .zone-footer,.zone-grid[data-collapsed-zone="A"] .zone[data-zone="A"] .zone-footer{position:static}
+.zone-grid[data-collapsed-zone="B"] .zone[data-zone="B"][data-state=DANGER] .zone-toggle,.zone-grid[data-collapsed-zone="A"] .zone[data-zone="A"][data-state=DANGER] .zone-toggle{color:#c93040}
+.zone{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;border-width:2px}
+.zone[data-state=DANGER]{border:5px solid #cf2638;box-shadow:0 0 0 3px #cf263826,0 8px 28px #9e293226}
+.zone-head{flex:none;min-height:78px;padding:8px 14px;flex-wrap:wrap}
+.zone-head h2{font-size:48px}
+.zone-state{max-width:100%;margin-left:auto;font-size:32px;line-height:1.2;padding:8px 12px;white-space:normal;text-align:left}
+.zone[data-state=DANGER] .zone-state{background:#c93040;color:#fff}
+.video-grid{flex:1 1 auto;min-height:0;grid-auto-rows:minmax(0,1fr);gap:8px;padding:8px}
+.video-grid.is-single{grid-template-columns:minmax(0,1fr)}
+.zone-content{display:flex;flex:1 1 auto;flex-direction:column;min-height:0}
+.zone-footer{position:absolute;z-index:1;right:10px;bottom:10px;display:flex;justify-content:flex-end;padding:0}
+.zone-grid[data-collapsed-zone="A"] .zone[data-zone="B"] .zone-footer{right:52px}
+.zone .video-card:last-child figcaption{padding-right:52px}
+.zone-grid[data-collapsed-zone="B"] .zone[data-zone="A"] .video-card:last-child figcaption,.zone-grid[data-collapsed-zone="A"] .zone[data-zone="B"] .video-card:last-child figcaption{padding-right:100px}
+.video-card{display:flex;flex-direction:column;min-width:0;min-height:0;background:#fff;border:1px solid #d8e1ee}
+.video-card img{display:block;flex:1 1 0;min-height:0;width:100%;height:0;aspect-ratio:auto;object-fit:contain;background:#fff}
+.video-card figcaption{display:block;flex:none;min-height:90px;background:#fff;color:#18253c;padding:8px 14px;font-size:34px}
+.video-card figcaption b{font-size:36px}
+.video-card figcaption .camera-stats{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;margin-top:4px;color:#68798e;font-size:28px;white-space:nowrap}
+.video-card figcaption .camera-stats span{color:#68798e}
+.video-card figcaption .camera-stats strong{color:#18253c;font-size:32px;font-variant-numeric:tabular-nums}
+.video-message{margin:0 12px 10px;font-size:26px}
+@media(max-width:760px){body{overflow:auto}main{height:auto;min-height:calc(100svh - 164px)}.zone-grid{height:auto;grid-template-columns:1fr}.zone{height:auto}.video-grid{min-height:300px}.video-card img{flex:none;height:auto;aspect-ratio:4/3}.zone-grid[data-collapsed-zone="B"] .zone[data-zone="B"]{bottom:6px;right:52px}.zone-grid[data-collapsed-zone="A"] .zone[data-zone="A"]{bottom:6px;right:6px}.brand .tagline{font-size:18px}}
+@media(max-width:580px){.masthead{height:auto;min-height:82px}.brand{flex-wrap:wrap;gap:2px 12px}.brand b{font-size:48px}.brand .tagline{font-size:16px}.zone-grid .video-grid{grid-template-columns:1fr}.zone-head{padding:12px}.zone-head h2{font-size:40px}.zone-state{font-size:28px}}
+@media(max-width:700px){.bottom-bar{height:auto;min-height:82px}.reset-controls{flex-wrap:wrap}.reset-confirm{font-size:14px}#reset-button{font-size:14px;padding:9px 12px}#reset-reason{max-width:none;width:100%;text-align:right}}

@@ -1,12 +1,13 @@
 """Three-camera, two-zone display backed by the existing audio and vision states."""
+from collections import deque
 from pathlib import Path
 import threading
 import time
 
-from flask import Flask, Response, jsonify, render_template
+from flask import Flask, Response, jsonify, render_template, request
 
 
-ZONES = {'CAM1': 'A', 'CAM2': 'A', 'CAM3': 'B'}
+CAMERAS = {'CAM1', 'CAM2', 'CAM3'}
 
 
 def sound_kind(label):
@@ -17,14 +18,17 @@ def sound_kind(label):
 
 def zone_snapshot(audio_state, camera3=None):
     snapshot = audio_state.snapshot()
+    assignments = audio_state.zone_settings.snapshot()
     cameras = []
     zones = {name: {'id': name, 'state': 'UNKNOWN', 'sounds': [], 'hazards': [],
                     'microphones': []} for name in ('A', 'B')}
     for camera in snapshot['cameras']:
-        row = {'id': camera['id'], 'name': camera['name'], 'zone': ZONES.get(camera['id']),
+        row = {'id': camera['id'], 'name': camera['name'], 'zone': assignments.get(camera['id']),
                'state': camera['state'], 'capture_status': camera['capture_status'],
                'error': camera['error'], 'result_age_seconds': camera['result_age_seconds'],
-               'top': camera['result']['top'][:5] if camera['result'] else []}
+               'top': camera['result']['top'][:5] if camera['result'] else [],
+               'explosion': next((item for item in camera['result']['hazards']
+                                  if item['label'] == 'Explosion'), None) if camera['result'] else None}
         cameras.append(row)
         zone = zones.get(row['zone'])
         if zone is None:
@@ -47,7 +51,7 @@ def zone_snapshot(audio_state, camera3=None):
     for event in reversed(snapshot['events']):
         if event['kind'] not in {'audio_danger_started', 'audio_danger_ended'}:
             continue
-        zone = ZONES.get(event.get('camera_id'))
+        zone = event.get('zone')
         kind = sound_kind(event.get('label', ''))
         if zone and kind:
             events.append({'time': event['time'], 'event_id': event['event_id'],
@@ -68,6 +72,7 @@ class Camera3Video:
         self.frame = None
         self.sequence = 0
         self.last_frame = None
+        self.frame_times = deque(maxlen=30)
         self.error = None
         self.source = None
         self.thread = None
@@ -98,6 +103,8 @@ class Camera3Video:
                 if not capture.isOpened():
                     self.error = f'CAM3 영상 열기 실패: {source}'
                 else:
+                    with self.changed:
+                        self.frame_times.clear()
                     capture.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG'))
                     capture.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
                     capture.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
@@ -114,6 +121,7 @@ class Camera3Video:
                                 self.frame = jpg.tobytes()
                                 self.sequence += 1
                                 self.last_frame = time.monotonic()
+                                self.frame_times.append(self.last_frame)
                                 self.error = None
                                 self.changed.notify_all()
             finally:
@@ -121,9 +129,14 @@ class Camera3Video:
             self.stop_event.wait(2)
 
     def status(self):
-        age = None if self.last_frame is None else time.monotonic() - self.last_frame
-        return {'state': 'LIVE' if age is not None and age < 3 else 'UNKNOWN',
-                'error': self.error, 'source': self.source}
+        with self.changed:
+            age = None if self.last_frame is None else time.monotonic() - self.last_frame
+            live = age is not None and age < 3
+            fps = ((len(self.frame_times) - 1) / (self.frame_times[-1] - self.frame_times[0])
+                   if live and len(self.frame_times) >= 2 and self.frame_times[-1] > self.frame_times[0]
+                   else None)
+            return {'state': 'LIVE' if live else 'UNKNOWN', 'fps': round(fps, 1) if fps is not None else None,
+                    'error': self.error, 'source': self.source}
 
     def stop(self):
         self.stop_event.set()
@@ -133,22 +146,62 @@ class Camera3Video:
             self.thread.join(timeout=3)
 
 
-def make_app(audio_state, vision_state, camera3):
+def vision_summary(vision_state):
+    snapshot = vision_state.snapshot()
+    active = bool(snapshot.get('running') and snapshot.get('inference_alive')
+                  and not snapshot.get('pipeline_error'))
+    cameras = []
+    for camera in snapshot.get('cameras', []):
+        valid = active and camera.get('observation_valid') and camera.get('health') == 'OBSERVING'
+        persons = ((camera.get('result') or {}).get('risk_assessment') or {}).get('persons')
+        cameras.append({'id': camera['id'], 'person_count': len(persons) if valid and isinstance(persons, list) else None,
+                        'inference_fps': camera.get('inference_fps') if valid else None})
+    risk = snapshot.get('risk') if active or snapshot.get('risk') == 'DANGER' else 'UNKNOWN'
+    return {'risk': risk,
+            'excavator_danger': risk == 'DANGER',
+            'excavator_zone': snapshot.get('risk_zone') or (snapshot.get('zones') or {}).get('excavator'),
+            'site_state': snapshot.get('site_state'),
+            'hazard_latched': snapshot.get('hazard_latched'),
+            'episode_id': snapshot.get('episode_id'),
+            'reset_allowed': snapshot.get('reset_allowed'),
+            'reset_block_reason': snapshot.get('reset_block_reason'),
+            'admin_reset_status': snapshot.get('admin_reset_status'),
+            'total_inference_fps': snapshot.get('total_inference_fps') if active else None,
+            'cameras': cameras}
+
+
+def make_app(audio_state, vision_state, camera3, expanded=False):
     app = Flask(__name__, template_folder='templates', static_folder='static')
 
     @app.get('/')
     def index():
-        return render_template('zones.html')
+        return render_template('zones_expanded.html' if expanded else 'zones.html')
 
     @app.get('/api/status')
     def status():
-        response = jsonify(zone_snapshot(audio_state, camera3))
+        data = zone_snapshot(audio_state, camera3)
+        if expanded:
+            data['vision'] = vision_summary(vision_state)
+        response = jsonify(data)
         response.headers['Cache-Control'] = 'no-store'
         return response
 
+    if expanded:
+        @app.post('/api/admin/reset')
+        def reset_hazard():
+            body = request.get_json(silent=True)
+            if (not isinstance(body, dict) or set(body) != {'episode_id', 'confirm_all_workers_safe'}
+                    or not isinstance(body['episode_id'], str) or not body['episode_id']
+                    or body['confirm_all_workers_safe'] is not True):
+                return jsonify(error='현재 위험 이력과 모든 작업자의 이탈 확인이 필요합니다.'), 400
+            try:
+                return jsonify(vision_state.reset_hazard(body['episode_id'], True))
+            except ValueError as exc:
+                return jsonify(error=str(exc)), 409
+
     @app.get('/video/<camera_id>')
     def video(camera_id):
-        if camera_id not in ZONES:
+        if camera_id not in CAMERAS:
             return '카메라 없음', 404
 
         def generate():
