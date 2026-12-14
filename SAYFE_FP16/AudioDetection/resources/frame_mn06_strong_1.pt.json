@@ -1,0 +1,6 @@
+{
+  "upstream_commit": "1aa47e482f7e89904cba2338999345025d8b4e36",
+  "sha256": "5b8be0664ee194c0413010ae0c6886560f4fd98a9ca1a0c2825e409dfdf33472",
+  "checkpoint": "frame_mn06_strong_1.pt",
+  "torchaudio_version": "2.8.0"
+}

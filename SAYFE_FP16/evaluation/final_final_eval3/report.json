@@ -1,0 +1,189 @@
+{
+  "seed": 20261108,
+  "world_scenes": 1000,
+  "evaluations_per_version": 3000,
+  "coverage_rule": "every person visible in CAM1 or CAM2",
+  "candidates_considered": 1239,
+  "scenes_rejected_for_no_camera_visibility": 239,
+  "people_per_scene": {
+    "1": 406,
+    "2": 291,
+    "3": 303
+  },
+  "visibility": {
+    "both": 1099,
+    "CAM1": 424,
+    "CAM2": 374,
+    "none": 0
+  },
+  "detection": {
+    "both": 989,
+    "CAM1": 448,
+    "CAM2": 416,
+    "none": 44
+  },
+  "visible_but_missed_by_camera": {
+    "CAM1": 86,
+    "CAM2": 68
+  },
+  "miss_rate_per_visible_camera_observation": 0.05,
+  "miss_seed": 20261108,
+  "camera_near_edges": {
+    "CAM1": "Ground X=0; larger X is farther",
+    "CAM2": "Ground Y=0; larger Y is farther"
+  },
+  "hidden_camera_observations_by_blocker": {
+    "excavator": 784,
+    "person": 122
+  },
+  "occlusion_threshold_fraction": 0.55,
+  "truth": "Ground XY inside excavator footprint rectangle: +/-0.11 m X, +/-0.07 m Y",
+  "risk_box_offset_px": 35,
+  "copy_ground_clearance_radius_m": 0.25,
+  "shared_board_calibration_ids": {
+    "CAM1": "9dc8020e69fa48ed8f7cd33f4d2bcc60",
+    "CAM2": "c5157cd617324a56a55cf9e7a3dd5ae6"
+  },
+  "calibration_ids": {
+    "FP16": {
+      "CAM1": "429945eee0d34f43a71171e393f05e71",
+      "CAM2": "a5791e29f5464c48a64fb73ef8b714a5"
+    },
+    "FP16_copy": {
+      "CAM1": "9dc8020e69fa48ed8f7cd33f4d2bcc60",
+      "CAM2": "c5157cd617324a56a55cf9e7a3dd5ae6"
+    }
+  },
+  "identity_merge_scenes": {
+    "FP16": 109,
+    "FP16_copy": 27
+  },
+  "results": {
+    "dual": {
+      "FP16": {
+        "person": {
+          "TP": 612,
+          "FN": 34,
+          "FP": 676,
+          "TN": 575,
+          "total": 1897,
+          "recall": 0.9473684210526315,
+          "specificity": 0.4596322941646683
+        },
+        "site": {
+          "TP": 498,
+          "FN": 11,
+          "FP": 360,
+          "TN": 131,
+          "total": 1000,
+          "recall": 0.9783889980353635,
+          "specificity": 0.2668024439918534
+        }
+      },
+      "FP16_copy": {
+        "person": {
+          "TP": 621,
+          "FN": 25,
+          "FP": 349,
+          "TN": 902,
+          "total": 1897,
+          "recall": 0.9613003095975232,
+          "specificity": 0.7210231814548361
+        },
+        "site": {
+          "TP": 499,
+          "FN": 10,
+          "FP": 221,
+          "TN": 270,
+          "total": 1000,
+          "recall": 0.9803536345776032,
+          "specificity": 0.5498981670061099
+        }
+      }
+    },
+    "CAM1": {
+      "FP16": {
+        "person": {
+          "TP": 384,
+          "FN": 262,
+          "FP": 424,
+          "TN": 827,
+          "total": 1897,
+          "recall": 0.5944272445820433,
+          "specificity": 0.6610711430855316
+        },
+        "site": {
+          "TP": 398,
+          "FN": 111,
+          "FP": 245,
+          "TN": 246,
+          "total": 1000,
+          "recall": 0.7819253438113949,
+          "specificity": 0.5010183299389002
+        }
+      },
+      "FP16_copy": {
+        "person": {
+          "TP": 384,
+          "FN": 262,
+          "FP": 424,
+          "TN": 827,
+          "total": 1897,
+          "recall": 0.5944272445820433,
+          "specificity": 0.6610711430855316
+        },
+        "site": {
+          "TP": 398,
+          "FN": 111,
+          "FP": 245,
+          "TN": 246,
+          "total": 1000,
+          "recall": 0.7819253438113949,
+          "specificity": 0.5010183299389002
+        }
+      }
+    },
+    "CAM2": {
+      "FP16": {
+        "person": {
+          "TP": 422,
+          "FN": 224,
+          "FP": 554,
+          "TN": 697,
+          "total": 1897,
+          "recall": 0.653250773993808,
+          "specificity": 0.5571542765787371
+        },
+        "site": {
+          "TP": 416,
+          "FN": 93,
+          "FP": 307,
+          "TN": 184,
+          "total": 1000,
+          "recall": 0.8172888015717092,
+          "specificity": 0.37474541751527496
+        }
+      },
+      "FP16_copy": {
+        "person": {
+          "TP": 422,
+          "FN": 224,
+          "FP": 554,
+          "TN": 697,
+          "total": 1897,
+          "recall": 0.653250773993808,
+          "specificity": 0.5571542765787371
+        },
+        "site": {
+          "TP": 416,
+          "FN": 93,
+          "FP": 307,
+          "TN": 184,
+          "total": 1000,
+          "recall": 0.8172888015717092,
+          "specificity": 0.37474541751527496
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "seed": 20261105,
+  "scenes": 200,
+  "people_per_scene": 3,
+  "ground_truth": "person ground-point distance <= 0.25 m from excavator ground point",
+  "cam2_missed_scenes": 99,
+  "versions": {
+    "FP16": {
+      "person": {
+        "TP": 259,
+        "FN": 41,
+        "FP": 5,
+        "TN": 295,
+        "total": 600,
+        "recall": 0.8633333333333333,
+        "precision": 0.9810606060606061,
+        "specificity": 0.9833333333333333,
+        "accuracy": 0.9233333333333333
+      },
+      "site": {
+        "TP": 140,
+        "FN": 10,
+        "FP": 3,
+        "TN": 47,
+        "total": 200,
+        "recall": 0.9333333333333333,
+        "precision": 0.9790209790209791,
+        "specificity": 0.94,
+        "accuracy": 0.935
+      },
+      "site_cam2_missed": {
+        "TP": 63,
+        "FN": 6,
+        "FP": 3,
+        "TN": 27,
+        "total": 99,
+        "recall": 0.9130434782608695,
+        "precision": 0.9545454545454546,
+        "specificity": 0.9,
+        "accuracy": 0.9090909090909091
+      },
+      "site_all_visible": {
+        "TP": 77,
+        "FN": 4,
+        "FP": 0,
+        "TN": 20,
+        "total": 101,
+        "recall": 0.9506172839506173,
+        "precision": 1.0,
+        "specificity": 1.0,
+        "accuracy": 0.9603960396039604
+      }
+    },
+    "FP16_copy": {
+      "person": {
+        "TP": 259,
+        "FN": 41,
+        "FP": 3,
+        "TN": 297,
+        "total": 600,
+        "recall": 0.8633333333333333,
+        "precision": 0.9885496183206107,
+        "specificity": 0.99,
+        "accuracy": 0.9266666666666666
+      },
+      "site": {
+        "TP": 140,
+        "FN": 10,
+        "FP": 2,
+        "TN": 48,
+        "total": 200,
+        "recall": 0.9333333333333333,
+        "precision": 0.9859154929577465,
+        "specificity": 0.96,
+        "accuracy": 0.94
+      },
+      "site_cam2_missed": {
+        "TP": 63,
+        "FN": 6,
+        "FP": 2,
+        "TN": 28,
+        "total": 99,
+        "recall": 0.9130434782608695,
+        "precision": 0.9692307692307692,
+        "specificity": 0.9333333333333333,
+        "accuracy": 0.9191919191919192
+      },
+      "site_all_visible": {
+        "TP": 77,
+        "FN": 4,
+        "FP": 0,
+        "TN": 20,
+        "total": 101,
+        "recall": 0.9506172839506173,
+        "precision": 1.0,
+        "specificity": 1.0,
+        "accuracy": 0.9603960396039604
+      }
+    }
+  }
+}

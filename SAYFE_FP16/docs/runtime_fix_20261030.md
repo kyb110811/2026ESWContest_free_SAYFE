@@ -4,7 +4,7 @@
 
 > 이 문서는 21:31 당시의 성능 측정과 이전 표시 정책 기록이다. 이후 요청으로 최종 DANGER를 LATCH로 유지하고, SITE SAFE 확인 후에만 RESET하는 정책으로 변경했다. 현재 동작은 README.md와 INTEGRATION.md를 따른다.
 
-수정 범위는 `/home/hansungelec/SAYFE_yeongjun`이다. 모델·confidence·입력 해상도·카메라 장치는 변경하지 않았다.
+수정 범위는 `/home/user/SAYFE_yeongjun`이다. 모델·confidence·입력 해상도·카메라 장치는 변경하지 않았다.
 
 ## 현재 SAFE인데 최종 DANGER였던 원인과 해결
 

@@ -1,0 +1,7 @@
+.deps/
+.locks/
+resources/*.pt
+vendor/
+runs/
+__pycache__/
+*.pyc

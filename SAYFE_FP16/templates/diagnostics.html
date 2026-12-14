@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>SAYFE · 관리자·개발 모드</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin.css', v=2) }}">
+  <script type="module" src="{{ url_for('static', filename='admin.js', v=2) }}"></script>
+</head>
+<body>
+<main class="dashboard admin">
+  <header>
+    <div class="brand-row">
+      <a class="wordmark" href="/" aria-label="SAYFE 메인 관제">SAY<span>FE</span></a>
+      <p class="tagline">관리자·개발 모드</p>
+      <a class="diagnostics-link" href="/">← 메인 관제 화면</a>
+    </div>
+    <div class="admin-toolbar">
+      <span class="state-tag" id="admin-risk" data-tone="warning">연결 대기</span>
+      <span id="admin-update" class="subtle">상태 갱신 대기</span>
+      <span class="subtle">개발 모드 · 인증 없이 사용</span>
+      <button id="admin-refresh" type="button">목록 새로고침</button>
+    </div>
+    <p class="notice" id="admin-notice" role="status">BLE 상태 확인 중 · 최종 위험은 현재 SITE를 따르며 RESET은 관리자가 실행합니다.</p>
+    <div class="reset-row">
+      <label class="reset-confirm"><input id="admin-reset-confirm" type="checkbox"> 작업자 이탈을 직접 확인했습니다</label>
+      <button id="admin-hazard-reset" type="button" disabled aria-describedby="admin-reset-reason">관리자 RESET</button>
+      <p id="admin-reset-reason" role="status">위험 이력 확인 중</p>
+    </div>
+  </header>
+
+  <div class="admin-grid">
+    <section class="card zone-settings-card" aria-labelledby="zone-settings-title">
+      <div class="card-heading"><h2 id="zone-settings-title">이벤트 구역 설정</h2></div>
+      <div class="card-body">
+        <form id="zone-settings-form" class="zone-settings-form">
+          <label>굴착기 위험<select name="excavator"><option value="A">208동</option><option value="B">104동</option></select></label>
+          <label>CAM1 폭발음<select name="CAM1"><option value="A">208동</option><option value="B">104동</option></select></label>
+          <label>CAM2 폭발음<select name="CAM2"><option value="A">208동</option><option value="B">104동</option></select></label>
+          <label>CAM3 폭발음<select name="CAM3"><option value="A">208동</option><option value="B">104동</option></select></label>
+          <button class="primary" type="submit">구역 저장</button>
+        </form>
+        <p class="hint">저장 후 새로 발생하는 위험·폭발음 이벤트부터 적용됩니다. 굴착기 이벤트는 최종 위험이 시작될 때 선택한 구역을 유지합니다.</p>
+        <p id="zone-settings-message" class="action-status" role="status">구역 설정 불러오는 중</p>
+      </div>
+    </section>
+    <section class="card calibration-card" aria-labelledby="cal-title">
+      <div class="card-heading"><h2 id="cal-title">카메라 Calibration</h2><span id="cal-status" class="state-tag" data-tone="warning">상태 대기</span></div>
+      <div class="card-body">
+        <div class="cal-actions">
+          <label>카메라<select id="calcam">{% for camera in cameras %}<option value="{{ camera.id }}">{{ camera.id }} · {{ camera.name }}</option>{% endfor %}</select></label>
+          <button id="cal-freeze" type="button">프레임 고정</button>
+          <button id="cal-reload" type="button">저장값 불러오기</button>
+          <button id="cal-reset" type="button">보정 재설정</button>
+        </div>
+        <p class="hint">같은 물리적 꼭짓점을 D → C → B → A 순서로 선택합니다. D=(0,0), C=(0.84,0), B=(0.84,0.60), A=(0,0.60)m</p>
+        <div class="cal-video-grid">
+          <div class="cal-video-tile">
+            <h3 id="cal-selected-title">선택 카메라</h3>
+            <div class="cal-viewport">
+              <img id="cal-live" alt="선택 카메라 최근 영상" class="stale">
+              <canvas id="calcanvas" hidden aria-label="고정 영상에서 D C B A 꼭짓점 선택"></canvas>
+              <span id="cal-feed-label" class="feed-label">최신 관측 확인 대기</span>
+            </div>
+          </div>
+          <div class="cal-video-tile" id="cal-other-tile">
+            <h3 id="cal-other-title">다른 카메라</h3>
+            <div class="cal-viewport">
+              <img id="cal-other-live" alt="다른 카메라 최근 영상" class="stale">
+              <span id="cal-other-feed-label" class="feed-label">최신 관측 확인 대기</span>
+            </div>
+          </div>
+        </div>
+        <div class="cal-actions editor-actions">
+          <button id="cal-undo" type="button" disabled>마지막 점 취소</button>
+          <button id="cal-preview" type="button" disabled>설정 미리보기</button>
+          <button id="cal-save" class="primary" type="button" disabled>보정 저장</button>
+          <button id="cal-close" type="button" disabled>실시간 영상</button>
+        </div>
+        <p id="calmessage" class="action-status" role="status">카메라 이동 후에는 각각 다시 보정해야 합니다.</p>
+        <p id="cal-quality" class="hint">Calibration 품질 평가 대기</p>
+        <p class="hint">READY는 수학적 유효성입니다. 현장 정렬·실제 발 접지는 미검증입니다.</p>
+      </div>
+    </section>
+
+    <section class="card ground-card" aria-labelledby="ground-title">
+      <div class="card-heading"><h2 id="ground-title">Person ID · 굴착기 확장 위험영역</h2><span id="site-state" class="state-tag" data-tone="warning">SITE 대기</span></div>
+      <div class="card-body">
+        <div class="table-scroll" tabindex="0"><table><thead><tr><th>카메라</th><th>작업자 ID</th><th>X (m)</th><th>Y (m)</th><th>카메라 판정</th><th>위치 신뢰 사유</th><th>발 기준점 (px)</th></tr></thead><tbody id="ground-rows"></tbody></table></div>
+        <p class="hint">공통 Ground 좌표의 최근접 거리로 person ID를 추적합니다. 사람 박스가 굴착기 확장 박스와 겹치면 DANGER, 밖이면 SAFE입니다. 미관측 상태는 UNKNOWN으로 표시하며, 양쪽 모두 UNKNOWN인 사람은 결합 상태를 SAFE로 판정하지만 작업자별 표에는 표시하지 않습니다. 두 카메라의 상태는 사람별로 결합하며 위험 이력은 수동 RESET 전까지 유지됩니다.</p>
+        <details><summary>Ground · 사람별 결합 JSON</summary><pre id="ground-json"></pre></details>
+      </div>
+    </section>
+
+    <section class="card mock-card" aria-labelledby="mock-title">
+      <div class="card-heading"><h1 id="mock-title">이벤트 테스트</h1><span class="state-tag" data-tone="warning">MANUAL_TEST · MOCK</span></div>
+      <div class="card-body">
+        <form id="mock-form" class="form-row">
+          <label>이벤트 종류<select id="mock-type" required disabled><option>목록 불러오는 중</option></select></label>
+          <label>전송 대상<select id="mock-target" required disabled><option>목록 불러오는 중</option></select></label>
+          <label>전송 방식<select id="mock-mode"><option value="MOCK">Mock · 내부 수신함</option><option disabled>실제 · 미연결</option></select></label>
+          <button class="primary" id="mock-send" type="submit" disabled>이벤트 발생</button>
+        </form>
+        <p class="hint">테스트 수신함에만 전달합니다. 실제 YOLO 판정·위험 이력·장치 제어에 반영하지 않습니다.</p>
+        <p class="action-status" id="mock-message" role="status">Mock 전송 대기</p>
+        <div class="list-scroll" id="mock-scroll" tabindex="0" aria-label="Mock 전송 결과"><div id="mock-results"><p class="hint">전송 기록 없음</p></div></div>
+        <p class="hint">전송 완료 ≠ 실제 장치 ACK ≠ 제어 적용 · 상세 기록은 실행별 events.jsonl에 저장됩니다.</p>
+      </div>
+    </section>
+
+    <section class="card nodes-card" aria-labelledby="nodes-title">
+      <div class="card-heading"><h2 id="nodes-title">장치 연결 · 성능</h2><span id="admin-total" class="subtle">전체 추론 — FPS</span></div>
+      <div class="card-body">
+        <div class="table-scroll node-scroll"><table><thead><tr><th>장치</th><th>연결 상태</th><th>마지막 정상 확인</th></tr></thead><tbody id="admin-nodes"></tbody></table></div>
+        <div class="table-scroll perf-scroll"><table><thead><tr><th>카메라</th><th>캡처 FPS</th><th>추론 FPS</th><th>추론 ms</th><th>수집→판정 ms</th></tr></thead><tbody id="performance-rows"></tbody></table></div>
+        <p class="action-status" id="scheduler-status">추론 배분 정보 대기</p>
+        <details><summary>추론 배분 상세 · 실행 횟수·갱신 간격</summary><pre id="scheduler-details"></pre></details>
+        <div class="resource-grid"><span>CPU <strong id="resource-cpu">미측정</strong></span><span>GPU <strong id="resource-gpu">미측정</strong></span><span>RAM <strong id="resource-ram">미측정</strong></span></div>
+        <p class="hint" id="resource-time">기존 실행의 자원 표본만 표시합니다.</p>
+        <p class="hint" id="admin-recording">기록 상태 대기</p>
+        <h3>최근 시스템 오류</h3><div class="error-scroll" id="system-errors">확인 대기</div>
+      </div>
+    </section>
+
+    <section class="card observation-card" aria-labelledby="observation-title">
+      <div class="card-heading"><h2 id="observation-title">최근 관측 이벤트</h2><span class="subtle">카메라·위험 관측 · 전송 로그와 별도</span></div>
+      <div class="card-body"><div class="list-scroll" id="observation-scroll" tabindex="0" aria-label="최근 관측 이벤트"><div id="observation-results"><p class="hint">관측 대기</p></div></div></div>
+    </section>
+  </div>
+  <footer class="site-footer"><span id="admin-run">실행 정보 대기</span><span>사람별 상태 결합 · 자동 위험 이력 해제 없음</span></footer>
+</main>
+</body>
+</html>

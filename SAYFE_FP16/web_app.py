@@ -114,6 +114,16 @@ def make_app(state):
             response.headers['Cache-Control'] = 'no-store'
         return response
 
+    @app.post('/api/audio/event')
+    def audio_event():
+        if request.remote_addr not in ('127.0.0.1', '::1'):
+            return jsonify(error='Local audio events only'), 403
+        try:
+            accepted = state.record_audio_event(request.get_json(silent=True))
+        except ValueError as exc:
+            return jsonify(error=str(exc)), 400
+        return jsonify(accepted=accepted)
+
     @app.post('/api/audio/explosion')
     def audio_explosion():
         if request.remote_addr not in ('127.0.0.1', '::1'):
@@ -132,6 +142,17 @@ def make_app(state):
             return jsonify(manual_events.send(request.get_json(silent=True)))
         except ValueError as exc:
             return jsonify(error=str(exc)), 400
+
+    @app.route('/api/admin/zones', methods=['GET', 'POST'])
+    def admin_zones():
+        if request.method == 'GET':
+            return jsonify(state.zone_settings.snapshot())
+        try:
+            return jsonify(state.zone_settings.update(request.get_json(silent=True)))
+        except ValueError as exc:
+            return jsonify(error=str(exc)), 400
+        except OSError as exc:
+            return jsonify(error=f'zone 저장 실패: {exc}'), 500
 
     @app.post('/api/admin/reset')
     def reset_hazard():

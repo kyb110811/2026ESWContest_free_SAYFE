@@ -4,15 +4,12 @@ from queue import Empty, Full, Queue
 import threading
 from urllib.request import Request, urlopen
 
-ZONES = {'CAM1': 'A', 'CAM2': 'A', 'CAM3': 'B'}
-
-
 def audio_event_payload(event):
     if event.get('kind') != 'audio_danger_started':
         return None
-    zone = ZONES.get(event.get('camera_id'))
+    zone = event.get('zone')
     label = event.get('label', '')
-    if not zone or label != 'Explosion':
+    if zone not in ('A', 'B') or label != 'Explosion':
         return None
     return {'event_id': event['event_id'], 'camera_id': event['camera_id'],
             'zone': zone, 'event': f'{zone}_EXPLOSION', 'label': label,
@@ -55,7 +52,7 @@ InProcessExplosionPublisher = InProcessAudioEventPublisher
 
 class ExplosionPublisher:
     def __init__(self, port=5010, timeout=0.5):
-        self.url = f'http://127.0.0.1:{port}/api/audio/explosion'
+        self.url = f'http://127.0.0.1:{port}/api/audio/event'
         self.timeout = timeout
         self.queue = Queue(maxsize=64)
         self.stop_event = threading.Event()
@@ -71,7 +68,7 @@ class ExplosionPublisher:
         self.thread.start()
 
     def submit(self, event):
-        payload = explosion_payload(event)
+        payload = audio_event_payload(event)
         if payload is None:
             return
         try:

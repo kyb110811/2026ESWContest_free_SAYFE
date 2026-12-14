@@ -8,12 +8,15 @@ import time
 from ground import CalibrationStore
 from observations import build_frame_observation
 from risk import RiskEngine
-from tracking import observed_ids
+from zone_settings import ZoneSettings
 
 
 class RuntimeState:
     def __init__(self, config, recorder):
         self.config = config
+        self.zone_settings = ZoneSettings()
+        self._danger_zone_event_id = None
+        self._danger_zone = None
         self.recorder = recorder
         self.lock = threading.RLock()
         self.changed = threading.Condition(self.lock)
@@ -44,14 +47,16 @@ class RuntimeState:
         self.audio_explosion_ids = set()
         self.audio_events = deque(maxlen=40)
         self.audio_event_ids = set()
+        self.heartbeat_danger_notify = None
+        self._last_notified_danger_event_id = None
 
     def record_audio_event(self, payload):
-        from AudioDetection.vision_bridge import ZONES
+        from zone_settings import DEFAULT_ZONES
         if (not isinstance(payload, dict)
                 or set(payload) != {'event_id', 'camera_id', 'zone', 'event', 'label', 'score', 'occurred_at'}
                 or not isinstance(payload['event_id'], str) or not payload['event_id']
-                or payload['camera_id'] not in ZONES
-                or payload['zone'] != ZONES[payload['camera_id']]
+                or payload['camera_id'] not in {k for k in DEFAULT_ZONES if k.startswith('CAM')}
+                or payload['zone'] not in ('A', 'B')
                 or not isinstance(payload['label'], str)
                 or payload['label'] != 'Explosion'
                 or payload['event'] != f"{payload['zone']}_EXPLOSION"
@@ -69,6 +74,8 @@ class RuntimeState:
         if payload['label'] == 'Explosion':
             self.record_audio_explosion({key: payload[key] for key in
                 ('event_id', 'camera_id', 'label', 'score', 'occurred_at')} | {'event': 'Explosion'})
+        if self.heartbeat_danger_notify:
+            self.heartbeat_danger_notify()
         return True
 
     def record_audio_explosion(self, payload):
@@ -94,18 +101,30 @@ class RuntimeState:
         now = time.monotonic_ns()
         with self.lock:
             decision = self.risk_engine.project(self._risk_views(now), now)
+            self._capture_danger_zone(decision['danger_event_id'])
             risk = {'state': decision['risk'], 'site_state': decision['site_state'],
                     'hazard_latched': decision['hazard_latched'],
                     'episode_id': decision['episode_id'], 'reasons': decision['reasons'],
-                    'event': 'DANGER' if decision['risk'] == 'DANGER' else None}
-            explosions = [dict(event) for event, received in self.audio_explosions
-                          if 0 <= now - received <= 60_000_000_000]
+                    'event': 'DANGER' if decision['risk'] == 'DANGER' else None,
+                    'event_id': decision['danger_event_id'],
+                    'zone': getattr(self, '_danger_zone', None) if decision['danger_event_id'] else None}
             audio_events = [dict(event) for event, received in self.audio_events
                             if 0 <= now - received <= 60_000_000_000]
-        return {'final_risk': risk, 'audio_explosions': explosions,
-                'audio_events': audio_events}
+        ble = getattr(self, 'excavator_ble', None)
+        return {'final_risk': risk, 'audio_events': audio_events,
+                'excavator_ble': ble.snapshot() if ble else None}
+
+    def _capture_danger_zone(self, event_id):
+        if not hasattr(self, 'zone_settings'):
+            return
+        if event_id and event_id != getattr(self, '_danger_zone_event_id', None):
+            self._danger_zone_event_id = event_id
+            self._danger_zone = self.zone_settings.snapshot()['excavator']
 
     def event(self, kind, **fields):
+        if kind == 'hazard_latched' or (kind == 'vision_risk_changed' and fields.get('risk') == 'DANGER'):
+            if hasattr(self, 'zone_settings'):
+                fields['zone'] = getattr(self, '_danger_zone', None) or self.zone_settings.snapshot()['excavator']
         if kind == 'hazard_latched':
             self.reset_result_status = None
         if self.excavator_ble:
@@ -118,7 +137,7 @@ class RuntimeState:
                     self.event('admin_reset_ack', episode_id=episode, status='UNVERIFIED')
                     self.event('admin_reset_release_result', episode_id=episode,
                                status='RESTRICTION_RETAINED', reason='NEW_DANGER')
-                self.excavator_ble.submit('DANGER', fields.get('event_id'))
+                self.excavator_ble.submit('DANGER', fields.get('episode_id'))
         entry = self.recorder.event(kind, **fields)
         with self.lock:
             self.recent.append(entry)
@@ -188,9 +207,7 @@ class RuntimeState:
                                                for p in frame.persons))
 
     def _camera_labels(self, camera_id, now, views):
-        own_view = {camera_id:views.get(camera_id,{})}
-        return self.risk_engine.tracker.label_map(
-            now, observed_ids(own_view), observed_ids(own_view,True), camera_id=camera_id)
+        return self.risk_engine.tracker.shared_label_maps(views).get(camera_id, {})
 
     def _label_result(self, result, labels):
         ground, assessment = result.get('ground'), result.get('risk_assessment')
@@ -260,6 +277,7 @@ class RuntimeState:
             valid = not reasons
             views[cid] = {'state': assessment['state'] if valid else 'UNKNOWN',
                 'valid': valid, 'reasons': reasons or assessment['reasons'], 'assessment': assessment,
+                'ground': ground if valid else None,
                 'frame_seq': (result or {}).get('frame_seq', -1), 'capture_ns': (result or {}).get('capture_ns'),
                 'health': health, 'age': age}
         return views
@@ -277,8 +295,14 @@ class RuntimeState:
             ended = time.monotonic_ns()
             self.risk_engine.last_update_ns = ended
             decision.update(decision_ns=ended, site_ms=(ended-started)/1e6)
+            self._capture_danger_zone(decision['danger_event_id'])
             for event in events:
                 self.event(event['kind'], **{k:v for k,v in event.items() if k != 'kind'})
+            danger_event_id = decision['danger_event_id']
+            if danger_event_id and danger_event_id != self._last_notified_danger_event_id:
+                self._last_notified_danger_event_id = danger_event_id
+                if self.heartbeat_danger_notify:
+                    self.heartbeat_danger_notify()
             return decision
 
     def scheduling_observations(self, now):
@@ -402,6 +426,8 @@ class RuntimeState:
                 'control_connected': bool(ble and ble['online']),
                 'control_status': ble['status'] if ble else 'UNVERIFIED',
                 'excavator_box_offset_px': self.config['risk'].get('excavator_box_offset_px', 23.),
+                'zones': self.zone_settings.snapshot(),
+                'risk_zone': self._danger_zone if self.risk_engine.danger_event_id else None,
                 'observation': 'OBSERVING' if usable == len(rows) else 'DEGRADED' if usable else 'UNAVAILABLE',
                 'running': self.running, 'inference_alive': self.inference_alive, 'pipeline_error': self.pipeline_error,
                 'total_inference_fps': round(sum(r['inference_fps'] for r in rows),2),

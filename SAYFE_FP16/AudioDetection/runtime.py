@@ -200,15 +200,16 @@ class AudioRuntime:
                 self.stop.wait(.5)
 
     def publish(self, labels, detector, cid, audio, scores, started, finished):
-        order = np.argsort(scores)[::-1]
+        adjusted_scores = detector.adjusted_scores(scores)
+        order = np.argsort(detector.ranking_scores(adjusted_scores))[::-1]
         valid = audio['waveform'][-min(audio['valid_samples'],self.config['sample_rate']):]
         rms = float(np.sqrt(np.mean(valid.astype(np.float64)**2)))
         result = dict(sequence=audio['sequence'],audio_end_ns=audio['end_ns'],
                       time=datetime.now(timezone.utc).isoformat(),
                       inference_ms=(finished-started)/1e6,input_seconds=audio['valid_samples']/self.config['sample_rate'],
                       audio_to_result_ms=(finished-audio['end_ns'])/1e6,rms_dbfs=20*np.log10(max(rms,1e-9)),
-                      top=[dict(label=labels[i],score=float(scores[i])) for i in order[:10]],
-                      scores=[float(s) for s in scores])
+                      top=[dict(label=labels[i],score=float(adjusted_scores[i])) for i in order[:10]],
+                      scores=[float(s) for s in adjusted_scores])
         with self.state.lock:
             current = self.state.cameras[cid]
             # A capture error may have occurred while this batch was running.

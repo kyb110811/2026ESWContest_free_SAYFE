@@ -112,7 +112,7 @@ DRY_RUN 기록은 LIVE 기록과 분리한다. DRY-RUN에서 LIVE로 명시적 �
 현재 래치가 즉시 전송 대상이 될 수 있다. 런타임 디렉터리와 DB를 보존해야
 재시작 후에도 중복 방지가 유지된다. DB 삭제·교체·다른 runtime-dir 사용 시
 이 보장은 이어지지 않는다. 같은 장치 브리지/프로브의 동시 실행은 프로젝트의
-`.locks/excavator-44b1765fbf62.lock`으로 차단한다. 원본 수동 프로그램은 이 잠금을
+`.locks/excavator-xxxxxxxxxxxx.lock`으로 차단한다. 원본 수동 프로그램은 이 잠금을
 알지 못하므로 동시 실행하지 않는다. 다른 체크아웃에서도 병행 실행하지 않는다.
 
 ## 상태와 응답의 의미
@@ -157,29 +157,29 @@ Vision의 SAFE를 굴착기의 안전·해제 완료로 표시하지 않는다. 
 
 ## 실행 명령
 
-작업 디렉터리는 `/home/hansungelec/SAYFE_yeongjun`이다. 기존 Vision은 그대로 둔다.
+작업 디렉터리는 `/home/user/SAYFE_yeongjun`이다. 기존 Vision은 그대로 둔다.
 아래 기본 실행은 기존 Vision의 5010 포트에 조회만 하며 BLE를 사용하지 않는다.
 
 ```bash
-/home/hansungelec/venvs/sayfe_ble/bin/python -s -B excavator_bridge.py --dry-run
+/home/user/venvs/sayfe_ble/bin/python -s -B excavator_bridge.py --dry-run
 ```
 
 60초 후 자동 종료하는 DRY-RUN:
 
 ```bash
-/home/hansungelec/venvs/sayfe_ble/bin/python -s -B excavator_bridge.py --dry-run --duration 60
+/home/user/venvs/sayfe_ble/bin/python -s -B excavator_bridge.py --dry-run --duration 60
 ```
 
 상태 서버 바인딩 없이 파일만 내보내는 DRY-RUN:
 
 ```bash
-/home/hansungelec/venvs/sayfe_ble/bin/python -s -B excavator_bridge.py --dry-run --no-status-http --duration 10
+/home/user/venvs/sayfe_ble/bin/python -s -B excavator_bridge.py --dry-run --no-status-http --duration 10
 ```
 
 엄격한 실제 장치 연결·읽기 점검(브리지와 동시에 실행하지 않음):
 
 ```bash
-/home/hansungelec/venvs/sayfe_ble/bin/python -s -B excavator_bridge.py --read-only-probe
+/home/user/venvs/sayfe_ble/bin/python -s -B excavator_bridge.py --read-only-probe
 ```
 
 이 모드는 검색·연결·서비스/속성 확인·읽기 후 연결을 닫는다. 보고서는
@@ -190,8 +190,8 @@ Vision의 SAFE를 굴착기의 안전·해제 완료로 표시하지 않는다. 
 단위 테스트와 기존 API 호환성 테스트:
 
 ```bash
-/home/hansungelec/venvs/sayfe_ble/bin/python -s -B -m unittest discover -s tests -p 'test_excavator_bridge.py' -v
-/home/hansungelec/venvs/sayfe_vision/bin/python -s -B -m unittest discover -s tests -p 'test_excavator_vision_contract.py' -v
+/home/user/venvs/sayfe_ble/bin/python -s -B -m unittest discover -s tests -p 'test_excavator_bridge.py' -v
+/home/user/venvs/sayfe_vision/bin/python -s -B -m unittest discover -s tests -p 'test_excavator_vision_contract.py' -v
 ```
 
 ## 이번 검증 결과와 실제 제어 시험 전 확인

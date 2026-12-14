@@ -174,6 +174,9 @@ class VisionHeartbeatSender:
         self.boot_id = str(uuid.uuid4())
         self._sequence = 0
         self._stop_event = threading.Event()
+        self._wake_event = threading.Event()
+        self._wake_lock = threading.Lock()
+        self._wake_pending = False
         self._thread = None
         self._socket = None
         self._socket_lock = threading.Lock()
@@ -253,10 +256,26 @@ class VisionHeartbeatSender:
                 self._close_socket()
                 raise
 
+    def notify_danger(self):
+        """Wake the existing sender for a new danger or audio event."""
+        with self._wake_lock:
+            self._wake_pending = True
+            self._wake_event.set()
+
     def _run(self):
         deadline = time.monotonic()
         try:
             while not self._stop_event.is_set():
+                self._wake_event.wait(max(0.0, deadline - time.monotonic()))
+                if self._stop_event.is_set():
+                    break
+                with self._wake_lock:
+                    notified = self._wake_pending
+                    self._wake_pending = False
+                    self._wake_event.clear()
+                due = time.monotonic() >= deadline
+                if not notified and not due:
+                    continue
                 try:
                     self.send_once()
                 except Exception as exc:
@@ -265,11 +284,11 @@ class VisionHeartbeatSender:
                     if error != self.last_error:
                         print('[SAYFE VISION HB] send failed: ' + error, flush=True)
                     self.last_error = error
-                deadline += self.interval_sec
-                now = time.monotonic()
-                if deadline <= now:
-                    deadline += (math.floor((now - deadline) / self.interval_sec) + 1) * self.interval_sec
-                self._stop_event.wait(max(0.0, deadline - now))
+                if due:
+                    deadline += self.interval_sec
+                    now = time.monotonic()
+                    if deadline <= now:
+                        deadline += (math.floor((now - deadline) / self.interval_sec) + 1) * self.interval_sec
         finally:
             self._close_socket()
 
@@ -277,11 +296,15 @@ class VisionHeartbeatSender:
         if self._thread is not None and self._thread.is_alive():
             return
         self._stop_event.clear()
+        with self._wake_lock:
+            self._wake_pending = False
+            self._wake_event.clear()
         self._thread = threading.Thread(target=self._run, name='sayfe-vision-heartbeat-sender', daemon=True)
         self._thread.start()
 
     def stop(self):
         self._stop_event.set()
+        self._wake_event.set()
         self._close_socket()
         if self._thread is not None:
             self._thread.join(timeout=2 * self.connect_timeout_sec + 1)

@@ -12,6 +12,7 @@ def load_config(path=ROOT/'config.json'):
     config.setdefault('vision_event_enabled', False)
     config.setdefault('vision_event_port', 5010)
     config.setdefault('zone_port', 5012)
+    config.setdefault('expanded_zone_port', 5014)
     if not isinstance(config['vision_event_enabled'], bool):
         raise ValueError('Invalid vision_event_enabled')
     port = config['vision_event_port']
@@ -23,12 +24,13 @@ def load_config(path=ROOT/'config.json'):
         raise ValueError('device must be cpu or cuda')
     if config['sample_rate'] != 16000 or config['window_seconds'] != 10:
         raise ValueError('PretrainedSED expects a 16 kHz, 10-second input')
-    for key in ('cpu_threads', 'port', 'zone_port'):
+    for key in ('cpu_threads', 'port', 'zone_port', 'expanded_zone_port'):
         value = config[key]
         if isinstance(value,bool) or not isinstance(value,int) or value < 1:
             raise ValueError('Invalid '+key)
-    if (config['port'] > 65535 or config['zone_port'] > 65535
-            or config['zone_port'] in {config['port'], config['vision_event_port']}
+    web_ports = (config['port'], config['zone_port'], config['expanded_zone_port'])
+    if (any(port > 65535 for port in web_ports)
+            or len(set(web_ports + (config['vision_event_port'],))) != len(web_ports) + 1
             or not isinstance(config['host'],str) or not config['host']):
         raise ValueError('Invalid web address')
     for key in ('hop_seconds','decision_seconds','min_audio_seconds','stale_seconds',

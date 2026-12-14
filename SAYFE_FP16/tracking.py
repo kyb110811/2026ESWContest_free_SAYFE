@@ -1,5 +1,6 @@
 """Shared stable tracks and independently compact camera display numbers."""
 import math
+from statistics import median
 from dataclasses import dataclass
 
 
@@ -93,6 +94,9 @@ class PersonTracker:
         self.tracks, self.last_seq = {}, {}
         self.appearance_order, self.seen_cameras = [], {}
         self.camera_order = {}
+        self.shared_slots = {}
+        self.next_shared_slot = 1
+        self.cross_offset = None
 
     def active_ids(self, now_ns):
         return [pid for pid,t in self.tracks.items() if now_ns-t['last_seen_ns'] <= self.ttl_ns]
@@ -127,6 +131,87 @@ class PersonTracker:
                        [pid for pid in active if pid not in visible_ids and pid not in judged_ids])
         return {pid:f'person{i}' for i,pid in enumerate(ordered,start=1)}
 
+    def shared_label_maps(self, views):
+        """Give corresponding detections one display label across both cameras.
+
+        A learned camera translation absorbs small calibration offsets. Unmatched
+        detections keep separate slots, so a missing person cannot silently take
+        another person's SAFE observation through local numbering.
+        """
+        visible = {}
+        for cid, view in views.items():
+            rows = view.get('assessment', {}).get('persons', []) if view.get('valid') else []
+            visible[cid] = [row for row in rows if row.get('track_id') or row.get('person_id')]
+        if not any(visible.values()):
+            return {cid: {} for cid in visible}
+
+        pairs = []
+        if len(visible) == 2:
+            left_id, right_id = list(visible)
+            left, right = visible[left_id], visible[right_id]
+            # A finite projected foot can still locate a person for cross-view
+            # pairing when its local reliability flag is provisional/low.
+            usable_left = [(i, p['xy']) for i, p in enumerate(left) if finite_point(p.get('xy'))]
+            usable_right = [(j, p['xy']) for j, p in enumerate(right) if finite_point(p.get('xy'))]
+            # With two or more people, their left-to-right geometry identifies
+            # correspondence even when the cameras detect them in opposite order.
+            if len(usable_left) == len(left) == len(usable_right) == len(right) and len(left) >= 2:
+                ordered_left = sorted(usable_left, key=lambda item: item[1][0])
+                ordered_right = sorted(usable_right, key=lambda item: item[1][0])
+                separated = (min(ordered_left[k+1][1][0] - ordered_left[k][1][0]
+                                 for k in range(len(left)-1)) > .05 and
+                             min(ordered_right[k+1][1][0] - ordered_right[k][1][0]
+                                 for k in range(len(right)-1)) > .05)
+                offsets = [(a[0]-b[0], a[1]-b[1]) for (_, a), (_, b) in zip(ordered_left, ordered_right)]
+                offset = [median(d[axis] for d in offsets) for axis in (0, 1)]
+                consistent = all(math.dist(d, offset) <= .08 for d in offsets)
+                if separated and consistent and math.hypot(*offset) <= .3:
+                    self.cross_offset = offset
+                    pairs = [(i, j) for (i, _), (j, _) in zip(ordered_left, ordered_right)]
+            if not pairs and usable_left and usable_right:
+                offset = self.cross_offset or [0., 0.]
+                gate = self.max_distance_m if self.cross_offset is not None else min(.1, self.max_distance_m)
+                candidates = []
+                for i, point in usable_left:
+                    for j, other in usable_right:
+                        distance = math.dist(point, [other[axis]+offset[axis] for axis in (0, 1)])
+                        if distance <= gate:
+                            candidates.append((distance, i, f'person{j+1}'))
+                pairs = [(i, int(pid.removeprefix('person'))-1)
+                         for i, pid in nearest_assignment(candidates).items()]
+
+        assigned = {}
+        used_slots = set()
+        if len(visible) == 2:
+            for i, j in pairs:
+                keys = [(left_id, left[i].get('track_id') or left[i]['person_id']),
+                        (right_id, right[j].get('track_id') or right[j]['person_id'])]
+                old = [self.shared_slots.get(key) for key in keys]
+                slot = next((value for value in old if value is not None and value not in used_slots), None)
+                if slot is None:
+                    slot = self.next_shared_slot
+                    self.next_shared_slot += 1
+                for key in keys:
+                    assigned[key] = slot
+                used_slots.add(slot)
+        for cid, rows in visible.items():
+            for row in sorted(rows, key=lambda p: p['xy'][0] if finite_point(p.get('xy')) else math.inf):
+                key = (cid, row.get('track_id') or row['person_id'])
+                if key in assigned:
+                    continue
+                slot = self.shared_slots.get(key)
+                used_here = {value for (camera, _), value in assigned.items() if camera == cid}
+                if slot is None or slot in used_here:
+                    slot = self.next_shared_slot
+                    self.next_shared_slot += 1
+                assigned[key] = slot
+                used_slots.add(slot)
+        self.shared_slots.update(assigned)
+        compact = {slot: f'person{i}' for i, slot in enumerate(sorted(used_slots), start=1)}
+        return {cid: {row.get('track_id') or row['person_id']:
+                      compact[assigned[(cid, row.get('track_id') or row['person_id'])]]
+                      for row in rows} for cid, rows in visible.items()}
+
     @staticmethod
     def apply_labels(rows, labels):
         for row in rows:
@@ -141,10 +226,13 @@ class PersonTracker:
         self.seen_cameras = {pid:cids for pid,cids in self.seen_cameras.items() if pid in active}
         self.camera_order = {cid:[pid for pid in order if pid in active]
                              for cid,order in self.camera_order.items()}
+        self.shared_slots = {key:slot for key,slot in self.shared_slots.items() if key[1] in active}
 
     def invalidate_camera(self, cid):
         for track in self.tracks.values():
             track['cameras'].pop(cid,None)
+        self.shared_slots.clear()
+        self.cross_offset = None
 
     @staticmethod
     def predicted(previous, key, stamp, limit):

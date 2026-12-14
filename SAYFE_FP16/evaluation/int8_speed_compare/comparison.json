@@ -1,0 +1,284 @@
+{
+  "FP32": {
+    "engine_path": "/home/user/SAYFE_yeongjun_FP32/models/yolo26m_480x640_fp32_strict.engine",
+    "size_bytes": 96451123,
+    "sha256": "7dcdddfe7d8009e240841d6ae9637fd602a3fd60bd311ce71c39b3bb41d3ffb6",
+    "input_shape": [
+      1,
+      3,
+      480,
+      640
+    ],
+    "warmup_frames": 8,
+    "measured_frames": 480,
+    "elapsed_s": 42.61143746999369,
+    "inference_ms_mean": 78.32230683130395,
+    "detector_ms_mean": 88.76579390188606,
+    "preprocess_ms_mean": 1.7638333855074961,
+    "postprocess_ms_mean": 7.502445645764055,
+    "total_fps": 11.264581260324967,
+    "camera_fps": {
+      "CAM1": 5.632290630162483,
+      "CAM2": 5.632290630162483
+    },
+    "trials": [
+      {
+        "engine_path": "/home/user/SAYFE_yeongjun_FP32/models/yolo26m_480x640_fp32_strict.engine",
+        "size_bytes": 96451123,
+        "sha256": "7dcdddfe7d8009e240841d6ae9637fd602a3fd60bd311ce71c39b3bb41d3ffb6",
+        "input_shape": [
+          1,
+          3,
+          480,
+          640
+        ],
+        "warmup_frames": 8,
+        "measured_frames": 160,
+        "elapsed_s": 14.346029937998537,
+        "inference_ms_mean": 77.75797570616305,
+        "detector_ms_mean": 89.65428099979817,
+        "preprocess_ms_mean": 1.8339526312729504,
+        "postprocess_ms_mean": 8.781696412529527,
+        "total_fps": 11.152911341430125,
+        "camera_fps": {
+          "CAM1": 5.576455670715062,
+          "CAM2": 5.576455670715062
+        }
+      },
+      {
+        "engine_path": "/home/user/SAYFE_yeongjun_FP32/models/yolo26m_480x640_fp32_strict.engine",
+        "size_bytes": 96451123,
+        "sha256": "7dcdddfe7d8009e240841d6ae9637fd602a3fd60bd311ce71c39b3bb41d3ffb6",
+        "input_shape": [
+          1,
+          3,
+          480,
+          640
+        ],
+        "warmup_frames": 8,
+        "measured_frames": 160,
+        "elapsed_s": 14.037209006997728,
+        "inference_ms_mean": 78.24902463148646,
+        "detector_ms_mean": 87.72495149362385,
+        "preprocess_ms_mean": 1.7475703126592634,
+        "postprocess_ms_mean": 6.574974718614612,
+        "total_fps": 11.398277244446383,
+        "camera_fps": {
+          "CAM1": 5.699138622223192,
+          "CAM2": 5.699138622223192
+        }
+      },
+      {
+        "engine_path": "/home/user/SAYFE_yeongjun_FP32/models/yolo26m_480x640_fp32_strict.engine",
+        "size_bytes": 96451123,
+        "sha256": "7dcdddfe7d8009e240841d6ae9637fd602a3fd60bd311ce71c39b3bb41d3ffb6",
+        "input_shape": [
+          1,
+          3,
+          480,
+          640
+        ],
+        "warmup_frames": 8,
+        "measured_frames": 160,
+        "elapsed_s": 14.228198524997424,
+        "inference_ms_mean": 78.95992015626234,
+        "detector_ms_mean": 88.91814921223613,
+        "preprocess_ms_mean": 1.7099772125902746,
+        "postprocess_ms_mean": 7.150665806148027,
+        "total_fps": 11.245274636764247,
+        "camera_fps": {
+          "CAM1": 5.622637318382123,
+          "CAM2": 5.622637318382123
+        }
+      }
+    ]
+  },
+  "FP16": {
+    "engine_path": "/home/user/SAYFE_yeongjun_FP16/models/yolo26m_480x640_fp16.engine",
+    "size_bytes": 44663629,
+    "sha256": "692f83ee9f4cce51573459aed420dcee0cb8431569c0b056e7c0f4af56a84e7d",
+    "input_shape": [
+      1,
+      3,
+      480,
+      640
+    ],
+    "warmup_frames": 8,
+    "measured_frames": 480,
+    "elapsed_s": 14.018822246998752,
+    "inference_ms_mean": 16.87408096663603,
+    "detector_ms_mean": 29.197445204113137,
+    "preprocess_ms_mean": 1.756269343650274,
+    "postprocess_ms_mean": 9.421399529295135,
+    "total_fps": 34.23968087638473,
+    "camera_fps": {
+      "CAM1": 17.119840438192366,
+      "CAM2": 17.119840438192366
+    },
+    "trials": [
+      {
+        "engine_path": "/home/user/SAYFE_yeongjun_FP16/models/yolo26m_480x640_fp16.engine",
+        "size_bytes": 44663629,
+        "sha256": "692f83ee9f4cce51573459aed420dcee0cb8431569c0b056e7c0f4af56a84e7d",
+        "input_shape": [
+          1,
+          3,
+          480,
+          640
+        ],
+        "warmup_frames": 8,
+        "measured_frames": 160,
+        "elapsed_s": 4.541536512999301,
+        "inference_ms_mean": 16.65288999386121,
+        "detector_ms_mean": 28.376322418876043,
+        "preprocess_ms_mean": 1.7584060186891293,
+        "postprocess_ms_mean": 8.836717199983468,
+        "total_fps": 35.23036741905077,
+        "camera_fps": {
+          "CAM1": 17.615183709525386,
+          "CAM2": 17.615183709525386
+        }
+      },
+      {
+        "engine_path": "/home/user/SAYFE_yeongjun_FP16/models/yolo26m_480x640_fp16.engine",
+        "size_bytes": 44663629,
+        "sha256": "692f83ee9f4cce51573459aed420dcee0cb8431569c0b056e7c0f4af56a84e7d",
+        "input_shape": [
+          1,
+          3,
+          480,
+          640
+        ],
+        "warmup_frames": 8,
+        "measured_frames": 160,
+        "elapsed_s": 4.666091038998275,
+        "inference_ms_mean": 16.67023664356293,
+        "detector_ms_mean": 29.155654506166684,
+        "preprocess_ms_mean": 1.642122599855611,
+        "postprocess_ms_mean": 9.71439942534289,
+        "total_fps": 34.28994390867031,
+        "camera_fps": {
+          "CAM1": 17.144971954335155,
+          "CAM2": 17.144971954335155
+        }
+      },
+      {
+        "engine_path": "/home/user/SAYFE_yeongjun_FP16/models/yolo26m_480x640_fp16.engine",
+        "size_bytes": 44663629,
+        "sha256": "692f83ee9f4cce51573459aed420dcee0cb8431569c0b056e7c0f4af56a84e7d",
+        "input_shape": [
+          1,
+          3,
+          480,
+          640
+        ],
+        "warmup_frames": 8,
+        "measured_frames": 160,
+        "elapsed_s": 4.811194695001177,
+        "inference_ms_mean": 17.29911626248395,
+        "detector_ms_mean": 30.060358687296684,
+        "preprocess_ms_mean": 1.868279412406082,
+        "postprocess_ms_mean": 9.713081962559045,
+        "total_fps": 33.255773283554646,
+        "camera_fps": {
+          "CAM1": 16.627886641777323,
+          "CAM2": 16.627886641777323
+        }
+      }
+    ]
+  },
+  "INT8": {
+    "engine_path": "/home/user/SAYFE_yeongjun_INT8/yolo26m_480x640_int8.engine",
+    "size_bytes": 23705391,
+    "sha256": "af5d8e4f7d8dc7f82c3e6351b95681e08761a2086215176ccb7d3bab05cc246f",
+    "input_shape": [
+      1,
+      3,
+      480,
+      640
+    ],
+    "warmup_frames": 8,
+    "measured_frames": 480,
+    "elapsed_s": 10.816199120003148,
+    "inference_ms_mean": 10.64827752080267,
+    "detector_ms_mean": 22.52646558744497,
+    "preprocess_ms_mean": 1.758352450019629,
+    "postprocess_ms_mean": 9.016171560354755,
+    "total_fps": 44.37788123854919,
+    "camera_fps": {
+      "CAM1": 22.188940619274597,
+      "CAM2": 22.188940619274597
+    },
+    "trials": [
+      {
+        "engine_path": "/home/user/SAYFE_yeongjun_INT8/yolo26m_480x640_int8.engine",
+        "size_bytes": 23705391,
+        "sha256": "af5d8e4f7d8dc7f82c3e6351b95681e08761a2086215176ccb7d3bab05cc246f",
+        "input_shape": [
+          1,
+          3,
+          480,
+          640
+        ],
+        "warmup_frames": 8,
+        "measured_frames": 160,
+        "elapsed_s": 3.725672061998921,
+        "inference_ms_mean": 10.90262146249188,
+        "detector_ms_mean": 23.277451649960312,
+        "preprocess_ms_mean": 1.825661918815058,
+        "postprocess_ms_mean": 9.28736931871299,
+        "total_fps": 42.94527197709285,
+        "camera_fps": {
+          "CAM1": 21.472635988546426,
+          "CAM2": 21.472635988546426
+        }
+      },
+      {
+        "engine_path": "/home/user/SAYFE_yeongjun_INT8/yolo26m_480x640_int8.engine",
+        "size_bytes": 23705391,
+        "sha256": "af5d8e4f7d8dc7f82c3e6351b95681e08761a2086215176ccb7d3bab05cc246f",
+        "input_shape": [
+          1,
+          3,
+          480,
+          640
+        ],
+        "warmup_frames": 8,
+        "measured_frames": 160,
+        "elapsed_s": 3.3531744240026455,
+        "inference_ms_mean": 10.272347593672748,
+        "detector_ms_mean": 20.950627237471053,
+        "preprocess_ms_mean": 1.5512178937797216,
+        "postprocess_ms_mean": 8.227129406168388,
+        "total_fps": 47.715978880994165,
+        "camera_fps": {
+          "CAM1": 23.857989440497082,
+          "CAM2": 23.857989440497082
+        }
+      },
+      {
+        "engine_path": "/home/user/SAYFE_yeongjun_INT8/yolo26m_480x640_int8.engine",
+        "size_bytes": 23705391,
+        "sha256": "af5d8e4f7d8dc7f82c3e6351b95681e08761a2086215176ccb7d3bab05cc246f",
+        "input_shape": [
+          1,
+          3,
+          480,
+          640
+        ],
+        "warmup_frames": 8,
+        "measured_frames": 160,
+        "elapsed_s": 3.7373526340015815,
+        "inference_ms_mean": 10.769863506243382,
+        "detector_ms_mean": 23.351317874903543,
+        "preprocess_ms_mean": 1.8981775374641074,
+        "postprocess_ms_mean": 9.534015956182884,
+        "total_fps": 42.811052546756365,
+        "camera_fps": {
+          "CAM1": 21.405526273378182,
+          "CAM2": 21.405526273378182
+        }
+      }
+    ]
+  }
+}

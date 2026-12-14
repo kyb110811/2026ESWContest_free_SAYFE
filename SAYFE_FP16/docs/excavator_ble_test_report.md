@@ -28,7 +28,7 @@ MockESP32에만 `excavator_danger`를 쓰고 `response=True`를 검증했다.
 - `runs/excavator_integration_validation/test_excavator_bridge.py.txt`
 - `runs/excavator_integration_validation/test_excavator_vision_contract.py.txt`
 - `runs/excavator_integration_validation/summary.json`: 테스트 종료 코드와 원본 대조
-- `.locks/excavator-44b1765fbf62.lock`: 브리지·프로브 중복 실행 잠금 파일
+- `.locks/excavator-xxxxxxxxxxxx.lock`: 브리지·프로브 중복 실행 잠금 파일
 
 Mock 프로세스 테스트의 상태·SQLite는 임시 디렉터리에서 검증 후 정리했다.
 실행을 마친 브리지 프로세스나 상태 서버를 상시 실행 상태로 남기지 않았다.
@@ -89,7 +89,7 @@ false의 불일치로 실패했다. 작업 전 백업에서도 해당 값이 tru
 다음 명령은 실제 실행했고 정상 종료했다.
 
 ```bash
-/home/hansungelec/venvs/sayfe_ble/bin/python -s -B excavator_bridge.py --dry-run --no-status-http --duration 3 --runtime-dir runs/excavator_dry_run_check
+/home/user/venvs/sayfe_ble/bin/python -s -B excavator_bridge.py --dry-run --no-status-http --duration 3 --runtime-dir runs/excavator_dry_run_check
 ```
 
 결과는 `mode=DRY_RUN`, `status=DISCONNECTED`, `bridge_state=STOPPED`,
@@ -100,7 +100,7 @@ false의 불일치로 실패했다. 작업 전 백업에서도 해당 값이 tru
 다음 읽기 전용 프로브도 실제 실행했다.
 
 ```bash
-/home/hansungelec/venvs/sayfe_ble/bin/python -s -B excavator_bridge.py --read-only-probe --runtime-dir runs/excavator_bridge
+/home/user/venvs/sayfe_ble/bin/python -s -B excavator_bridge.py --read-only-probe --runtime-dir runs/excavator_bridge
 ```
 
 2026-10-31 18:41:55 KST 결과:

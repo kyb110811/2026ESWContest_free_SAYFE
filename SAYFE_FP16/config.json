@@ -1,0 +1,114 @@
+{
+  "project_version": "0.3.1",
+  "excavator_ble": {
+    "enabled": true,
+    "device_name": "ESP32C3_EXCAVATOR",
+    "characteristic_uuid": "7f4a1002-8c21-4b7d-9a31-123456789002",
+    "danger_message": "excavator_danger"
+  },
+  "heartbeat": {
+    "enabled": true,
+    "target_host": "192.168.100.2",
+    "target_port": 8766,
+    "interval_sec": 1.0,
+    "component_timeout_sec": 2.5,
+    "connect_timeout_sec": 0.5,
+    "node_id": "vision-jetson"
+  },
+  "model": {
+    "path": "models/yolo26m_480x640_fp16.engine",
+    "sha256": "692f83ee9f4cce51573459aed420dcee0cb8431569c0b056e7c0f4af56a84e7d",
+    "imgsz": [
+      480,
+      640
+    ],
+    "confidence": 0.25,
+    "device": 0,
+    "warmup_iterations": 5,
+    "classes": {
+      "5": "Person",
+      "8": "machinery"
+    },
+    "class_roles": {
+      "5": "person",
+      "8": "excavator"
+    },
+    "rect": false,
+    "iou": 0.7,
+    "max_det": 300,
+    "agnostic_nms": false,
+    "precision": "FP16"
+  },
+  "cameras": [
+    {
+      "id": "CAM1",
+      "name": "Logitech C922",
+      "source": "/dev/v4l/by-id/usb-046d_C922_Pro_Stream_Webcam_XXXXXXX1-video-index0",
+      "width": 640,
+      "height": 480,
+      "fps": 30,
+      "fourcc": "MJPG"
+    },
+    {
+      "id": "CAM2",
+      "name": "Logitech 046d:0825",
+      "source": "/dev/v4l/by-id/usb-046d_0825_XXXXXXX2-video-index0",
+      "width": 640,
+      "height": 480,
+      "fps": 30,
+      "fourcc": "MJPG"
+    }
+  ],
+  "observation": {
+    "stale_seconds": 1.0
+  },
+  "web": {
+    "host": "0.0.0.0",
+    "port": 5010,
+    "jpeg_quality": 75,
+    "stream_fps": 15
+  },
+  "recording": {
+    "directory": "runs",
+    "queue_size": 4096,
+    "resource_interval_seconds": 1.0
+  },
+  "risk": {
+    "enter_confirm_frames": 1,
+    "camera_state_hold_seconds": 1.0,
+    "max_person_height_ratio": 0.33,
+    "max_person_area_ratio": 0.025,
+    "excavator_box_offset_px": 23
+  },
+  "homography": {
+    "enabled": true,
+    "directory": "calibration",
+    "min_confidence": 0.4,
+    "min_person_height_px": 20,
+    "min_upright_ratio": 1.4,
+    "overlap_limit": 0.2,
+    "legacy": {
+      "CAM1": {
+        "path": "../model_test/ground_xy_calibration.json",
+        "camera": 0,
+        "device_id": "usb-046d_C922_Pro_Stream_Webcam_XXXXXXX1-video-index0"
+      },
+      "CAM2": {
+        "path": "../model_test/ground_xy_dual_cam2_640x480.json",
+        "camera": 2,
+        "device_id": "usb-046d_0825_XXXXXXX2-video-index0"
+      }
+    }
+  },
+  "scheduler": {
+    "priority_weight": 1.0,
+    "max_observation_gap_seconds": 0.5,
+    "boost_hold_seconds": 0.5,
+    "recovery_seconds": 0.5
+  },
+  "tracking": {
+    "max_distance_m": 0.15,
+    "ttl_seconds": 2.0,
+    "fallback_distance_px": 80.0
+  }
+}

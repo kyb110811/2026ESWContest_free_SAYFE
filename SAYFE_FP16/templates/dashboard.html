@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>SAYFE · 통합 안전 관제</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  <script type="module" src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</head>
+<body>
+<main class="dashboard">
+  <header class="site-header">
+    <div class="brand-row">
+      <a class="wordmark" href="/" aria-label="SAYFE 메인 관제">SAY<span>FE</span></a>
+      <p class="tagline">모두의 안전을, 각자의 언어로.</p>
+      <a class="diagnostics-link" href="{{ url_for('diagnostics') }}">관리자·개발 모드 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="system-row">
+      <p class="project-description">Edge AI 기반 건설현장 실시간 안전 관제 및 다국어 소통</p>
+      <div class="system-chips" aria-label="시스템 연결 상태">
+        <span class="chip" data-tone="muted" id="system-chip">SYSTEM · 연결 대기</span>
+        <span class="chip" data-tone="muted" id="vision-chip">VISION · 관측 대기</span>
+        <span class="chip" data-tone="muted" id="control-chip">CONTROL · 미연결</span>
+        <span class="chip" data-tone="muted" id="audio-chip">AUDIO · 미연결</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="connection-banner" id="connection-banner" role="status" hidden>
+    상태 연결이 끊겼습니다. 마지막 영상과 현재 관측을 구분해 확인하세요.
+  </section>
+
+  <div class="workspace">
+    <section class="card cameras-panel" aria-labelledby="camera-title">
+      <div class="card-heading">
+        <h1 id="camera-title">실시간 CCTV <span class="section-subtitle">DUAL CAMERA</span></h1>
+        <span class="subtle" id="total-fps">전체 추론 — FPS</span>
+      </div>
+        <section class="card safety-panel" aria-labelledby="safety-title">
+          <div class="card-heading"><h2 id="safety-title">SAFETY STATUS</h2></div>
+          <div class="safety-content" id="safety-content" data-tone="warning">
+            <div class="risk-overview" aria-live="polite">
+              <div><span class="eyebrow">최종 위험상태</span><strong id="risk" data-tone="warning">대기</strong></div>
+            </div>
+            <div class="reset-row">
+              <label class="reset-confirm"><input id="reset-confirm" type="checkbox"> 작업자 이탈을 직접 확인했습니다</label>
+              <button id="reset-button" type="button" disabled aria-describedby="reset-reason">관리자 RESET</button>
+              <p id="reset-reason" class="visually-hidden" role="status">현재 SITE SAFE 확인 후 관리자 RESET</p>
+            </div>
+          </div>
+        </section>
+      <div class="camera-grid">
+        {% for camera in cameras %}
+        <article class="camera" data-camera="{{ camera.id }}" data-tone="muted">
+          <header class="camera-heading">
+            <h2>{{ camera.id }} <span>{{ camera.name }}</span></h2>
+            <span class="state-tag" id="camera-state-{{ camera.id }}" data-tone="warning">대기</span>
+          </header>
+          <div class="camera-feed" style="--camera-ratio: {{ camera.width }} / {{ camera.height }};">
+            <img id="image-{{ camera.id }}" alt="{{ camera.id }} 최근 CCTV 영상" decoding="async" class="stale">
+            <span class="feed-label" id="feed-label-{{ camera.id }}">관측 대기</span>
+            <div class="camera-message" id="camera-message-{{ camera.id }}">
+              <span class="camera-symbol" aria-hidden="true">◉</span>
+              <strong>영상 연결 대기</strong>
+              <span>카메라의 최신 관측을 기다리고 있습니다.</span>
+            </div>
+          </div>
+          <div class="camera-stats">
+            <span>사람 <strong id="person-count-{{ camera.id }}">—</strong></span>
+            <span>추론 <strong id="camera-fps-{{ camera.id }}">—</strong> FPS</span>
+          </div>
+          <p class="camera-reason" id="camera-reason-{{ camera.id }}">관측 준비 중</p>
+        </article>
+        {% endfor %}
+        <article class="ground-map" aria-labelledby="ground-map-title">
+          <header class="camera-heading">
+            <h2 id="ground-map-title">호모그래피 매핑 <span>공통 Ground XY</span></h2>
+            <span class="map-unit">0.84 × 0.60 m</span>
+          </header>
+          <div class="ground-map-frame">
+            <svg id="ground-map-svg" viewBox="-48 -45 936 690" role="img" aria-label="CAM1과 CAM2 작업자 및 굴착기의 공통 바닥 좌표 평면">
+              <defs><pattern id="ground-grid" width="200" height="200" patternUnits="userSpaceOnUse"><rect width="200" height="200" fill="#f8fbfe"/><rect width="100" height="100" fill="#edf4fa"/><rect x="100" y="100" width="100" height="100" fill="#edf4fa"/><path d="M 100 0 V 200 M 0 100 H 200" fill="none" stroke="#cbd9e8" stroke-width="2"/></pattern><clipPath id="ground-map-clip"><rect x="0" y="0" width="840" height="600"/></clipPath></defs>
+              <rect x="0" y="0" width="840" height="600" fill="url(#ground-grid)" stroke="#8ba2bd" stroke-width="3"/>
+              <text x="0" y="-17" class="map-axis">Y 0.60 m · A 방향</text>
+              <text x="0" y="635" class="map-axis">D · (0, 0)</text>
+              <text x="840" y="635" text-anchor="end" class="map-axis">X 0.84 m →</text>
+              <g id="ground-map-danger-zone" clip-path="url(#ground-map-clip)"></g>
+              <g id="ground-map-links"></g>
+              <g id="ground-map-points"></g>
+              <g id="ground-map-excavators"></g>
+            </svg>
+            <p id="ground-map-empty">현재 표시할 유효한 Ground 좌표가 없습니다.</p>
+          </div>
+          <div class="map-legend"><span><i class="legend-dot"></i> 작업자 위치</span><span><i class="legend-dot excavator"></i> 굴착기 · CAM2 X + CAM1 Y</span><span><i class="legend-dot excavator-danger"></i> 굴착기 중심 반경 25 cm</span><div id="map-person-legend"></div></div>
+        </article>
+      </div>
+      <div class="observation-details">
+        <section class="person-fusion" aria-labelledby="person-fusion-title">
+          <h2 id="person-fusion-title">작업자별 판정</h2>
+          <table class="node-table fusion-person-table">
+            <thead><tr><th>작업자</th>{% for camera in cameras %}<th>{{ camera.id }}</th>{% endfor %}<th>결합 상태</th></tr></thead>
+            <tbody id="person-states"></tbody>
+          </table>
+          <details class="fusion-rules">
+            <summary>두 카메라의 3×3 결합 규칙</summary>
+            <table class="node-table fusion-rule-table">
+              <thead><tr><th>CAM1 / CAM2</th><th>SAFE</th><th>DANGER</th><th>UNKNOWN</th></tr></thead>
+              <tbody>
+                <tr><th>SAFE</th><td>SAFE</td><td>SAFE</td><td>SAFE</td></tr>
+                <tr><th>DANGER</th><td>SAFE</td><td>DANGER</td><td>DANGER*</td></tr>
+                <tr><th>UNKNOWN</th><td>SAFE</td><td>DANGER*</td><td>SAFE</td></tr>
+              </tbody>
+            </table>
+            <p>* 유효한 호모그래피 좌표로 확인한 작업자가 굴착기 중심 반경 25 cm 밖에 있으면 SAFE입니다.</p>
+          </details>
+        </section>
+        <section class="ground-coordinates" aria-labelledby="ground-coordinates-title">
+          <h2 id="ground-coordinates-title">카메라별 사람 라벨 · 좌표</h2>
+          <div class="table-scroll"><table class="node-table fusion-person-table coordinate-table"><thead><tr><th>카메라</th><th>사람 라벨</th><th>호모그래피 좌표 X, Y (m)</th></tr></thead><tbody id="ground-coordinate-rows"></tbody></table></div>
+          <p class="map-note">한 칸은 0.10 m입니다. 보정 범위 밖 또는 최신 관측이 없는 점은 지도에 표시하지 않습니다.</p>
+        </section>
+      </div>
+      <footer class="camera-panel-footer">
+        <span id="observation-status">관측 상태 확인 중</span>
+        <span id="update-time">상태 갱신 —</span>
+      </footer>
+    </section>
+
+    <section class="card audio-panel" aria-labelledby="audio-title">
+      <div class="card-heading">
+        <h2 id="audio-title">MULTILINGUAL AUDIO <span class="section-subtitle">번역 · 방송 로그</span></h2>
+        <span class="state-tag" data-tone="muted">수신 대기</span>
+      </div>
+      <div class="log-tabs" role="tablist" aria-label="최근 기록">
+        <button type="button" id="translation-tab" role="tab" aria-selected="true" aria-controls="translation-panel" tabindex="0">번역 · 방송</button>
+        <button type="button" id="events-tab" role="tab" aria-selected="false" aria-controls="events-panel" tabindex="-1">위험 · 관측 알림</button>
+      </div>
+      <div class="log-panel" id="translation-panel" role="tabpanel" aria-labelledby="translation-tab">
+        <div class="broadcast-states"><span>방송 요청 <strong>—</strong></span><span>송출 완료 <strong>—</strong></span><span>개인 수신 확인 <strong>미확인</strong></span></div>
+        <div class="empty-state"><strong>수신된 번역·방송 로그가 없습니다.</strong><span>음성 Jetson 연결 대기</span></div>
+      </div>
+      <div class="log-panel" id="events-panel" role="tabpanel" aria-labelledby="events-tab" hidden>
+        <div class="event-scroll" id="event-scroll" tabindex="0" aria-label="최근 위험 및 관측 알림">
+          <p class="empty-events" id="empty-events">수신된 관측 알림이 없습니다.</p>
+          <ol id="event-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="card nodes-panel" aria-labelledby="nodes-title">
+      <div class="card-heading"><h2 id="nodes-title">NODE / COMMUNICATION</h2><span class="subtle">최근 정상 확인</span></div>
+      <div class="node-table-wrap">
+        <table class="node-table">
+          <thead><tr><th scope="col">NODE</th><th scope="col">상태</th><th scope="col">최근 확인</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">비전 Jetson</th><td id="node-vision" data-tone="muted">대기</td><td id="seen-vision">—</td></tr>
+            <tr><th scope="row">음성 Jetson</th><td id="node-audio" data-tone="muted">미연결</td><td>—</td></tr>
+            <tr><th scope="row">굴착기 ESP32</th><td id="node-control" data-tone="muted">미연결</td><td id="seen-control">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="node-note">장치 ACK와 개인 수신기의 실제 음성 출력 확인은 별개입니다.</p>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <span id="recording-status">실행 기록 확인 중</span>
+    <span>비전 판정과 실제 제어·방송 적용 상태를 구분합니다.</span>
+  </footer>
+  <noscript><p class="connection-banner">실시간 관측 표시에는 JavaScript가 필요합니다.</p></noscript>
+</main>
+</body>
+</html>
