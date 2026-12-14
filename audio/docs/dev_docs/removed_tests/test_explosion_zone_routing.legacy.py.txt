@@ -1,0 +1,753 @@
+"""Explosion-only A/B zone routing (SAYFE_EXPLOSION_ZONE_ROUTING).  Fake outputs only:
+mock/fake playback objects, temporary WAVs and events.jsonl; no device, no real broadcast."""
+import json
+import os
+import tempfile
+import threading
+import time
+import unittest
+import wave
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest.mock import Mock, patch
+
+from src.audio import korean_auracast_output as ko
+from src.audio.auracast_output import AuracastPlaybackQueue
+from src.audio.foreign_slots import FOREIGN_A, FOREIGN_B
+from src.events import fast_path_journal as fpj
+from src.safety import fast_path
+from src.sensors import audio_event_fast_path as aef
+
+KST = timezone(timedelta(hours=9))
+EXPLOSION = "EXPLOSION_SUSPECTED"
+GAS, EQUIP = "GAS_DANGER", "WORKER_IN_EQUIPMENT_ZONE"
+
+
+def _wav(path: Path, rate: int, seconds: float, value: int = 500) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(int(value).to_bytes(2, "little", signed=True) * int(rate * seconds))
+
+
+class _FakeStdin:
+    def __init__(self):
+        self.writes, self.release = [], None
+
+    def write(self, data):
+        if self.release is not None:
+            self.release.wait(5)
+        self.writes.append(data)
+
+    def flush(self):
+        pass
+
+    def close(self):
+        pass
+
+
+class _FakeProc:
+    def __init__(self, *a, **k):
+        self.stdin = _FakeStdin()
+
+    def poll(self):
+        return None
+
+    def terminate(self):
+        pass
+
+    def wait(self, timeout=None):
+        return 0
+
+    def kill(self):
+        pass
+
+
+class Base(unittest.TestCase):
+    """Mock playback; the explosion WAVs are 0.2 s temp files (ZH/VI 10 chunks, KO 0.2 s)."""
+
+    def setUp(self):
+        fast_path._reset_event_state_for_tests()
+        self.addCleanup(fast_path._reset_event_state_for_tests)
+        self.clock = [1000.0]
+        self.playback = Mock()
+        self.playback.preempt.return_value = 5
+        self.playback.current_generation.return_value = 5
+        self.playback.enqueue_slot_wav.return_value = 400        # 8.0 s per language
+        self.playback.pending_chunks.return_value = {}
+        self.playback.pending_slot_chunks.return_value = Mock()  # unobservable: no drain watcher claims
+        assignment = Mock()
+        assignment.slot_for.side_effect = {"zh": FOREIGN_A, "vi": FOREIGN_B}.__getitem__
+        self.ko = Mock(return_value=True)
+        self.root = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: None)
+        for lang, rate in (("ko", 16000), ("zh", 22050), ("vi", 22050)):
+            _wav(self.root / "cand" / lang / f"explosion_{lang}_warning.wav", rate, 0.2)
+        self.path = self.root / "events.jsonl"
+        fpj.configure(fpj.FastPathJournal(self.path))
+        self.addCleanup(fpj.configure, None)
+        stack = [
+            patch.object(fast_path, "_monotonic", lambda: self.clock[0]),
+            patch.object(fast_path, "get_auracast_playback", return_value=self.playback),
+            patch.object(fast_path, "request_korean_fast_path", self.ko),
+            patch.object(fast_path, "candidate_wav_dir", return_value=self.root / "cand"),
+            patch("src.audio.foreign_slots.runtime_assignment", return_value=(assignment, None)),
+            patch("builtins.print"),
+        ]
+        for p in stack:
+            p.start()
+            self.addCleanup(p.stop)
+
+    def routing(self, value="1"):
+        patcher = patch.dict(os.environ, {fast_path.ZONE_ROUTING_ENV: value})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def rows(self):
+        if not self.path.exists():
+            return []
+        return [json.loads(line) for line in self.path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+    def stage(self, journal_id, stage):
+        return next((r for r in self.rows() if r["journal_id"] == journal_id and r["stage"] == stage), None)
+
+
+class CoreRoutingTests(Base):
+    def test_a_zone_requests_ko_only(self):
+        self.routing()
+        result = fast_path.trigger_fast_path(EXPLOSION, zone="A")
+        self.assertEqual(result["routes"], ["ko"])
+        self.assertEqual(self.ko.call_count, 1)
+        self.assertTrue(str(self.ko.call_args.args[0]).endswith("explosion_ko_warning.wav"))
+        self.playback.enqueue_slot_wav.assert_not_called()
+        self.playback.preempt.assert_not_called()                # ZH/VI general queue untouched
+        self.assertIsNone(result["zh_chunks"])
+        self.assertIsNone(result["vi_chunks"])
+
+    def test_b_zone_requests_zh_vi_only(self):
+        self.routing()
+        result = fast_path.trigger_fast_path(EXPLOSION, zone="B")
+        self.assertEqual(result["routes"], ["zh", "vi"])
+        self.ko.assert_not_called()                              # KO general queue untouched
+        slots = [c.args[0] for c in self.playback.enqueue_slot_wav.call_args_list]
+        self.assertEqual(slots, [FOREIGN_A, FOREIGN_B])
+        self.assertEqual(self.playback.preempt.call_count, 1)    # ZH/VI general is preempted as before
+        self.assertIsNone(result["ko_requested"])
+
+    def test_a_and_b_at_the_same_time_are_independent(self):
+        self.routing()
+        a = fast_path.trigger_fast_path(EXPLOSION, zone="A")
+        b = fast_path.trigger_fast_path(EXPLOSION, zone="B")
+        self.assertNotIn("deduplicated", a)
+        self.assertNotIn("deduplicated", b)
+        self.assertEqual(self.ko.call_count, 1)
+        self.assertEqual(self.playback.enqueue_slot_wav.call_count, 2)
+        self.assertEqual(self.playback.preempt.call_count, 1)    # only B touches ZH/VI
+
+    def test_b_then_a_within_8_8_seconds_is_not_deduplicated(self):
+        self.routing()
+        fast_path.trigger_fast_path(EXPLOSION, zone="B")
+        self.clock[0] += 3.0
+        a = fast_path.trigger_fast_path(EXPLOSION, zone="A")
+        self.assertNotIn("deduplicated", a)
+        self.assertEqual(self.ko.call_count, 1)
+        self.playback.preempt.assert_called_once()
+
+    def test_same_zone_repeat_is_still_deduplicated(self):
+        self.routing()
+        fast_path.trigger_fast_path(EXPLOSION, zone="A")
+        self.clock[0] += 0.3                                     # KO window = 0.2 s WAV + 0.5 s margin
+        again = fast_path.trigger_fast_path(EXPLOSION, zone="A")
+        self.assertTrue(again["deduplicated"])
+        self.assertEqual(self.ko.call_count, 1)
+        fast_path.trigger_fast_path(EXPLOSION, zone="B")
+        self.clock[0] += 1.0
+        self.assertTrue(fast_path.trigger_fast_path(EXPLOSION, zone="B")["deduplicated"])
+        self.assertEqual(self.playback.enqueue_slot_wav.call_count, 2)
+
+    def test_zone_plays_again_after_its_window(self):
+        self.routing()
+        fast_path.trigger_fast_path(EXPLOSION, zone="A")
+        self.clock[0] += 5.0                                     # 0.2 s WAV + margin has ended
+        self.assertNotIn("deduplicated", fast_path.trigger_fast_path(EXPLOSION, zone="A"))
+        self.assertEqual(self.ko.call_count, 2)
+
+    def test_channel_state_is_per_channel(self):
+        self.routing()
+        fast_path.trigger_fast_path(EXPLOSION, zone="A")
+        self.assertTrue(fast_path.emergency_active())            # legacy global view
+        self.assertTrue(fast_path.emergency_active("ko"))
+        self.assertFalse(fast_path.emergency_active("foreign"))  # ZH/VI general must not be discarded
+        self.clock[0] += 5.0
+        fast_path.trigger_fast_path(EXPLOSION, zone="B")
+        self.assertTrue(fast_path.emergency_active("foreign"))
+        self.assertFalse(fast_path.emergency_active("ko"))
+        with self.assertRaises(ValueError):
+            fast_path.emergency_active("nope")
+
+    def test_legacy_busy_until_still_means_every_channel(self):
+        fast_path._busy_until = fast_path._monotonic() + 100
+        self.assertTrue(fast_path.emergency_active())
+        self.assertTrue(fast_path.emergency_active("ko"))
+        self.assertTrue(fast_path.emergency_active("foreign"))
+
+    def test_gas_and_excavator_stay_three_languages_even_with_a_zone(self):
+        self.routing()
+        for event in (GAS, EQUIP):
+            fast_path._reset_event_state_for_tests()
+            self.ko.reset_mock()
+            self.playback.enqueue_slot_wav.reset_mock()
+            self.playback.preempt.reset_mock()
+            result = fast_path.trigger_fast_path(event, zone="A")      # zone is ignored for them
+            self.assertNotIn("routes", result)
+            self.assertEqual(self.ko.call_count, 1)
+            self.assertEqual(self.playback.enqueue_slot_wav.call_count, 2)
+            self.assertEqual(self.playback.preempt.call_count, 1)
+
+    def test_gas_after_zone_a_chains_ko_and_does_not_delete_it(self):
+        self.routing()
+        fast_path.trigger_fast_path(EXPLOSION, zone="A")
+        self.clock[0] += 1.0
+        fast_path.trigger_fast_path(GAS)
+        self.assertEqual(self.ko.call_count, 2)                   # KO FIFO after the explosion warning
+        self.assertEqual(self.playback.preempt.call_count, 1)     # ZH/VI were free: normal preempt for gas
+
+    def test_zone_b_during_gas_never_preempts_gas(self):
+        self.routing()
+        fast_path.trigger_fast_path(GAS)
+        self.clock[0] += 1.0
+        fast_path.trigger_fast_path(EXPLOSION, zone="B")
+        self.assertEqual(self.playback.preempt.call_count, 1)     # only gas preempted
+        self.assertEqual(self.ko.call_count, 1)                   # no KO for B
+
+    def test_zone_a_during_gas_is_queued_after_it_on_ko(self):
+        self.routing()
+        fast_path.trigger_fast_path(GAS)
+        self.clock[0] += 1.0
+        a = fast_path.trigger_fast_path(EXPLOSION, zone="A")
+        self.assertNotIn("deduplicated", a)
+        self.assertEqual(self.ko.call_count, 2)
+        self.assertTrue(fast_path.emergency_active("ko"))
+
+
+class SwitchOffTests(Base):
+    def test_default_is_off_and_keeps_three_languages(self):
+        self.assertNotIn(fast_path.ZONE_ROUTING_ENV, os.environ)
+        self.assertFalse(fast_path.explosion_zone_routing_enabled())
+        for zone in ("A", "B", None):
+            fast_path._reset_event_state_for_tests()
+            self.ko.reset_mock()
+            self.playback.enqueue_slot_wav.reset_mock()
+            result = fast_path.trigger_fast_path(EXPLOSION, zone=zone)
+            self.assertNotIn("routes", result)
+            self.assertEqual(self.ko.call_count, 1)
+            self.assertEqual(self.playback.enqueue_slot_wav.call_count, 2)
+
+    def test_explicit_zero_is_off_and_a_b_share_one_window_like_before(self):
+        self.routing("0")
+        fast_path.trigger_fast_path(EXPLOSION, zone="A")
+        self.clock[0] += 1.0
+        self.assertTrue(fast_path.trigger_fast_path(EXPLOSION, zone="B")["deduplicated"])
+
+    def test_off_result_keys_and_state_match_the_legacy_call(self):
+        legacy = fast_path.trigger_fast_path(EXPLOSION)
+        fast_path._reset_event_state_for_tests()
+        zoned = fast_path.trigger_fast_path(EXPLOSION, zone="A")
+        self.assertEqual(set(legacy), set(zoned))
+        self.assertEqual(legacy["ko_requested"], zoned["ko_requested"])
+        self.assertEqual(legacy["zh_chunks"], zoned["zh_chunks"])
+
+    def test_off_bridge_calls_trigger_with_one_argument(self):
+        bridge, trigger = _bridge()
+        bridge.evaluate(_snapshot([_event("B_EXPLOSION", "e1", zone="B", camera="CAM3")]))
+        trigger.assert_called_once_with(EXPLOSION)
+
+
+def _iso(epoch):
+    return datetime.fromtimestamp(epoch, KST).isoformat(timespec="milliseconds")
+
+
+NOW = time.time()
+
+
+def _event(name, event_id, zone=None, camera=None, age=1.0, **extra):
+    item = {"event": name, "event_id": event_id, "label": "Explosion", "score": 0.6,
+            "occurred_at": _iso(NOW - age)}
+    if zone is not None:
+        item["zone"] = zone
+    if camera is not None:
+        item["camera_id"] = camera
+    item.update(extra)
+    return item
+
+
+def _snapshot(items, boot="boot-1", seq=1):
+    return {"watchdog_status": "NORMAL", "boot_id": boot, "heartbeat_seq": seq,
+            "heartbeat_timeout_sec": 3.5, "heartbeat_age_sec": 0.3,
+            "last_heartbeat_at": _iso(NOW - 0.4), "published_at": _iso(NOW - 0.1),
+            "audio_events": items}
+
+
+def _bridge(trigger=None):
+    trigger = trigger or Mock(return_value={"event": EXPLOSION})
+    return aef.AudioEventFastPathBridge("/x", trigger, wall=lambda: NOW), trigger
+
+
+class ZoneResolutionTests(unittest.TestCase):
+    def test_consistent_sources(self):
+        self.assertEqual(aef.resolve_explosion_zone({}, "A_EXPLOSION"), ("A", None))
+        self.assertEqual(aef.resolve_explosion_zone({"zone": "b", "camera_id": "CAM3"}, "B_EXPLOSION"), ("B", None))
+        self.assertEqual(aef.resolve_explosion_zone({"zone": "A", "camera_id": "CAM2"}, "A_EXPLOSION"), ("A", None))
+        # Current Vision contract example: explicit zone is authoritative even
+        # when a deployment's camera numbering differs from the legacy map.
+        self.assertEqual(aef.resolve_explosion_zone({"zone": "B", "camera_id": "CAM2"}, "B_EXPLOSION"), ("B", None))
+        self.assertEqual(aef.resolve_explosion_zone({"zone": "A", "camera_id": "CAM3"}, "A_EXPLOSION"), ("A", None))
+        self.assertEqual(aef.resolve_explosion_zone({"zone": "", "camera_id": None}, "A_EXPLOSION"), ("A", None))
+
+    def test_mismatch_or_unclear_falls_back_with_a_reason(self):
+        cases = [
+            ({"zone": "B"}, "A_EXPLOSION"),
+            ({"camera_id": "CAM3"}, "A_EXPLOSION"),
+            ({"zone": "C"}, "A_EXPLOSION"),
+            ({"zone": 7}, "B_EXPLOSION"),
+            ({"camera_id": "CAM9"}, "B_EXPLOSION"),
+            ({"camera_id": ["CAM3"]}, "B_EXPLOSION"),
+        ]
+        for item, name in cases:
+            zone, note = aef.resolve_explosion_zone(item, name)
+            self.assertIsNone(zone, item)
+            self.assertIn("3개 국어 전체", note)
+
+
+class BridgeChainTests(Base):
+    """Vision event -> bridge -> Fast Path -> events.jsonl, fake outputs."""
+
+    def setUp(self):
+        super().setUp()
+        self.routing()
+        self.bridge = aef.AudioEventFastPathBridge(
+            "/x", fast_path.trigger_fast_path, wall=lambda: NOW)
+
+    def feed(self, *items, boot="boot-1", seq=1):
+        return self.bridge.evaluate(_snapshot(list(items), boot=boot, seq=seq))
+
+    def test_a_explosion_event_asks_for_ko_only_and_records_it(self):
+        self.feed(_event("A_EXPLOSION", "a1", zone="A", camera="CAM1"))
+        self.ko.assert_called_once()
+        self.playback.enqueue_slot_wav.assert_not_called()
+        queued = self.stage("audio:boot-1:a1", "QUEUED")
+        self.assertEqual(queued["routes"], ["ko"])
+        self.assertEqual(queued["zone"], "A")
+        self.assertIs(queued["ko_requested"], True)
+        self.assertNotIn("zh_chunks", queued)
+        self.assertNotIn("vi_chunks", queued)
+        self.assertIn("요청: KO 요청됨", queued["detail"])
+        self.assertNotIn("ZH", queued["detail"])
+        self.assertNotIn("VI", queued["detail"])
+
+    def test_b_explosion_event_asks_for_zh_vi_only_and_records_it(self):
+        self.feed(_event("B_EXPLOSION", "b1", zone="B", camera="CAM3"))
+        self.ko.assert_not_called()
+        self.assertEqual(self.playback.enqueue_slot_wav.call_count, 2)
+        queued = self.stage("audio:boot-1:b1", "QUEUED")
+        self.assertEqual(queued["routes"], ["zh", "vi"])
+        self.assertNotIn("ko_requested", queued)
+        self.assertIn("ZH 400청크", queued["detail"])
+        self.assertNotIn("KO", queued["detail"].split("큐 등록")[1])
+
+    def test_a_and_b_in_one_heartbeat_both_are_handled(self):
+        outcome = self.feed(_event("A_EXPLOSION", "a1", camera="CAM2"),
+                            _event("B_EXPLOSION", "b1", camera="CAM3"))
+        self.assertEqual(len(outcome["triggered"]), 2)
+        self.assertEqual(self.ko.call_count, 1)
+        self.assertEqual(self.playback.enqueue_slot_wav.call_count, 2)
+        stages = {(r["journal_id"], r["stage"]) for r in self.rows()}
+        self.assertIn(("audio:boot-1:a1", "QUEUED"), stages)
+        self.assertIn(("audio:boot-1:b1", "QUEUED"), stages)
+        self.assertNotIn(("audio:boot-1:b1", "DEDUPLICATED"), stages)
+
+    def test_a_then_b_a_few_seconds_apart_are_not_deduplicated(self):
+        self.feed(_event("A_EXPLOSION", "a1"))
+        self.clock[0] += 2.0
+        self.feed(_event("B_EXPLOSION", "b1"), seq=2)
+        self.assertEqual(self.ko.call_count, 1)
+        self.assertEqual(self.playback.enqueue_slot_wav.call_count, 2)
+        self.assertFalse([r for r in self.rows() if r["stage"] == "DEDUPLICATED"])
+
+    def test_same_event_id_is_never_broadcast_twice(self):
+        for seq in range(1, 6):
+            self.feed(_event("A_EXPLOSION", "a1"), seq=seq)
+            self.clock[0] += 0.5
+        self.assertEqual(self.ko.call_count, 1)
+        self.assertEqual(len([r for r in self.rows() if r["stage"] == "QUEUED"]), 1)
+
+    def test_same_zone_second_event_inside_window_is_deduplicated_and_recorded(self):
+        self.feed(_event("A_EXPLOSION", "a1"))
+        self.clock[0] += 0.3
+        self.feed(_event("A_EXPLOSION", "a2"), seq=2)
+        self.assertEqual(self.ko.call_count, 1)
+        self.assertIsNotNone(self.stage("audio:boot-1:a2", "DEDUPLICATED"))
+
+    def test_mismatch_uses_three_languages_and_records_the_reason(self):
+        self.feed(_event("A_EXPLOSION", "m1", zone="B", camera="CAM3"))
+        self.assertEqual(self.ko.call_count, 1)
+        self.assertEqual(self.playback.enqueue_slot_wav.call_count, 2)
+        detected = self.stage("audio:boot-1:m1", "DETECTED")
+        self.assertIn("구역 불일치", detected["route_note"])
+        queued = self.stage("audio:boot-1:m1", "QUEUED")
+        self.assertNotIn("routes", queued)
+        self.assertIn("구역 불일치", queued["detail"])
+        self.assertIn("3개 국어 전체", queued["detail"])
+
+    def test_unclear_camera_and_zone_values_use_three_languages(self):
+        self.feed(_event("B_EXPLOSION", "u1", zone="Z"))
+        self.assertEqual(self.ko.call_count, 1)
+        self.assertEqual(self.playback.enqueue_slot_wav.call_count, 2)
+
+    def test_siren_logic_is_unchanged_and_stays_suppressed(self):
+        outcome = self.feed(_event("A_SIREN", "s1", zone="A"))
+        self.assertTrue(any("siren_auto_broadcast_disabled" in v for v in outcome["ignored"]))
+        self.ko.assert_not_called()
+        self.assertIsNotNone(self.stage("audio:boot-1:s1", "SUPPRESSED"))
+
+    def test_history_lines_stay_compatible_with_the_ui_parser(self):
+        self.feed(_event("A_EXPLOSION", "a1", camera="CAM1"), _event("B_EXPLOSION", "b1", camera="CAM3"))
+        for row in self.rows():
+            for key in ("timestamp", "level", "source", "message", "detail", "duration"):
+                self.assertIn(key, row)
+        groups = fpj.group_by_journal(self.rows())
+        summaries = {jid: fpj.summarize(records) for jid, records in groups.items()}
+        self.assertEqual(len(summaries), 2)
+        text = " ".join(s["detail"] for s in summaries.values())
+        self.assertNotIn("성공", text)
+        self.assertNotIn("완료", text)
+
+    def test_ko_only_history_never_claims_zh_vi_output(self):
+        self.feed(_event("A_EXPLOSION", "a1"))
+        time.sleep(0.2)
+        stages = {r["stage"] for r in self.rows() if r["journal_id"] == "audio:boot-1:a1"}
+        self.assertNotIn("OUTPUT_DRAINED", stages)
+        self.assertNotIn("DRAIN_TIMEOUT", stages)
+
+    def test_ui_indicator_follows_the_routed_event(self):
+        self.feed(_event("A_EXPLOSION", "a1"))
+        view = fpj.fast_path_view(self.rows(), time.time(), True)
+        self.assertTrue(view["active"])
+        self.assertEqual(view["active_kinds"], ["폭발음 의심"])
+        later = fpj.fast_path_view(self.rows(), time.time() + 3600, True)
+        self.assertFalse(later["active"])
+
+
+class RealQueueTests(unittest.TestCase):
+    """Real ZH/VI queue object and real KO queue object, fake sinks / fake aplay."""
+
+    def setUp(self):
+        fast_path._reset_event_state_for_tests()
+        self.addCleanup(fast_path._reset_event_state_for_tests)
+        self.addCleanup(patch.stopall)
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = Path(self.tmp.name)
+        _wav(root / "cand/ko/explosion_ko_warning.wav", 48000, 0.3, 2000)
+        _wav(root / "cand/zh/explosion_zh_warning.wav", 22050, 0.3, 3000)
+        _wav(root / "cand/vi/explosion_vi_warning.wav", 22050, 0.3, 4000)
+        self.gate = threading.Event()
+        self.sunk = []
+        self.addCleanup(self.gate.set)
+        self.nrf = AuracastPlaybackQueue(sink=lambda data: (self.gate.wait(5), self.sunk.append(data)))
+        self.addCleanup(self.nrf.stop)
+        with patch.object(ko.subprocess, "Popen", _FakeProc):
+            self.kopb = ko.KoreanAuracastPlayback()
+        self.addCleanup(self.kopb.stop)
+        self.kogate = threading.Event()
+        self.kopb._process.stdin.release = self.kogate
+        self.addCleanup(self.kogate.set)
+        patch.dict(os.environ, {fast_path.ZONE_ROUTING_ENV: "1"}).start()
+        patch.object(fast_path, "get_auracast_playback", return_value=self.nrf).start()
+        patch.object(fast_path, "candidate_wav_dir", return_value=root / "cand").start()
+        patch.object(fast_path, "request_korean_fast_path",
+                     side_effect=lambda path: bool(self.kopb.enqueue_wav(path, emergency=True) >= 0)).start()
+        patch("builtins.print").start()
+        self.general = root / "general.wav"
+        _wav(self.general, 48000, 2.0, 1000)
+
+    def _general_into_zh_vi(self):
+        self.nrf.enqueue_wav(FOREIGN_A, self.general)
+        self.nrf.enqueue_wav(FOREIGN_B, self.general)
+        time.sleep(0.05)
+        return self.nrf.foreign_a_pcm_queue.qsize(), self.nrf.foreign_b_pcm_queue.qsize()
+
+    def test_a_zone_keeps_the_zh_vi_general_queue_and_generation(self):
+        before = self._general_into_zh_vi()
+        generation = self.nrf.current_generation()
+        self.assertGreater(min(before), 50)
+        fast_path.trigger_fast_path(EXPLOSION, zone="A")
+        self.assertEqual(self.nrf.current_generation(), generation)
+        self.assertGreaterEqual(self.nrf.foreign_a_pcm_queue.qsize(), min(before) - 2)
+        self.assertGreaterEqual(self.nrf.foreign_b_pcm_queue.qsize(), min(before) - 2)
+        self.assertEqual(len(self.kopb._emergency) > 0, True)               # KO got the warning
+        self.assertFalse(fast_path.emergency_active("foreign"))
+
+    def test_b_zone_keeps_the_ko_general_queue_and_emergency_queue(self):
+        general = Path(self.tmp.name) / "general.wav"
+        self.kopb.enqueue_wav(general)
+        time.sleep(0.05)
+        general_before = self.kopb._queue.qsize()
+        self.assertGreater(general_before, 100)
+        generation = self.nrf.current_generation()
+        fast_path.trigger_fast_path(EXPLOSION, zone="B")
+        self.assertEqual(self.kopb._queue.qsize(), general_before)         # untouched
+        self.assertEqual(len(self.kopb._emergency), 0)
+        self.assertEqual(self.nrf.current_generation(), generation + 1)    # ZH/VI preempt as before
+        self.assertGreater(self.nrf.foreign_a_pcm_queue.qsize(), 0)
+        self.assertGreater(self.nrf.foreign_b_pcm_queue.qsize(), 0)
+        self.assertFalse(fast_path.emergency_active("ko"))
+
+    def test_a_and_b_each_use_only_their_own_real_queue(self):
+        fast_path.trigger_fast_path(EXPLOSION, zone="A")
+        fast_path.trigger_fast_path(EXPLOSION, zone="B")
+        self.assertGreater(len(self.kopb._emergency), 0)
+        self.assertGreater(self.nrf.foreign_a_pcm_queue.qsize() + self.nrf.foreign_b_pcm_queue.qsize(), 0)
+
+
+class ChannelFailureTests(Base):
+    """BTD 700 IPC / nRF queue refusals: bounded retries, exact history, no duplicate broadcast."""
+
+    def setUp(self):
+        super().setUp()
+        self.routing()
+        self.wall = [NOW]
+        self.bridge = aef.AudioEventFastPathBridge(
+            "/x", fast_path.trigger_fast_path, wall=lambda: self.wall[0])
+
+    def feed(self, *items, seq=1):
+        return self.bridge.evaluate(_snapshot(list(items), seq=seq))
+
+    def step(self, seconds=0.6):
+        self.wall[0] += seconds
+        self.clock[0] += seconds
+
+    def verdicts(self, outcome):
+        return outcome["triggered"] + outcome["ignored"]
+
+    def stages(self, journal_id):
+        return [(r["stage"], r.get("attempt"), bool(r.get("final"))) for r in self.rows()
+                if r["journal_id"] == journal_id]
+
+    # -- 1 / 2 / 3: Korean request success, retry success, persistent failure
+    def test_a_zone_ko_request_ok_has_no_failure_line(self):
+        outcome = self.feed(_event("A_EXPLOSION", "a1", zone="A", camera="CAM1"))
+        self.assertEqual(self.verdicts(outcome), ["triggered:A_EXPLOSION:EXPLOSION_SUSPECTED"])
+        self.assertNotIn("FAILED", [r["stage"] for r in self.rows()])
+        self.assertEqual(self.ko.call_count, 1)
+
+    def test_a_zone_one_failure_then_retry_succeeds_once(self):
+        self.ko.side_effect = [False, True]
+        first = self.feed(_event("A_EXPLOSION", "a1", zone="A", camera="CAM1"))
+        self.assertEqual(self.verdicts(first), ["A_EXPLOSION:trigger_failed_retry"])
+        failed = self.stage("audio:boot-1:a1", "FAILED")
+        self.assertIn("한국어(KO)", failed["error"])
+        self.assertNotIn("QUEUED", [r["stage"] for r in self.rows()])      # not shown as handled
+        # inside the retry delay nothing is asked again
+        self.assertEqual(self.verdicts(self.feed(_event("A_EXPLOSION", "a1", zone="A"), seq=2)),
+                         ["A_EXPLOSION:retry_wait"])
+        self.assertEqual(self.ko.call_count, 1)
+        self.step()
+        second = self.feed(_event("A_EXPLOSION", "a1", zone="A", camera="CAM1"), seq=3)
+        self.assertEqual(self.verdicts(second), ["triggered:A_EXPLOSION:EXPLOSION_SUSPECTED"])
+        self.assertEqual(self.ko.call_count, 2)
+        self.assertIn(("QUEUED", 2, False), self.stages("audio:boot-1:a1"))
+        queued = [r for r in self.rows() if r["stage"] == "QUEUED"][0]
+        self.assertIn("재시도 2회차", queued["detail"])
+        # the same event_id arriving again (60 s repetition) never broadcasts again
+        for n in range(4, 8):
+            self.step(0.3)
+            self.assertEqual(self.verdicts(self.feed(_event("A_EXPLOSION", "a1", zone="A"), seq=n)), [])
+        self.assertEqual(self.ko.call_count, 2)                           # one failed + one delivered
+        self.assertEqual(self.playback.enqueue_slot_wav.call_count, 0)    # never fell over to ZH/VI
+
+    def test_a_zone_persistent_failure_ends_in_final_failed(self):
+        self.ko.return_value = False
+        outcomes = []
+        for n in range(1, 4):
+            outcomes.append(self.verdicts(self.feed(_event("A_EXPLOSION", "a1", zone="A"), seq=n)))
+            self.step()
+        self.assertEqual([o[0] for o in outcomes], [
+            "A_EXPLOSION:trigger_failed_retry", "A_EXPLOSION:trigger_failed_retry",
+            "A_EXPLOSION:trigger_failed_final"])
+        self.assertEqual(self.ko.call_count, 3)
+        final = [r for r in self.rows() if r["stage"] == "FAILED" and r.get("final")][0]
+        self.assertEqual(final["attempts"], 3)
+        self.assertEqual(final["level"], "CRITICAL")
+        self.assertNotIn("QUEUED", [r["stage"] for r in self.rows()])
+        text = fpj.summarize(fpj.group_by_journal(self.rows())["audio:boot-1:a1"])["detail"]
+        self.assertIn("최종 실패(총 3회 시도)", text)
+        self.assertNotIn("큐 등록", text)
+        self.assertNotIn("성공", text)
+        # nothing is attempted any more, not even by later heartbeats
+        for n in range(4, 8):
+            self.step()
+            self.feed(_event("A_EXPLOSION", "a1", zone="A"), seq=n)
+        self.assertEqual(self.ko.call_count, 3)
+        self.assertEqual(self.playback.enqueue_slot_wav.call_count, 0)
+        view = fpj.fast_path_view(self.rows(), time.time(), True)
+        self.assertFalse(view["active"])
+
+    def test_failed_request_opens_no_window_so_a_later_event_is_not_deduplicated(self):
+        self.ko.side_effect = [False, True]
+        failed = fast_path.trigger_fast_path(EXPLOSION, zone="A")
+        self.assertEqual(list(failed["failed"]), ["ko"])
+        self.assertFalse(fast_path.emergency_active("ko"))
+        self.assertIs(failed["ko_requested"], False)
+        ok = fast_path.trigger_fast_path(EXPLOSION, zone="A")
+        self.assertNotIn("deduplicated", ok)
+        self.assertNotIn("failed", ok)
+        self.assertTrue(fast_path.emergency_active("ko"))
+
+    # -- unclear outcome: no blind retry
+    def test_unclear_ko_outcome_is_not_retried(self):
+        self.ko.side_effect = RuntimeError("pipe state unknown")
+        outcome = self.feed(_event("A_EXPLOSION", "a1", zone="A"))
+        self.assertEqual(self.verdicts(outcome), ["A_EXPLOSION:trigger_failed_final"])
+        final = [r for r in self.rows() if r["stage"] == "FAILED" and r.get("final")][0]
+        self.assertIn("불명확", final["error"])
+        for n in range(2, 5):
+            self.step()
+            self.feed(_event("A_EXPLOSION", "a1", zone="A"), seq=n)
+        self.assertEqual(self.ko.call_count, 1)
+
+    # -- B zone partial success
+    def test_b_zone_partial_failure_resends_only_the_missing_language(self):
+        self.playback.enqueue_slot_wav.side_effect = [400, RuntimeError("VI PCM queue full"), 400]
+        first = self.feed(_event("B_EXPLOSION", "b1", zone="B", camera="CAM3"))
+        self.assertEqual(self.verdicts(first), ["B_EXPLOSION:trigger_failed_retry"])
+        rows = {(r["stage"], r.get("attempt")): r for r in self.rows()}
+        self.assertEqual(rows[("QUEUED", None)]["routes"], ["zh"])          # ZH really queued
+        self.assertIn("베트남어(VI)", rows[("FAILED", None)]["error"])
+        self.assertNotIn("ko_requested", rows[("QUEUED", None)])
+        self.step()
+        second = self.feed(_event("B_EXPLOSION", "b1", zone="B", camera="CAM3"), seq=2)
+        self.assertEqual(self.verdicts(second), ["triggered:B_EXPLOSION:EXPLOSION_SUSPECTED"])
+        slots = [c.args[0] for c in self.playback.enqueue_slot_wav.call_args_list]
+        self.assertEqual(slots, [FOREIGN_A, FOREIGN_B, FOREIGN_B])          # ZH not sent twice
+        self.assertEqual(self.playback.preempt.call_count, 1)               # retry never wipes the ZH just queued
+        self.ko.assert_not_called()
+        retried = [r for r in self.rows() if r["stage"] == "QUEUED" and r.get("attempt") == 2][0]
+        self.assertEqual(retried["routes"], ["vi"])
+
+    def test_b_zone_one_language_never_succeeds_ends_final_and_keeps_the_other(self):
+        self.playback.enqueue_slot_wav.side_effect = (
+            lambda slot, wav: 400 if slot == FOREIGN_A else (_ for _ in ()).throw(RuntimeError("VI queue full")))
+        for n in range(1, 4):
+            self.feed(_event("B_EXPLOSION", "b1", zone="B"), seq=n)
+            self.step()
+        final = [r for r in self.rows() if r["stage"] == "FAILED" and r.get("final")][0]
+        self.assertIn("ZH", final["error"])                                 # ZH was queued, mentioned as such
+        zh_calls = [c for c in self.playback.enqueue_slot_wav.call_args_list if c.args[0] == FOREIGN_A]
+        self.assertEqual(len(zh_calls), 1)
+
+    def test_b_zone_normal_broadcast_is_unchanged(self):
+        outcome = self.feed(_event("B_EXPLOSION", "b1", zone="B", camera="CAM3"))
+        self.assertEqual(self.verdicts(outcome), ["triggered:B_EXPLOSION:EXPLOSION_SUSPECTED"])
+        self.assertEqual(self.playback.enqueue_slot_wav.call_count, 2)
+        self.assertNotIn("FAILED", [r["stage"] for r in self.rows()])
+
+    # -- independence of A and B while A is failing
+    def test_a_failing_does_not_disturb_b(self):
+        self.ko.return_value = False
+        outcome = self.feed(_event("A_EXPLOSION", "a1", zone="A"), _event("B_EXPLOSION", "b1", zone="B"))
+        self.assertIn("triggered:B_EXPLOSION:EXPLOSION_SUSPECTED", outcome["triggered"])
+        self.assertIn("A_EXPLOSION:trigger_failed_retry", outcome["ignored"])
+        self.assertEqual(self.playback.enqueue_slot_wav.call_count, 2)
+        for n in range(2, 4):
+            self.step()
+            self.feed(_event("A_EXPLOSION", "a1", zone="A"), _event("B_EXPLOSION", "b1", zone="B"), seq=n)
+        self.assertEqual(self.playback.enqueue_slot_wav.call_count, 2)       # B was never repeated
+        self.assertEqual(self.ko.call_count, 3)
+        self.assertIsNotNone(self.stage("audio:boot-1:b1", "QUEUED"))
+        self.assertEqual(len([r for r in self.rows() if r["journal_id"] == "audio:boot-1:b1"
+                              and r["stage"] == "FAILED"]), 0)
+
+    def test_expired_event_during_retries_is_closed_with_a_final_failure(self):
+        self.ko.return_value = False
+        self.feed(_event("A_EXPLOSION", "a1", zone="A"))
+        stale = _snapshot([_event("A_EXPLOSION", "a1", zone="A", age=60.0)], seq=2)
+        self.step()
+        self.bridge.evaluate(stale)
+        self.assertTrue([r for r in self.rows() if r["stage"] == "FAILED" and r.get("final")])
+
+    # -- OFF / other events keep the old behaviour
+    def test_switch_off_a_ko_failure_behaves_like_before(self):
+        patch.dict(os.environ, {fast_path.ZONE_ROUTING_ENV: "0"}).start()
+        self.addCleanup(patch.stopall)
+        self.ko.return_value = False
+        outcome = self.feed(_event("A_EXPLOSION", "a1", zone="A"))
+        self.assertEqual(self.verdicts(outcome), ["triggered:A_EXPLOSION:EXPLOSION_SUSPECTED"])
+        self.assertEqual(self.playback.enqueue_slot_wav.call_count, 2)       # ZH/VI still go out
+        self.assertEqual(self.ko.call_count, 1)
+        self.assertEqual([r for r in self.rows() if r["stage"] == "FAILED"], [])
+
+    def test_zone_mismatch_fallback_with_ko_failure_behaves_like_before(self):
+        self.ko.return_value = False
+        outcome = self.feed(_event("A_EXPLOSION", "m1", zone="B", camera="CAM3"))
+        self.assertEqual(self.verdicts(outcome), ["triggered:A_EXPLOSION:EXPLOSION_SUSPECTED"])
+        self.assertEqual(self.playback.enqueue_slot_wav.call_count, 2)
+
+    def test_gas_and_excavator_ignore_ko_failure_exactly_as_before(self):
+        self.ko.return_value = False
+        for event in (GAS, EQUIP):
+            fast_path._reset_event_state_for_tests()
+            result = fast_path.trigger_fast_path(event)
+            self.assertNotIn("failed", result)
+            self.assertNotIn("routes", result)
+            self.assertIs(result["ko_requested"], False)
+
+    def test_ipc_success_text_does_not_claim_playback(self):
+        self.feed(_event("A_EXPLOSION", "a1", zone="A"))
+        queued = self.stage("audio:boot-1:a1", "QUEUED")
+        self.assertIn("KO 큐 소진은 이 프로세스에서 확인 불가", queued["detail"])
+        self.assertNotIn("완료", queued["detail"])
+
+
+class AdminBroadcastTests(Base):
+    """Admin STT -> translation -> TTS (real process_wav code, fake engines)."""
+
+    def _ns(self):
+        from tests.test_stale_general_discard import _setup
+        ns, _ = _setup()
+        return ns
+
+    def test_admin_broadcast_is_normal_without_any_emergency(self):
+        ns = self._ns()
+        self.assertEqual(ns["process_wav"](Path("/unused/a.wav")), "ok")
+        self.assertEqual(ns["run_one_tts_streaming"].call_count, 2)
+
+    def test_a_zone_explosion_does_not_discard_zh_vi_general_broadcast(self):
+        self.routing()
+        fast_path.trigger_fast_path(EXPLOSION, zone="A")             # KO channel only
+        ns = self._ns()
+        self.assertEqual(ns["process_wav"](Path("/unused/a.wav")), "ok")
+        self.assertEqual(ns["run_one_tts_streaming"].call_count, 2)
+
+    def test_b_zone_explosion_discards_zh_vi_general_broadcast(self):
+        self.routing()
+        fast_path.trigger_fast_path(EXPLOSION, zone="B")
+        ns = self._ns()
+        self.assertEqual(ns["process_wav"](Path("/unused/a.wav")), "preempted_by_fast_path")
+        ns["run_one_tts_streaming"].assert_not_called()
+
+    def test_gas_still_discards_zh_vi_general_broadcast(self):
+        fast_path.trigger_fast_path(GAS)
+        ns = self._ns()
+        self.assertEqual(ns["process_wav"](Path("/unused/a.wav")), "preempted_by_fast_path")
+
+    def test_switch_off_explosion_discards_like_before(self):
+        fast_path.trigger_fast_path(EXPLOSION, zone="A")             # routing OFF -> all three
+        ns = self._ns()
+        self.assertEqual(ns["process_wav"](Path("/unused/a.wav")), "preempted_by_fast_path")
+
+
+if __name__ == "__main__":
+    unittest.main()

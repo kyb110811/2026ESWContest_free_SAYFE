@@ -1,0 +1,36 @@
+============================================================================
+PREEMPTION LATENCY BENCHMARK
+============================================================================
+
+Event                    : GAS_DANGER
+Runs                     : 30
+Completed                : 30/30
+Failures                 : 0
+
+[SAFE PATH PCM CLEARED]
+ZH Mean queued before    : 634.0 chunks
+VI Mean queued before    : 538.0 chunks
+
+[ZH PREEMPTION -> FAST FIRST WRITE]
+Mean                     : 22.495 ms
+P50                      : 20.212 ms
+P95                      : 30.468 ms
+Min                      : 14.135 ms
+Max                      : 34.236 ms
+
+[VI PREEMPTION -> FAST FIRST WRITE]
+Mean                     : 43.150 ms
+P50                      : 40.946 ms
+P95                      : 51.199 ms
+Min                      : 34.535 ms
+Max                      : 54.948 ms
+
+NOTE:
+- Safe Path PCM이 queue에 존재하는 상태에서 GAS_DANGER를 발생시킴.
+- preempt()가 기존 ZH/VI Safe Path PCM을 제거하는지 확인.
+- 이후 Fast Path의 첫 playback write까지 latency를 측정.
+- Bluetooth LE Audio 무선/수신기 자체 지연은 포함하지 않음.
+
+CSV     : benchmark/final/preemption_30_results.csv
+SUMMARY : benchmark/final/preemption_30_summary.txt
+============================================================================

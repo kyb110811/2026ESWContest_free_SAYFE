@@ -1,0 +1,46 @@
+test_env_file_keeps_the_running_configuration_and_lets_the_shell_win (test_start_sayfe.DefaultsFileTests) ... ok
+test_setup_script_uses_verified_complete_building_configuration (test_start_sayfe.DefaultsFileTests) ... ok
+test_btd700_and_nrf_usb_presence (test_start_sayfe.PreflightTests) ... ok
+test_btd700_stream_requires_a_live_aplay_after_the_worker_is_up (test_start_sayfe.PreflightTests) ... ok
+test_everything_ok_is_ready_and_only_get_requests_were_made (test_start_sayfe.PreflightTests) ... ok
+test_excavator_esp32_disconnected_blocks_by_default (test_start_sayfe.PreflightTests) ... ok
+test_gas_ble_not_connected_is_not_ready (test_start_sayfe.PreflightTests) ... ok
+test_gas_connected_but_no_recent_data_is_not_ready (test_start_sayfe.PreflightTests) ... ok
+test_gas_status_file_not_updating_is_not_ready (test_start_sayfe.PreflightTests) ... ok
+test_heartbeat_and_http_are_reported_separately (test_start_sayfe.PreflightTests) ... ok
+test_lan_address_check (test_start_sayfe.PreflightTests) ... ok
+test_manual_reset_required_is_reported_and_never_cleared (test_start_sayfe.PreflightTests) ... ok
+test_nrf_serial_uses_the_stable_by_id_path (test_start_sayfe.PreflightTests) ... ok
+test_nrf_setup_result_is_taken_from_the_start_log_only (test_start_sayfe.PreflightTests) ... ok
+test_optional_devices_are_still_shown_but_do_not_block (test_start_sayfe.PreflightTests) ... ok
+test_stale_heartbeat_file_is_not_normal (test_start_sayfe.PreflightTests) ... ok
+test_ui_down_is_not_ready_and_does_not_claim_the_rest (test_start_sayfe.PreflightTests) ... ok
+test_vision_device_fault_cam2_is_not_ready_and_names_the_cause (test_start_sayfe.PreflightTests) ... ok
+test_wait_gives_up_and_stays_not_ready (test_start_sayfe.PreflightTests) ... ok
+test_wait_returns_as_soon_as_everything_is_ready (test_start_sayfe.PreflightTests) ... ok
+test_worker_not_started_or_loading_is_never_ready (test_start_sayfe.PreflightTests) ... ok
+test_auto_start_broadcast_is_a_separate_option_and_reaches_ready (test_start_sayfe.ScriptTests) ... ok
+test_auto_start_with_a_failed_device_is_not_ready (test_start_sayfe.ScriptTests) ... ok
+test_check_mode_changes_nothing_and_starts_nothing (test_start_sayfe.ScriptTests) ... ok
+test_check_mode_reports_not_ready_with_causes_and_actions (test_start_sayfe.ScriptTests) ... ok
+test_consent_is_required_without_yes (test_start_sayfe.ScriptTests) ... ok
+test_failed_pre_start_check_does_not_start_anything (test_start_sayfe.ScriptTests) ... ok
+test_force_starts_despite_a_failed_pre_start_check (test_start_sayfe.ScriptTests) ... ok
+test_lan_is_connected_only_when_missing (test_start_sayfe.ScriptTests) ... ok
+test_port_in_use_by_another_program_aborts_without_killing_anything (test_start_sayfe.ScriptTests) ... ok
+test_running_ui_is_checked_not_restarted (test_start_sayfe.ScriptTests) ... ok
+/usr/lib/python3.10/subprocess.py:1072: ResourceWarning: subprocess 353 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_script_never_contains_kill_or_reset_commands (test_start_sayfe.ScriptTests) ... ok
+test_second_launcher_is_refused_while_one_is_running (test_start_sayfe.ScriptTests) ... ok
+/usr/lib/python3.10/subprocess.py:1072: ResourceWarning: subprocess 376 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_start_without_broadcast_is_never_ready_and_never_posts_start (test_start_sayfe.ScriptTests) ... ok
+test_syntax_and_help (test_start_sayfe.ScriptTests) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 57.481s
+
+OK

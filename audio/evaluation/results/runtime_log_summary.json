@@ -1,0 +1,176 @@
+{
+  "safe_path": {
+    "rows": 144,
+    "status_counts": {
+      "ok": 114,
+      "translation_blocked": 27,
+      "stt_dropped": 3
+    },
+    "first_timestamp": "2026-11-05T16:00:02.950",
+    "last_timestamp": "2026-12-11T14:05:11.266",
+    "stt_sec_status_ok": {
+      "n": 114,
+      "mean": 0.636,
+      "p50": 0.633,
+      "p95": 0.726,
+      "min": 0.392,
+      "max": 2.182
+    },
+    "translation_sec_status_ok": {
+      "n": 114,
+      "mean": 0.182,
+      "p50": 0.163,
+      "p95": 0.48,
+      "min": 0.0,
+      "max": 1.233
+    },
+    "tts_wall_sec_status_ok": {
+      "n": 114,
+      "mean": 1.471,
+      "p50": 1.615,
+      "p95": 1.988,
+      "min": 0.524,
+      "max": 4.078
+    },
+    "post_utterance_total_sec_status_ok": {
+      "n": 114,
+      "mean": 2.297,
+      "p50": 2.369,
+      "p95": 3.02,
+      "min": 1.34,
+      "max": 7.521
+    },
+    "stt_sec_all_rows": {
+      "n": 141,
+      "mean": 0.634,
+      "p50": 0.633,
+      "p95": 0.715,
+      "min": 0.392,
+      "max": 2.182
+    },
+    "fallback_used_true_in_ok": 1,
+    "all_safe_true_in_ok": 51
+  },
+  "fast_path": {
+    "first_at": "2026-11-05T16:21:23.336+09:00",
+    "last_at": "2026-12-11T14:41:38.780+09:00",
+    "stage_counts": {
+      "-/BTD700_IPC_ACCEPTED": 705,
+      "-/BTD700_IPC_RECEIVED": 705,
+      "-/BTD700_PCM_WRITE": 538,
+      "-/BTD700_QUEUE_ACCEPTED": 705,
+      "-/KO_FIRST_WRITE": 167,
+      "EXPLOSION_SUSPECTED/DEDUPLICATED": 7,
+      "EXPLOSION_SUSPECTED/FOREIGN_FIRST_WRITE": 34,
+      "EXPLOSION_SUSPECTED/QUEUED": 34,
+      "EXPLOSION_SUSPECTED/RECEIVED": 41,
+      "EXPLOSION_SUSPECTED/TRIGGER_START": 41,
+      "GAS_DANGER/FOREIGN_FIRST_WRITE": 38,
+      "GAS_DANGER/QUEUED": 38,
+      "GAS_DANGER/RECEIVED": 38,
+      "GAS_DANGER/TRIGGER_START": 38,
+      "WORKER_IN_EQUIPMENT_ZONE/DEDUPLICATED": 4,
+      "WORKER_IN_EQUIPMENT_ZONE/FOREIGN_FIRST_WRITE": 153,
+      "WORKER_IN_EQUIPMENT_ZONE/QUEUED": 635,
+      "WORKER_IN_EQUIPMENT_ZONE/TRIGGER_START": 639
+    },
+    "latency_ms": {
+      "-/BTD700_PCM_WRITE/queue_to_write_ms": {
+        "n": 538,
+        "mean": 29.412,
+        "p50": 0.5,
+        "p95": 5.9,
+        "min": 0.1,
+        "max": 4698.6
+      },
+      "-/KO_FIRST_WRITE/queue_to_write_ms": {
+        "n": 167,
+        "mean": 19.67,
+        "p50": 0.8,
+        "p95": 4.4,
+        "min": 0.1,
+        "max": 2889.3
+      },
+      "EXPLOSION_SUSPECTED/DEDUPLICATED/trigger_to_queued_ms": {
+        "n": 7,
+        "mean": 0.986,
+        "p50": 1.1,
+        "p95": 1.3,
+        "min": 0.6,
+        "max": 1.3
+      },
+      "EXPLOSION_SUSPECTED/FOREIGN_FIRST_WRITE/queue_to_write_ms": {
+        "n": 34,
+        "mean": 8.197,
+        "p50": 8.8,
+        "p95": 14.875,
+        "min": 0.5,
+        "max": 18.2
+      },
+      "EXPLOSION_SUSPECTED/QUEUED/trigger_to_queued_ms": {
+        "n": 34,
+        "mean": 34.618,
+        "p50": 32.25,
+        "p95": 54.585,
+        "min": 15.1,
+        "max": 85.6
+      },
+      "EXPLOSION_SUSPECTED/RECEIVED/heartbeat_to_bridge_ms": {
+        "n": 41,
+        "mean": -743.683,
+        "p50": 136.2,
+        "p95": 266.6,
+        "min": -36563.4,
+        "max": 641.0
+      },
+      "GAS_DANGER/FOREIGN_FIRST_WRITE/queue_to_write_ms": {
+        "n": 38,
+        "mean": 10.384,
+        "p50": 11.95,
+        "p95": 16.575,
+        "min": 0.6,
+        "max": 17.5
+      },
+      "GAS_DANGER/QUEUED/trigger_to_queued_ms": {
+        "n": 38,
+        "mean": 20.576,
+        "p50": 22.1,
+        "p95": 27.945,
+        "min": 5.5,
+        "max": 29.4
+      },
+      "GAS_DANGER/RECEIVED/sensor_to_bridge_ms": {
+        "n": 38,
+        "mean": 418.724,
+        "p50": 406.65,
+        "p95": 621.57,
+        "min": 75.4,
+        "max": 782.3
+      },
+      "WORKER_IN_EQUIPMENT_ZONE/DEDUPLICATED/trigger_to_queued_ms": {
+        "n": 4,
+        "mean": 0.875,
+        "p50": 0.9,
+        "p95": 1.1,
+        "min": 0.6,
+        "max": 1.1
+      },
+      "WORKER_IN_EQUIPMENT_ZONE/FOREIGN_FIRST_WRITE/queue_to_write_ms": {
+        "n": 153,
+        "mean": 9.168,
+        "p50": 9.8,
+        "p95": 17.44,
+        "min": 0.2,
+        "max": 18.7
+      },
+      "WORKER_IN_EQUIPMENT_ZONE/QUEUED/trigger_to_queued_ms": {
+        "n": 635,
+        "mean": 7.326,
+        "p50": 1.8,
+        "p95": 27.26,
+        "min": 0.9,
+        "max": 39.1
+      }
+    }
+  }
+}

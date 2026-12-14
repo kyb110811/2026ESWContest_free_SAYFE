@@ -1,0 +1,286 @@
+test_all_outcomes_have_shared_metadata_and_specific_age_fields (test_device_health.HealthTests) ... ok
+test_control_legacy_last_update_is_explicit_source_evidence (test_device_health.HealthTests) ... ok
+test_control_needs_explicit_boolean_and_valid_timestamp (test_device_health.HealthTests) ... ok
+test_control_timeout_offline_and_recovery (test_device_health.HealthTests) ... ok
+test_explicit_disabled_gas_timeout_preserves_receiver_policy_and_other_checks (test_device_health.HealthTests) ... ok
+test_gas_connect_without_new_notify_does_not_recover (test_device_health.HealthTests) ... ok
+test_gas_effective_notify_age_times_out_while_publication_is_fresh (test_device_health.HealthTests) ... ok
+test_gas_fresh_notify_recovers_without_clearing_danger_or_error_history (test_device_health.HealthTests) ... ok
+test_gas_invalid_notify_evidence_never_normal (test_device_health.HealthTests) ... ok
+test_gas_missing_timeout_uses_existing_three_second_default (test_device_health.HealthTests) ... ok
+test_gas_publisher_must_be_fresh_and_alive (test_device_health.HealthTests) ... ok
+test_invalid_future_or_ambiguous_publication_never_normal (test_device_health.HealthTests) ... ok
+test_malformed_pid_never_calls_probe (test_device_health.HealthTests) ... ok
+test_missing_and_invalid_remain_distinct_and_not_healthy (test_device_health.HealthTests) ... ok
+test_probe_failure_is_not_healthy (test_device_health.HealthTests) ... ok
+test_stopped_snapshot_remains_stopped (test_device_health.HealthTests) ... ok
+test_vision_bad_ages_and_timeouts_never_normal (test_device_health.HealthTests) ... ok
+test_vision_current_device_fault_retains_authoritative_component (test_device_health.HealthTests) ... ok
+test_vision_dead_publisher_and_optional_legacy_pid (test_device_health.HealthTests) ... ok
+test_vision_elapsed_publication_expires_frozen_normal_before_file_timeout (test_device_health.HealthTests) ... ok
+test_vision_fault_recovery_and_new_fault_preserve_hazard_and_history (test_device_health.HealthTests) ... ok
+test_vision_missing_or_false_component_evidence_never_normal (test_device_health.HealthTests) ... ok
+test_vision_stale_device_fault_reports_lost_current_evidence (test_device_health.HealthTests) ... ok
+test_vision_uses_local_publication_and_monotonic_age_not_remote_clock (test_device_health.HealthTests) ... ok
+test_vision_waiting_has_no_false_camera_error (test_device_health.HealthTests) ... ok
+test_control_faults_and_valid_online_recovery (test_watchdog_recovery_integration.WatchdogRecoveryIntegrationTests) ... ok
+test_controller_exit_and_new_process_restore_current_execution_state (test_watchdog_recovery_integration.WatchdogRecoveryIntegrationTests) ... ok
+test_dead_publisher_is_not_healthy_even_with_new_normal_file (test_watchdog_recovery_integration.WatchdogRecoveryIntegrationTests) ... ok
+test_fresh_file_mtime_cannot_refresh_stale_invalid_or_future_publication (test_watchdog_recovery_integration.WatchdogRecoveryIntegrationTests) ... ok
+test_gas_fault_reconnect_and_new_notify_recovery (test_watchdog_recovery_integration.WatchdogRecoveryIntegrationTests) ... ok
+test_gas_normal_without_notify_or_connection_is_not_recovery (test_watchdog_recovery_integration.WatchdogRecoveryIntegrationTests) ... ok
+test_health_recovery_keeps_danger_latch_event_and_control_restriction (test_watchdog_recovery_integration.WatchdogRecoveryIntegrationTests) ... ok
+test_missing_control_is_unknown_but_corrupt_configured_control_degrades_watchdog (test_watchdog_recovery_integration.WatchdogRecoveryIntegrationTests) ... ok
+test_missing_corrupt_and_list_vision_files_do_not_inherit_normal (test_watchdog_recovery_integration.WatchdogRecoveryIntegrationTests) ... ok
+test_partial_camera_recovery_never_hides_remaining_inference_fault (test_watchdog_recovery_integration.WatchdogRecoveryIntegrationTests) ... ok
+test_remote_timestamp_does_not_control_local_heartbeat_freshness (test_watchdog_recovery_integration.WatchdogRecoveryIntegrationTests) ... ok
+test_usb_disconnect_reconnect_uses_one_current_observation (test_watchdog_recovery_integration.WatchdogRecoveryIntegrationTests) ... ok
+test_vision_fault_recovery_and_recurrence_keeps_history (test_watchdog_recovery_integration.WatchdogRecoveryIntegrationTests) ... ok
+test_vision_frozen_age_crosses_timeout_before_publication_timeout (test_watchdog_recovery_integration.WatchdogRecoveryIntegrationTests) ... ok
+test_production_polling_transitions (test_ui_polling.UiPollingJavaScriptTests) ... ok
+test_ok_row_is_on_air_only_inside_its_tts_window_and_blocked_never (test_broadcast_view.AdminRowTests) ... ok
+test_legacy_endpoints_are_unchanged (test_broadcast_view.ApiTests) ... ok
+test_live_emergency_flow_through_the_state_api (test_broadcast_view.ApiTests) ... ok
+test_records_endpoints_validate_input_and_are_get_only (test_broadcast_view.ApiTests) ... ok
+test_state_has_new_fields_and_keeps_every_legacy_key (test_broadcast_view.ApiTests) ... ok
+test_104_chinese_only_and_208_chinese_vietnamese_cards (test_broadcast_view.BuildingRoutingViewTests) ... ok
+test_before_queue_cards_are_only_planned_never_on_air (test_broadcast_view.BuildingRoutingViewTests) ... ok
+test_current_all_language_behaviour_is_reported_as_a_mismatch_not_hidden (test_broadcast_view.BuildingRoutingViewTests) ... ok
+test_queue_only_card_tag_is_not_on_air (test_broadcast_view.BuildingRoutingViewTests) ... ok
+test_unplanned_zone_has_no_routing_verdict (test_broadcast_view.BuildingRoutingViewTests) ... ok
+test_zone_less_gas_uses_event_site_setting_only_when_configured (test_broadcast_view.BuildingRoutingViewTests) ... ok
+test_gas_and_control_current_health_recover_without_clearing_danger (test_broadcast_view.DeviceTests) ... ok
+test_nothing_unverified_is_reported_normal (test_broadcast_view.DeviceTests) ... ok
+test_on_air_labels_and_allowed_vocabulary (test_broadcast_view.DeviceTests) ... ok
+test_recovered_health_preserves_hazard_and_control_restriction (test_broadcast_view.DeviceTests) ... ok
+test_standby_card_distinguishes_normal_from_unknown_detection (test_broadcast_view.DeviceTests) ... ok
+test_vision_fault_recovery_and_recurrence_keep_views_in_sync (test_broadcast_view.DeviceTests) ... ok
+test_vision_recovery_history_does_not_hold_current_health_in_warning (test_broadcast_view.DeviceTests) ... ok
+test_building_comes_only_from_the_event_or_the_site_mapping (test_broadcast_view.LocationAndSentenceTests) ... ok
+test_explosion_chinese_vietnamese_equal_the_text_the_wavs_were_synthesised_from (test_broadcast_view.LocationAndSentenceTests) ... ok
+test_explosion_location_and_title (test_broadcast_view.LocationAndSentenceTests) ... ok
+test_sentences_are_registry_only_and_missing_stays_missing (test_broadcast_view.LocationAndSentenceTests) ... ok
+test_shipped_registry_has_the_team_fixed_korean_sentences_and_is_not_called_verified (test_broadcast_view.LocationAndSentenceTests) ... ok
+test_zone_title_and_unknown_location_is_not_invented (test_broadcast_view.LocationAndSentenceTests) ... ok
+test_before_queue_no_output_is_marked_delivered (test_broadcast_view.OutputPanelTests) ... ok
+test_excavator_a_targets_only_btd700 (test_broadcast_view.OutputPanelTests) ... ok
+test_excavator_b_targets_both_nrf_bigs (test_broadcast_view.OutputPanelTests) ... ok
+test_explosion_and_gas_are_global_whatever_the_reported_zone (test_broadcast_view.OutputPanelTests) ... ok
+test_never_claims_reception_and_channels_report_usb_honestly (test_broadcast_view.OutputPanelTests) ... ok
+test_partial_failure_shows_only_the_failed_output_as_failed (test_broadcast_view.OutputPanelTests) ... ok
+test_deduplicated_failed_and_timeout_are_never_shown_as_success (test_broadcast_view.PhaseTests) ... ok
+test_expected_end_passed_without_drain_is_not_reported_as_playing (test_broadcast_view.PhaseTests) ... ok
+test_newest_queued_event_wins_and_emergency_outranks_general (test_broadcast_view.PhaseTests) ... ok
+test_not_running_never_shows_emergency_on_air (test_broadcast_view.PhaseTests) ... ok
+test_pcm_write_record_makes_it_on_air_until_drained (test_broadcast_view.PhaseTests) ... ok
+test_queue_entry_alone_is_not_on_air (test_broadcast_view.PhaseTests) ... ok
+test_stale_request_without_queue_becomes_unconfirmed (test_broadcast_view.PhaseTests) ... ok
+test_admin_record_shows_stt_normalisation_and_blocked_candidates_without_audio_paths (test_broadcast_view.RecordStoreTests) ... ok
+test_all_records_are_reachable_through_paging (test_broadcast_view.RecordStoreTests) ... ok
+test_filters_counts_and_categories (test_broadcast_view.RecordStoreTests) ... ok
+test_queries_never_modify_stored_files (test_broadcast_view.RecordStoreTests) ... ok
+test_recent_rows_are_short_hhmmss_korea_time_and_session_scoped (test_broadcast_view.RecordStoreTests) ... ok
+test_repeat_events_are_labelled_and_pending_queue_is_not_success (test_broadcast_view.RecordStoreTests) ... ok
+test_search_date_and_sort (test_broadcast_view.RecordStoreTests) ... ok
+test_banner_element_is_empty_and_hidden_and_js_never_shows_it (test_ui_candidate_banner.NoManualBannerTests) ... ok
+test_recovered_vision_card_uses_current_health_and_preserves_history (test_ui_candidate_banner.NoManualBannerTests) ... ok
+test_watchdog_flags_reset_backend_and_state_api_are_untouched (test_ui_candidate_banner.NoManualBannerTests) ... ok
+test_important_element_bindings (test_final_ui_contract.UiContractTests) ... ok
+test_manual_mode_switch_is_gone_from_the_page_but_kept_in_the_backend (test_final_ui_contract.UiContractTests) ... ok
+test_on_demand_archive_and_no_direct_control (test_final_ui_contract.UiContractTests) ... ok
+test_presentation_layout_contract (test_final_ui_contract.UiContractTests) ... ok
+test_removed_developer_texts_and_vision_section_are_gone_from_the_page (test_final_ui_contract.UiContractTests) ... ok
+test_vision_events_watchdog_and_reset_backends_are_still_wired (test_final_ui_contract.UiContractTests) ... ok
+test_alive_process_repairs_running_and_current_ready_session (test_ui_state_sync.UiStateSyncTests) ... ok
+test_api_start_repairs_state_before_reporting_already_running (test_ui_state_sync.UiStateSyncTests) ... ok
+test_dead_process_reports_stopped_and_clears_session (test_ui_state_sync.UiStateSyncTests) ... ok
+test_disabled_hardware_gate_blocks_start_and_mic_without_commands (test_ui_state_sync.UiStateSyncTests) ... ok
+test_mic_off_wording_is_reserved_for_broadcast_stopped (test_ui_state_sync.UiStateSyncTests) ... ok
+test_one_shot_ready_request_uses_mocked_signal_and_marks_requested (test_ui_state_sync.UiStateSyncTests) ... ok
+test_stale_pid_or_session_never_reports_ready (test_ui_state_sync.UiStateSyncTests) ... ok
+test_stop_failure_does_not_report_a_live_process_as_stopped (test_ui_state_sync.UiStateSyncTests) ... ok
+test_stopped_file_does_not_turn_a_live_broadcast_off (test_ui_state_sync.UiStateSyncTests) ... ok
+test_comm_lost_is_visible_and_not_online (test_vision_watchdog_ui.VisionWatchdogUiTests) ... ok
+test_device_fault_component_is_exposed (test_vision_watchdog_ui.VisionWatchdogUiTests) ... ok
+test_normal_health_still_does_not_authorize_control (test_vision_watchdog_ui.VisionWatchdogUiTests) ... ok
+test_broken_json_not_normal (test_gas_watchdog_ui.GasLinkViewTests) ... ok
+test_dead_worker_not_normal (test_gas_watchdog_ui.GasLinkViewTests) ... ok
+test_final_state_not_normal_on_fault (test_gas_watchdog_ui.GasLinkViewTests) ... ok
+test_fresh_live_normal (test_gas_watchdog_ui.GasLinkViewTests) ... ok
+test_missing_file_not_normal (test_gas_watchdog_ui.GasLinkViewTests) ... ok
+test_stale_publish_not_normal (test_gas_watchdog_ui.GasLinkViewTests) ... ok
+test_stopped_and_fault_states_pass_through (test_gas_watchdog_ui.GasLinkViewTests) ... ok
+test_unknown_status_not_normal (test_gas_watchdog_ui.GasLinkViewTests) ... ok
+test_split_and_coalesced_frames (test_vision_heartbeat.DecoderTests) ... ok
+test_inference_stall_is_detected_while_process_can_keep_running (test_vision_heartbeat.ProbeTests) ... ok
+test_sender_receiver_normal_then_comm_lost (test_vision_heartbeat.SenderReceiverIntegrationTests) ... [SAY:FE VISION HB] listening 127.0.0.1:33249 peer=127.0.0.1
+ok
+test_receiver_loads_only_true_latch_fields_from_previous_status (test_vision_heartbeat.VisionHeartbeatPersistenceTests) ... ok
+test_camera_and_inference_faults_are_distinguished (test_vision_heartbeat.VisionHeartbeatStatusTests) ... ok
+test_duplicate_sequence_is_rejected (test_vision_heartbeat.VisionHeartbeatStatusTests) ... ok
+test_missing_initial_heartbeat_becomes_comm_lost (test_vision_heartbeat.VisionHeartbeatStatusTests) ... ok
+test_normal_heartbeat_is_monitoring_only (test_vision_heartbeat.VisionHeartbeatStatusTests) ... ok
+test_recovery_does_not_authorize_control (test_vision_heartbeat.VisionHeartbeatStatusTests) ... ok
+test_restart_does_not_invent_manual_reset_latch (test_vision_heartbeat.VisionHeartbeatStatusTests) ... ok
+test_restart_preserves_manual_reset_latch (test_vision_heartbeat.VisionHeartbeatStatusTests) ... ok
+test_timeout_is_comm_lost_not_normal (test_vision_heartbeat.VisionHeartbeatStatusTests) ... ok
+test_accept_time_connection_error_does_not_kill_the_receiver (test_vision_heartbeat_reconnect.AbnormalEndingTests) ... [SAY:FE VISION HB] listening 127.0.0.1:42373 peer=127.0.0.1
+[SAY:FE VISION HB] listening 127.0.0.1:33191 peer=127.0.0.1
+ok
+test_invalid_json_and_stale_seq_still_end_only_that_connection (test_vision_heartbeat_reconnect.AbnormalEndingTests) ... [SAY:FE VISION HB] listening 127.0.0.1:33797 peer=127.0.0.1
+ok
+test_peer_filter_is_unchanged (test_vision_heartbeat_reconnect.AbnormalEndingTests) ... [SAY:FE VISION HB] listening 127.0.0.1:35401 peer=127.0.0.1
+[SAY:FE VISION HB] listening 127.0.0.1:34337 peer=10.9.9.9
+ok
+test_rst_from_peer_does_not_kill_the_receiver (test_vision_heartbeat_reconnect.AbnormalEndingTests) ... [SAY:FE VISION HB] listening 127.0.0.1:38799 peer=127.0.0.1
+[SAY:FE VISION HB] connection from 127.0.0.1 ended (ConnectionResetError); waiting for a new connection
+ok
+test_default_idle_is_comm_lost_timeout_plus_one_second (test_vision_heartbeat_reconnect.IdleAndTimeoutTests) ... [SAY:FE VISION HB] listening 127.0.0.1:44507 peer=127.0.0.1
+ok
+test_healthy_stream_with_hiccup_shorter_than_idle_limit_is_never_dropped (test_vision_heartbeat_reconnect.IdleAndTimeoutTests) ... [SAY:FE VISION HB] listening 127.0.0.1:41273 peer=127.0.0.1
+ok
+test_idle_timeout_is_never_shorter_than_comm_lost_and_bad_values_fall_back (test_vision_heartbeat_reconnect.IdleAndTimeoutTests) ... [SAY:FE VISION HB] listening 127.0.0.1:36759 peer=127.0.0.1
+ok
+test_normal_heartbeats_then_comm_lost_before_the_idle_limit (test_vision_heartbeat_reconnect.IdleAndTimeoutTests) ... [SAY:FE VISION HB] listening 127.0.0.1:41183 peer=127.0.0.1
+ok
+test_silent_connection_is_closed_after_idle_limit (test_vision_heartbeat_reconnect.IdleAndTimeoutTests) ... [SAY:FE VISION HB] listening 127.0.0.1:45303 peer=127.0.0.1
+[SAY:FE VISION HB] idle connection from 127.0.0.1 closed after 2.0s without data
+ok
+test_slow_trickle_resets_the_idle_timer (test_vision_heartbeat_reconnect.IdleAndTimeoutTests) ... [SAY:FE VISION HB] listening 127.0.0.1:45775 peer=127.0.0.1
+ok
+test_stuck_old_connection_does_not_block_a_new_one (test_vision_heartbeat_reconnect.IdleAndTimeoutTests) ... [SAY:FE VISION HB] listening 127.0.0.1:36169 peer=127.0.0.1
+[SAY:FE VISION HB] idle connection from 127.0.0.1 closed after 2.0s without data
+ok
+test_camera_and_inference_faults_are_still_distinguished (test_vision_heartbeat_reconnect.RecoveryStateTests) ... [SAY:FE VISION HB] listening 127.0.0.1:46535 peer=127.0.0.1
+ok
+test_json_lines_split_coalesced_and_continuous (test_vision_heartbeat_reconnect.RecoveryStateTests) ... [SAY:FE VISION HB] listening 127.0.0.1:45687 peer=127.0.0.1
+ok
+test_new_boot_id_after_reconnect_is_a_restart_requiring_manual_reset (test_vision_heartbeat_reconnect.RecoveryStateTests) ... [SAY:FE VISION HB] listening 127.0.0.1:44655 peer=127.0.0.1
+[SAY:FE VISION HB] idle connection from 127.0.0.1 closed after 2.0s without data
+ok
+test_same_boot_reconnect_requires_manual_reset_and_never_reenables_control (test_vision_heartbeat_reconnect.RecoveryStateTests) ... [SAY:FE VISION HB] listening 127.0.0.1:36867 peer=127.0.0.1
+[SAY:FE VISION HB] idle connection from 127.0.0.1 closed after 2.0s without data
+ok
+test_fresh_stale_and_failed_poll (test_vision_bridge.TestReadOnlyVisionMapping) ... ok
+test_fused_site_and_camera_danger_are_distinct (test_vision_bridge.TestReadOnlyVisionMapping) ... ok
+test_shared_relay_extracts_jpeg_and_uses_allowlisted_upstream (test_vision_bridge.TestReadOnlyVisionMapping) ... ok
+test_status_http_uses_fixed_path_and_bounded_reply (test_vision_bridge.TestReadOnlyVisionMapping) ... ok
+test_stream_rejects_bad_camera_id (test_vision_bridge.TestReadOnlyVisionMapping) ... ok
+test_unknown_not_safe_when_no_judged_person (test_vision_bridge.TestReadOnlyVisionMapping) ... ok
+test_all_uncertainties_block_post (test_vision_reset.VisionResetSafetyTests) ... ok
+test_connection_failure_is_not_success (test_vision_reset.VisionResetSafetyTests) ... ok
+test_disabled_never_connects (test_vision_reset.VisionResetSafetyTests) ... ok
+test_happy_path_checks_and_forwards_only_allowlisted_api (test_vision_reset.VisionResetSafetyTests) ... ok
+test_http_200_without_cleared_latch_is_not_success (test_vision_reset.VisionResetSafetyTests) ... ok
+test_missing_pin_disables_reset (test_vision_reset.VisionResetSafetyTests) ... ok
+test_remote_refusal_propagates_reject (test_vision_reset.VisionResetSafetyTests) ... ok
+test_unconfirmed_never_connects (test_vision_reset.VisionResetSafetyTests) ... ok
+test_wrong_pin_never_connects (test_vision_reset.VisionResetSafetyTests) ... ok
+test_danger_is_preserved_through_comm_fault (test_gas_watchdog.LinkMonitorTests) ... ok
+test_disconnect_and_recovery_needs_new_valid_mq (test_gas_watchdog.LinkMonitorTests) ... ok
+test_invalid_message_is_error_and_not_a_valid_rx (test_gas_watchdog.LinkMonitorTests) ... ok
+test_periodic_rx_is_normal (test_gas_watchdog.LinkMonitorTests) ... ok
+test_rx_timeout_keeps_gas_unknown_not_safe (test_gas_watchdog.LinkMonitorTests) ... ok
+test_stopped (test_gas_watchdog.LinkMonitorTests) ... ok
+test_timeout_disabled_never_reports_rx_timeout (test_gas_watchdog.LinkMonitorTests) ... ok
+test_waiting_first_data_even_after_connect (test_gas_watchdog.LinkMonitorTests) ... ok
+test_existing_gas_danger_latch_still_fires_once (test_gas_watchdog.ReceiverIntegrationTests) ... [SAY:FE GAS] MQ=1100 > 1000
+[SAY:FE GAS] MQ=900 re-armed
+[SAY:FE GAS] MQ=1300 > 1000
+ok
+test_status_file_atomic_and_stop_publishes_stopped (test_gas_watchdog.ReceiverIntegrationTests) ... ok
+test_write_failure_does_not_raise (test_gas_watchdog.ReceiverIntegrationTests) ... [SAY:FE GAS] ble diag log disabled ([Errno 2] No such file or directory: '/proc/nope')
+[SAY:FE GAS] status publish failed ([Errno 2] No such file or directory: '/proc/nope')
+ok
+test_concurrent_callback_and_watchdog_publishes_are_atomic (test_esp32_ble_ui_service.GasUiPublisherTests) ... ok
+test_connection_without_data_is_not_normal (test_esp32_ble_ui_service.GasUiStatusTests) ... ok
+test_disconnect_never_keeps_normal (test_esp32_ble_ui_service.GasUiStatusTests) ... ok
+test_error_is_not_normal (test_esp32_ble_ui_service.GasUiStatusTests) ... ok
+test_notify_interval_statistics_support_timeout_calibration (test_esp32_ble_ui_service.GasUiStatusTests) ... ok
+test_received_fields_are_published_without_danger_decision (test_esp32_ble_ui_service.GasUiStatusTests) ... ok
+test_reconnect_requires_new_payload_before_normal (test_esp32_ble_ui_service.GasUiStatusTests) ... ok
+test_silent_connected_link_becomes_rx_timeout (test_esp32_ble_ui_service.GasUiStatusTests) ... ok
+test_fresh_reading_above_threshold_fires_once (test_gas_status_fast_path.BridgeTests) ... [SAY:FE GAS] MQ=1001 > 1000
+ok
+test_high_value_left_over_in_stale_file_does_not_rearm_or_fire (test_gas_status_fast_path.BridgeTests) ... [SAY:FE GAS] MQ=1500 > 1000
+ok
+test_invalid_states_never_fire_or_rearm (test_gas_status_fast_path.BridgeTests) ... ok
+test_publish_fresh_but_last_mq_old_is_ignored (test_gas_status_fast_path.BridgeTests) ... ok
+test_real_ui_snapshot_after_link_loss_is_ignored (test_gas_status_fast_path.BridgeTests) ... ok
+test_real_ui_snapshot_shape_is_accepted (test_gas_status_fast_path.BridgeTests) ... [SAY:FE GAS] MQ=1234 > 1000
+ok
+test_rearm_after_safe_reading_then_fire_again (test_gas_status_fast_path.BridgeTests) ... [SAY:FE GAS] MQ=1500 > 1000
+[SAY:FE GAS] MQ=500 re-armed
+[SAY:FE GAS] MQ=1500 > 1000
+ok
+test_reconnect_needs_new_valid_mq (test_gas_status_fast_path.BridgeTests) ... ok
+test_same_reading_is_not_processed_twice (test_gas_status_fast_path.BridgeTests) ... ok
+test_stale_published_or_old_mq_is_ignored (test_gas_status_fast_path.BridgeTests) ... ok
+test_sustained_danger_does_not_repeat (test_gas_status_fast_path.BridgeTests) ... [SAY:FE GAS] MQ=1500 > 1000
+ok
+test_threshold_is_exclusive_like_existing_latch (test_gas_status_fast_path.BridgeTests) ... ok
+test_uses_existing_threshold_constant (test_gas_status_fast_path.BridgeTests) ... ok
+test_env_opt_out_and_default_path (test_gas_status_fast_path.FileAndStartTests) ... [SAY:FE GAS FASTPATH] bridge disabled
+ok
+test_polling_thread_reads_file_and_survives_bad_json (test_gas_status_fast_path.FileAndStartTests) ... [SAY:FE GAS FASTPATH] ignoring gas_status.json: invalid_payload
+[SAY:FE GAS] MQ=2000 > 1000
+[SAY:FE GAS FASTPATH] fresh valid readings resumed
+ok
+test_output_override_outside_workspace_is_rejected (test_dev_runtime_paths.DevelopmentPathTests) ... ok
+test_project_and_writable_paths_are_isolated (test_dev_runtime_paths.DevelopmentPathTests) ... ok
+test_service_defaults_use_development_paths_and_port (test_dev_runtime_paths.DevelopmentPathTests) ... ok
+test_source_is_read_only (test_dev_runtime_paths.DevelopmentPathTests) ... ok
+test_active_until_expiry_and_return_to_standby (test_fast_path_ui_integration.ActiveIndicatorTests) ... ok
+test_gas_excavator_explosion_use_the_same_rule (test_fast_path_ui_integration.ActiveIndicatorTests) ... ok
+test_latest_text_for_overview (test_fast_path_ui_integration.ActiveIndicatorTests) ... ok
+test_not_active_when_worker_is_not_running_or_request_failed (test_fast_path_ui_integration.ActiveIndicatorTests) ... ok
+test_b_explosion_chain_is_one_history_row_with_kind_zone_time_result (test_fast_path_ui_integration.AudioBridgeJournalTests) ... ok
+test_disabled_siren_is_recorded_as_suppressed_and_never_broadcast (test_fast_path_ui_integration.AudioBridgeJournalTests) ... ok
+test_failed_broadcast_is_shown_as_failed_then_queued_after_retry (test_fast_path_ui_integration.AudioBridgeJournalTests) ... ok
+test_new_vision_boot_with_same_event_id_is_a_new_row (test_fast_path_ui_integration.AudioBridgeJournalTests) ... ok
+test_repeated_event_id_creates_no_second_history_entry (test_fast_path_ui_integration.AudioBridgeJournalTests) ... ok
+test_stale_future_and_invalid_events_leave_no_history (test_fast_path_ui_integration.AudioBridgeJournalTests) ... ok
+test_worker_restart_and_vision_reconnect_do_not_show_old_event_as_new (test_fast_path_ui_integration.AudioBridgeJournalTests) ... ok
+test_zone_comes_from_the_event_and_a_zone_field_wins (test_fast_path_ui_integration.AudioBridgeJournalTests) ... ok
+test_drain_timeout_when_queue_never_empties (test_fast_path_ui_integration.FastPathStageTests) ... ok
+test_duplicate_request_while_playing_is_deduplicated (test_fast_path_ui_integration.FastPathStageTests) ... ok
+test_explosion_stages_and_drain_watch (test_fast_path_ui_integration.FastPathStageTests) ... ok
+test_gas_and_rfcomm_triggers_without_context_are_still_recorded (test_fast_path_ui_integration.FastPathStageTests) ... ok
+test_journal_failure_does_not_break_the_warning (test_fast_path_ui_integration.FastPathStageTests) ... ok
+test_missing_wav_is_recorded_as_failed_and_still_raises (test_fast_path_ui_integration.FastPathStageTests) ... ok
+test_rejected_request_is_failed_not_queued (test_fast_path_ui_integration.FastPathStageTests) ... ok
+test_unobservable_queue_writes_no_drain_claim (test_fast_path_ui_integration.FastPathStageTests) ... ok
+test_without_a_journal_behaviour_and_result_are_unchanged (test_fast_path_ui_integration.FastPathStageTests) ... ok
+test_failed_stage_keeps_the_row_critical (test_fast_path_ui_integration.JournalFormatTests) ... ok
+test_idempotent_per_stage_and_unknown_stage_ignored (test_fast_path_ui_integration.JournalFormatTests) ... ok
+test_line_is_compatible_with_the_existing_ui_event_format (test_fast_path_ui_integration.JournalFormatTests) ... ok
+test_no_text_ever_claims_a_successful_broadcast (test_fast_path_ui_integration.JournalFormatTests) ... ok
+test_summarize_folds_stages_in_order (test_fast_path_ui_integration.JournalFormatTests) ... ok
+test_unwritable_path_never_raises (test_fast_path_ui_integration.JournalFormatTests) ... ok
+test_excavator_gas_and_explosion_are_recorded_separately_and_queue_behaviour_is_unchanged (test_fast_path_ui_integration.OverlapTests) ... ok
+test_api_events_returns_one_row_per_event_next_to_legacy_rows (test_fast_path_ui_integration.UiTests) ... ok
+test_api_state_shows_active_then_standby_and_keeps_vision_event (test_fast_path_ui_integration.UiTests) ... ok
+test_events_before_this_ui_session_are_not_shown (test_fast_path_ui_integration.UiTests) ... ok
+test_page_contains_the_extended_indicators_and_keeps_the_old_ones (test_fast_path_ui_integration.UiTests) ... ok
+test_excavator_transition_is_recorded_with_zone_from_cameras (test_fast_path_ui_integration.VisionRiskJournalTests) ... ok
+test_leftover_danger_at_start_leaves_no_history (test_fast_path_ui_integration.VisionRiskJournalTests) ... ok
+test_btd700_pcm_write_is_recognised_as_the_btd700_slot (test_fast_path_ui_texts.EvidenceParserTests) ... ok
+test_failed_write_never_counts_as_a_write (test_fast_path_ui_texts.EvidenceParserTests) ... ok
+test_nrf_and_legacy_stages_are_unchanged (test_fast_path_ui_texts.EvidenceParserTests) ... ok
+test_ui_and_journal_text_have_no_repeat_counter (test_fast_path_ui_texts.NoRepeatCounterTests) ... ok
+test_btd700_write_is_a_pipe_write_not_playback_or_reception (test_fast_path_ui_texts.OutputStateWordingTests) ... ok
+test_drained_is_the_only_completion_state (test_fast_path_ui_texts.OutputStateWordingTests) ... ok
+test_global_event_shows_a_write_only_on_the_output_that_wrote (test_fast_path_ui_texts.OutputStateWordingTests) ... ok
+test_queue_only_has_no_write_claim (test_fast_path_ui_texts.OutputStateWordingTests) ... ok
+test_font_is_moderate_and_script_never_shrinks_or_pins_a_ratio (test_fast_path_ui_texts.SentenceLayoutRuleTests) ... ok
+test_page_and_sentence_area_grow_with_content (test_fast_path_ui_texts.SentenceLayoutRuleTests) ... ok
+test_red_panel_does_not_clip (test_fast_path_ui_texts.SentenceLayoutRuleTests) ... ok
+test_sentences_are_not_scrolled_or_hidden (test_fast_path_ui_texts.SentenceLayoutRuleTests) ... ok
+test_excavator_zone_a_shows_korean_reference_and_chinese_only (test_fast_path_ui_texts.TeamSentenceDisplayTests) ... ok
+test_excavator_zone_b_shows_chinese_and_vietnamese (test_fast_path_ui_texts.TeamSentenceDisplayTests) ... ok
+test_gas_and_explosion_show_all_three_sentences (test_fast_path_ui_texts.TeamSentenceDisplayTests) ... ok
+
+----------------------------------------------------------------------
+Ran 242 tests in 28.313s
+
+OK

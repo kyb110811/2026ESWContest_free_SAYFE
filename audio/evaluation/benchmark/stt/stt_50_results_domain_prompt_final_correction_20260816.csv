@@ -1,0 +1,51 @@
+﻿id,wav,stt_text,stt_corrected,normalized,construction_matches,stt_time_sec
+N01,data/recordings/N01.wav,작업 전에 산소와 유해가스 농도를 측정해주세요.,작업 전에 산소와 유해가스 농도를 측정해주세요.,작업 전에 산소와 유해가스 농도를 측정해주세요.,[],2.4471
+N02,data/recordings/N02.wav,유해가스가 감지되었습니다. 즉시 작업을 중단하세요.,유해가스가 감지되었습니다. 즉시 작업을 중단하세요.,유해가스가 감지되었습니다. 즉시 작업을 중단하세요.,[],0.7882
+N03,data/recordings/N03.wav,밀폐 공간에 들어간기 전에 충분히 환기해주세요.,밀폐 공간에 들어가기 전에 충분히 환기해주세요.,밀폐 공간에 들어가기 전에 충분히 환기해주세요.,[],0.7307
+N04,data/recordings/N04.wav,산소 농도가 났습니다. 작업장에 들어가지 마세요.,산소 농도가 낮습니다. 작업장에 들어가지 마세요.,산소 농도가 낮습니다. 작업장에 들어가지 마세요.,[],0.7279
+N05,data/recordings/N05.wav,가스 누출이 의심됩니다. 안전부역으로 대피하세요.,가스 누출이 의심됩니다. 안전구역으로 대피하세요.,가스 누출이 의심됩니다. 안전부역으로 대피하세요.,[],0.8088
+N06,data/recordings/N06.wav,골 찾기가 이동 중입니다. 작업 반경 안으로 들어가지 마세요.,굴착기가 이동 중입니다. 작업 반경 안으로 들어가지 마세요.,굴착기가 이동 중입니다. 작업 반경 안으로 들어가지 마세요.,[],0.7833
+N07,data/recordings/N07.wav,"굴착기, 후방에는 접근하지 마세요.","굴착기, 후방에는 접근하지 마세요.","굴착기, 후방에는 접근하지 마세요.",[],0.6575
+N08,data/recordings/N08.wav,작업자가 장비 이동 경로에 있습니다. 장비를 정지하세요.,작업자가 장비 이동 경로에 있습니다. 장비를 정지하세요.,작업자가 장비 이동 경로에 있습니다. 장비를 정지하세요.,[],0.7584
+N09,data/recordings/N09.wav,장기와 작업자 사이의 안전거리를 확보하세요.,장비와 작업자 사이의 안전거리를 확보하세요.,장비와 작업자 사이의 안전거리를 확보하세요.,[],0.7016
+N10,data/recordings/N10.wav,중장비 작업이 끝날 때까지 위험구역에 들어가지 마세요.,중장비 작업이 끝날 때까지 위험구역에 들어가지 마세요.,중장비 작업이 끝날 때까지 위험구역에 들어가지 마세요.,[],0.7683
+N11,data/recordings/N11.wav,고소 작업자는 안전대를 착용하세요.,고소 작업자는 안전대를 착용하세요.,고소 작업자는 안전대를 착용하세요.,[],0.623
+N12,data/recordings/N12.wav,안전 안간이 없는 구역에 접근하지 마세요.,안전난간이 없는 구역에 접근하지 마세요.,안전난간이 없는 구역에 접근하지 마세요.,[],0.6885
+N13,data/recordings/N13.wav,창구에서 작업 중입니다. 아래쪽으로 들어가지 마세요.,상부에서 작업 중입니다. 아래쪽으로 들어가지 마세요.,상부에서 작업 중입니다. 아래쪽으로 들어가지 마세요.,[],0.7222
+N14,data/recordings/N14.wav,인양중인 하중 아래로 지나가지 마세요.,인양중인 하중 아래로 지나가지 마세요.,인양중인 하중 아래로 지나가지 마세요.,[],0.6642
+N15,data/recordings/N15.wav,기계가 작동 중입니다. 위험구에 손을 넣지 마세요.,기계가 작동 중입니다. 위험부에 손을 넣지 마세요.,기계가 작동 중입니다. 위험구에 손을 넣지 마세요.,[],0.7746
+N16,data/recordings/N16.wav,기계를 점비하기 전에 전원을 찾아라세요.,기계를 정비하기 전에 전원을 차단하세요.,기계를 점비하기 전에 전원을 차단하세요.,[],0.7002
+N17,data/recordings/N17.wav,용적 작업 전에 주변 가연물을 제거하세요.,용접 작업 전에 주변 가연물을 제거하세요.,용접 작업 전에 주변 가연물을 제거하세요.,[],0.699
+N18,data/recordings/N18.wav,화제가 발생했습니다. 작업을 중단하고 대피하세요.,화재가 발생했습니다. 작업을 중단하고 대피하세요.,화제가 발생했습니다. 작업을 중단하고 대피하세요.,[],0.6902
+N19,data/recordings/N19.wav,감전위험이 있습니다. 전원을 타단한 후 작업하세요.,감전위험이 있습니다. 전원을 차단한 후 작업하세요.,감전위험이 있습니다. 전원을 차단한 후 작업하세요.,[],0.7349
+N20,data/recordings/N20.wav,허가받지 않은 작업자는 장비를 도착하지 마세요.,허가받지 않은 작업자는 장비를 조작하지 마세요.,허가받지 않은 작업자는 장비를 조작하지 마세요.,[],0.722
+J01,data/recordings/J01.wav,작업 들어가기 전에 후앙부터 돌려주세요.,작업 들어가기 전에 후앙부터 돌려주세요.,작업 들어가기 전에 환풍기부터 돌려주세요.,"[{'original': '후앙', 'standard': '환풍기', 'category': '환기/가스', 'source': 'FIELD_GLOSSARY'}]",0.6187
+J02,data/recordings/J02.wav,안에 들어가기 전에 후앙 작동하는지 확인하세요.,안에 들어가기 전에 후앙 작동하는지 확인하세요.,안에 들어가기 전에 환풍기 작동하는지 확인하세요.,"[{'original': '후앙', 'standard': '환풍기', 'category': '환기/가스', 'source': 'FIELD_GLOSSARY'}]",0.7965
+J03,data/recordings/J03.wav,포함 끄지 말고 계속 환기하세요.,후앙 끄지 말고 계속 환기하세요.,환풍기 끄지 말고 계속 환기하세요.,"[{'original': '후앙', 'standard': '환풍기', 'category': '환기/가스', 'source': 'FIELD_GLOSSARY'}]",0.7352
+J04,data/recordings/J04.wav,가스 위험이 있으니까 후앙 먼저 켜주세요.,가스 위험이 있으니까 후앙 먼저 켜주세요.,가스 위험이 있으니까 환풍기 먼저 켜주세요.,"[{'original': '후앙', 'standard': '환풍기', 'category': '환기/가스', 'source': 'FIELD_GLOSSARY'}]",0.7948
+J05,data/recordings/J05.wav,작업 끝날 때까지 후앙 계속 돌려주세요.,작업 끝날 때까지 후앙 계속 돌려주세요.,작업 끝날 때까지 환풍기 계속 돌려주세요.,"[{'original': '후앙', 'standard': '환풍기', 'category': '환기/가스', 'source': 'FIELD_GLOSSARY'}]",0.8001
+J06,data/recordings/J06.wav,"벽돌, 곰방 시작하니까 통로 비워주세요.","벽돌, 곰방 시작하니까 통로 비워주세요.","벽돌, 자재 운반 시작하니까 통로 비워주세요.","[{'original': '곰방', 'standard': '자재 운반', 'category': '운반/작업', 'source': 'USER_PRIOR'}]",0.8798
+J07,data/recordings/J07.wav,저쪽 가베 쪽으로 곰방해주세요.,저쪽 가베 쪽으로 곰방해주세요.,저쪽 벽체 쪽으로 자재 운반해주세요.,"[{'original': '가베', 'standard': '벽체', 'category': '구조/위치', 'source': 'USER_PRIOR'}, {'original': '곰방', 'standard': '자재 운반', 'category': '운반/작업', 'source': 'USER_PRIOR'}]",0.7983
+J08,data/recordings/J08.wav,곰방 끝나면 통로 정리해주세요.,곰방 끝나면 통로 정리해주세요.,자재 운반 끝나면 통로 정리해주세요.,"[{'original': '곰방', 'standard': '자재 운반', 'category': '운반/작업', 'source': 'USER_PRIOR'}]",0.7952
+J09,data/recordings/J09.wav,오늘 공구리 작업이 있으니까 주변 정리하세요.,오늘 공구리 작업이 있으니까 주변 정리하세요.,오늘 콘크리트 작업이 있으니까 주변 정리하세요.,"[{'original': '공구리', 'standard': '콘크리트', 'category': '재료', 'source': 'FIELD_GLOSSARY'}]",0.8062
+J10,data/recordings/J10.wav,공구리 치는 곳에는 들어가지 마세요.,공구리 치는 곳에는 들어가지 마세요.,콘크리트 치는 곳에는 들어가지 마세요.,"[{'original': '공구리', 'standard': '콘크리트', 'category': '재료', 'source': 'FIELD_GLOSSARY'}]",0.7848
+J11,data/recordings/J11.wav,공구리 작업전에 단도리 하세요.,공구리 작업전에 단도리 하세요.,콘크리트 작업전에 작업 준비 하세요.,"[{'original': '단도리', 'standard': '작업 준비', 'category': '일반 작업', 'source': 'FIELD_GLOSSARY'}, {'original': '공구리', 'standard': '콘크리트', 'category': '재료', 'source': 'FIELD_GLOSSARY'}]",0.7621
+J12,data/recordings/J12.wav,곰방하는 구간에 자제에 쌓아두지 마세요.,곰방하는 구간에 자재 쌓아두지 마세요.,자재 운반하는 구간에 자제에 쌓아두지 마세요.,"[{'original': '곰방', 'standard': '자재 운반', 'category': '운반/작업', 'source': 'USER_PRIOR'}]",0.8746
+J13,data/recordings/J13.wav,와꾸 작업 전에 단도리부터 하세요.,와꾸 작업 전에 단도리부터 하세요.,틀 작업 전에 작업 준비부터 하세요.,"[{'original': '단도리', 'standard': '작업 준비', 'category': '일반 작업', 'source': 'FIELD_GLOSSARY'}, {'original': '와꾸', 'standard': '틀', 'category': '형틀', 'source': 'FIELD_GLOSSARY'}]",0.7742
+J14,data/recordings/J14.wav,와꾸 주변에 사람 있는지 확인하세요.,와꾸 주변에 사람 있는지 확인하세요.,틀 주변에 사람 있는지 확인하세요.,"[{'original': '와꾸', 'standard': '틀', 'category': '형틀', 'source': 'FIELD_GLOSSARY'}]",0.74
+J15,data/recordings/J15.wav,바라시 시작하니까 아리쪽 비워주세요.,바라시 시작하니까 아래쪽 비워주세요.,거푸집 해체 시작하니까 아래쪽 비워주세요.,"[{'original': '바라시', 'standard': '거푸집 해체', 'category': '형틀', 'source': 'FIELD_GLOSSARY'}]",0.7964
+J16,data/recordings/J16.wav,위에서 바라시 중이니까 들어가지 마세요.,위에서 바라시 중이니까 들어가지 마세요.,위에서 거푸집 해체 중이니까 들어가지 마세요.,"[{'original': '바라시', 'standard': '거푸집 해체', 'category': '형틀', 'source': 'FIELD_GLOSSARY'}]",0.7592
+J17,data/recordings/J17.wav,"아시바, 옮길, 장돌이 하세요.","아시바, 옮길, 단도리 하세요.","비계, 옮길, 작업 준비 하세요.","[{'original': '아시바', 'standard': '비계', 'category': '가설', 'source': 'FIELD_GLOSSARY'}, {'original': '단도리', 'standard': '작업 준비', 'category': '일반 작업', 'source': 'FIELD_GLOSSARY'}]",0.8077
+J18,data/recordings/J18.wav,아시바 올라가기 전에 하이바 확인하세요.,아시바 올라가기 전에 하이바 확인하세요.,비계 올라가기 전에 하이바 확인하세요.,"[{'original': '아시바', 'standard': '비계', 'category': '가설', 'source': 'FIELD_GLOSSARY'}]",0.8064
+J19,data/recordings/J19.wav,아시바 밑에는 자제 두지 마세요.,아시바 밑에는 자재 두지 마세요.,비계 밑에는 자재 두지 마세요.,"[{'original': '아시바', 'standard': '비계', 'category': '가설', 'source': 'FIELD_GLOSSARY'}]",0.7627
+J20,data/recordings/J20.wav,"바다, 나라시 작업주의니까 뷰러오지 마세요.","바다, 나라시 작업 중이니까 뷰러오지 마세요.","바다, 바닥 고르기 작업 중이니까 뷰러오지 마세요.","[{'original': '나라시', 'standard': '바닥 고르기', 'category': '토공/미장', 'source': 'USER_PRIOR'}]",0.8919
+J21,data/recordings/J21.wav,라라시 끝날 때까지 이쪽으로 다니지 마세요.,나라시 끝날 때까지 이쪽으로 다니지 마세요.,라라시 끝날 때까지 이쪽으로 다니지 마세요.,[],0.795
+J22,data/recordings/J22.wav,공구리 치고 나라시 들어갑니다.,공구리 치고 나라시 들어갑니다.,콘크리트 치고 바닥 고르기 들어갑니다.,"[{'original': '나라시', 'standard': '바닥 고르기', 'category': '토공/미장', 'source': 'USER_PRIOR'}, {'original': '공구리', 'standard': '콘크리트', 'category': '재료', 'source': 'FIELD_GLOSSARY'}]",0.7811
+J23,data/recordings/J23.wav,나라시 하기 전에 바닥 확인하세요.,나라시 하기 전에 바닥 확인하세요.,바닥 고르기 하기 전에 바닥 확인하세요.,"[{'original': '나라시', 'standard': '바닥 고르기', 'category': '토공/미장', 'source': 'USER_PRIOR'}]",0.7373
+J24,data/recordings/J24.wav,벽체 노리빗기 작업 시작합니다.,벽체 노리비끼 작업 시작합니다.,벽체 노리빗기 작업 시작합니다.,[],0.7801
+J25,data/recordings/J25.wav,노리비키 중이니까 병면 건드리지 마세요.,노리비끼 중이니까 벽면 건드리지 마세요.,노리비키 중이니까 벽면 건드리지 마세요.,[],0.8804
+J26,data/recordings/J26.wav,"가베 쪽, 공방 끝나면 나라시 작업 준비하세요.","가베 쪽, 곰방 끝나면 나라시 작업 준비하세요.","벽체 쪽, 자재 운반 끝나면 바닥 고르기 작업 준비하세요.","[{'original': '나라시', 'standard': '바닥 고르기', 'category': '토공/미장', 'source': 'USER_PRIOR'}, {'original': '가베', 'standard': '벽체', 'category': '구조/위치', 'source': 'USER_PRIOR'}, {'original': '곰방', 'standard': '자재 운반', 'category': '운반/작업', 'source': 'USER_PRIOR'}]",0.8633
+J27,data/recordings/J27.wav,"공구리 치기 전에 와꾸, 단도리, 다시 확인하세요.","공구리 치기 전에 와꾸, 단도리, 다시 확인하세요.","콘크리트 치기 전에 틀, 작업 준비, 다시 확인하세요.","[{'original': '단도리', 'standard': '작업 준비', 'category': '일반 작업', 'source': 'FIELD_GLOSSARY'}, {'original': '공구리', 'standard': '콘크리트', 'category': '재료', 'source': 'FIELD_GLOSSARY'}, {'original': '와꾸', 'standard': '틀', 'category': '형틀', 'source': 'FIELD_GLOSSARY'}]",0.8568
+J28,data/recordings/J28.wav,바라시 들어가니까 아시바 밑에 사람 없는지 확인하세요.,바라시 들어가니까 아시바 밑에 사람 없는지 확인하세요.,거푸집 해체 들어가니까 비계 밑에 사람 없는지 확인하세요.,"[{'original': '바라시', 'standard': '거푸집 해체', 'category': '형틀', 'source': 'FIELD_GLOSSARY'}, {'original': '아시바', 'standard': '비계', 'category': '가설', 'source': 'FIELD_GLOSSARY'}]",0.8601
+J29,data/recordings/J29.wav,곰방하는 사람들은 하이바 쓰고 통로로 이동하세요.,곰방하는 사람들은 하이바 쓰고 통로로 이동하세요.,자재 운반하는 사람들은 하이바 쓰고 통로로 이동하세요.,"[{'original': '곰방', 'standard': '자재 운반', 'category': '운반/작업', 'source': 'USER_PRIOR'}]",0.8839
+J30,data/recordings/J30.wav,후앙 돌리고 단도리 끝나면 작업 시작하세요.,후앙 돌리고 단도리 끝나면 작업 시작하세요.,환풍기 돌리고 작업 준비 끝나면 작업 시작하세요.,"[{'original': '단도리', 'standard': '작업 준비', 'category': '일반 작업', 'source': 'FIELD_GLOSSARY'}, {'original': '후앙', 'standard': '환풍기', 'category': '환기/가스', 'source': 'FIELD_GLOSSARY'}]",0.854

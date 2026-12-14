@@ -1,0 +1,2360 @@
+test_ipc_module_has_no_heavy_dependencies (test_building_routing.Btd700IpcContractTests) ... ok
+test_parser_accepts_both_formats_and_rejects_bad_requests (test_building_routing.Btd700IpcContractTests) ... ok
+test_unsupported_language_never_reaches_playback (test_building_routing.Btd700IpcContractTests) ... ok
+test_json_chinese_request_uses_existing_pcm_queue (test_building_routing.Btd700IpcTests) ... ok
+test_legacy_korean_request_and_queue_failure_are_distinguished (test_building_routing.Btd700IpcTests) ... ok
+test_a_and_b_same_time_are_independent (test_building_routing.BuildingRoutingTests) ... [FAST PATH BUILDING] event=SAME_EVENT zone=A outputs={'BTD700': 'IPC_ACCEPTED'} failures={}
+[FAST PATH BUILDING] event=SAME_EVENT zone=B outputs={'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_a_does_not_touch_nrf_queue_and_b_does_not_touch_btd (test_building_routing.BuildingRoutingTests) ... [FAST PATH BUILDING] event=A_ONLY zone=A outputs={'BTD700': 'IPC_ACCEPTED'} failures={}
+[FAST PATH BUILDING] event=B_ONLY zone=B outputs={'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_a_routes_chinese_only_to_btd700 (test_building_routing.BuildingRoutingTests) ... [FAST PATH BUILDING] event=WORKER_IN_EQUIPMENT_ZONE zone=A outputs={'BTD700': 'IPC_ACCEPTED'} failures={}
+ok
+test_b_routes_only_to_big0_and_big1 (test_building_routing.BuildingRoutingTests) ... [FAST PATH BUILDING] event=WORKER_IN_EQUIPMENT_ZONE zone=B outputs={'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_missing_or_invalid_zone_fails_closed (test_building_routing.BuildingRoutingTests) ... ok
+test_same_zone_duplicate_suppressed_but_other_zone_not (test_building_routing.BuildingRoutingTests) ... [FAST PATH BUILDING] event=SAME_EVENT zone=A outputs={'BTD700': 'IPC_ACCEPTED'} failures={}
+[FAST PATH BUILDING] event=SAME_EVENT zone=B outputs={'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_a_emergency_does_not_block_b (test_building_routing.BuildingStateTests) ... [FAST PATH BUILDING] event=WORKER_IN_EQUIPMENT_ZONE zone=A outputs={'BTD700': 'IPC_ACCEPTED'} failures={}
+[FAST PATH BUILDING] event=WORKER_IN_EQUIPMENT_ZONE zone=B outputs={'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_b_emergency_does_not_block_a_and_does_not_preempt_nrf (test_building_routing.BuildingStateTests) ... [FAST PATH BUILDING] event=WORKER_IN_EQUIPMENT_ZONE zone=B outputs={'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+[FAST PATH BUILDING] event=WORKER_IN_EQUIPMENT_ZONE zone=A outputs={'BTD700': 'IPC_ACCEPTED'} failures={}
+ok
+test_b_emergency_marks_foreign_channel_busy_for_general_pcm_until_it_ends (test_building_routing.BuildingStateTests) ... [FAST PATH BUILDING] event=WORKER_IN_EQUIPMENT_ZONE zone=B outputs={'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_big0_ok_big1_fails_then_only_big1_is_retried (test_building_routing.BuildingStateTests) ... [FAST PATH BUILDING] event=WORKER_IN_EQUIPMENT_ZONE zone=B outputs={'BIG0': 'PCM_QUEUED', 'BIG1': 'FAILED'} failures={'BIG1': 'OSError: BIG1 queue full'}
+[FAST PATH BUILDING] event=WORKER_IN_EQUIPMENT_ZONE zone=B outputs={'BIG0': 'ALREADY_DELIVERED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_btd700_failure_is_retryable_and_never_touches_nrf (test_building_routing.BuildingStateTests) ... [FAST PATH BUILDING] event=WORKER_IN_EQUIPMENT_ZONE zone=A outputs={'BTD700': 'FAILED'} failures={'BTD700': 'RuntimeError: BTD700 IPC request was not accepted'}
+[FAST PATH BUILDING] event=WORKER_IN_EQUIPMENT_ZONE zone=A outputs={'BTD700': 'IPC_ACCEPTED'} failures={}
+ok
+test_nrf_unavailable_fails_b_outputs_without_raising (test_building_routing.BuildingStateTests) ... [FAST PATH BUILDING] event=WORKER_IN_EQUIPMENT_ZONE zone=B outputs={'BIG0': 'FAILED', 'BIG1': 'FAILED'} failures={'BIG0': 'RuntimeError: no nRF', 'BIG1': 'RuntimeError: no nRF'}
+ok
+test_second_b_event_queues_behind_first_without_clearing_it (test_building_routing.BuildingStateTests) ... [FAST PATH BUILDING] event=EVENT_1 zone=B outputs={'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+[FAST PATH BUILDING] event=EVENT_2 zone=B outputs={'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_unclear_zone_through_public_entry_point_broadcasts_nothing (test_building_routing.BuildingStateTests) ... ok
+test_chinese_emergency_uses_priority_queue_contract (test_building_routing.ExistingModeRegressionTests) ... [KO AURACAST] EMERGENCY QUEUED zh.wav chunks=1 cleared_general=1
+ok
+test_camera_zone_table_is_the_observed_one (test_building_routing.FinalLayoutConfigTests) ... ok
+test_output_mapping_and_slots (test_building_routing.FinalLayoutConfigTests) ... ok
+test_receiver_names_and_physical_mapping (test_building_routing.FinalLayoutConfigTests) ... ok
+test_site_plan_uses_final_buildings (test_building_routing.FinalLayoutConfigTests) ... ok
+test_btd700_failure_does_not_stop_the_nrf_outputs_of_a_global_emergency (test_building_routing.GlobalEmergencyPolicyTests) ... [FAST PATH BUILDING] event=EXPLOSION_SUSPECTED zone=ALL outputs={'BTD700': 'FAILED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={'BTD700': 'RuntimeError: BTD700 IPC request was not accepted'}
+ok
+test_event_name_is_normalised_but_other_events_are_never_global (test_building_routing.GlobalEmergencyPolicyTests) ... [FAST PATH BUILDING] event=GAS_DANGER zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_excavator_a_and_b_simultaneous_use_all_three_outputs_independently (test_building_routing.GlobalEmergencyPolicyTests) ... [FAST PATH BUILDING] event=WORKER_IN_EQUIPMENT_ZONE zone=A outputs={'BTD700': 'IPC_ACCEPTED'} failures={}
+[FAST PATH BUILDING] event=WORKER_IN_EQUIPMENT_ZONE zone=B outputs={'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_explosion_and_gas_do_not_deduplicate_each_other_or_the_excavator (test_building_routing.GlobalEmergencyPolicyTests) ... [FAST PATH BUILDING] event=WORKER_IN_EQUIPMENT_ZONE zone=A outputs={'BTD700': 'IPC_ACCEPTED'} failures={}
+[FAST PATH BUILDING] event=EXPLOSION_SUSPECTED zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+[FAST PATH BUILDING] event=GAS_DANGER zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_explosion_and_gas_together_are_both_delivered_in_fifo_order (test_building_routing.GlobalEmergencyPolicyTests) ... [FAST PATH BUILDING] event=EXPLOSION_SUSPECTED zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+[FAST PATH BUILDING] event=GAS_DANGER zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_explosion_during_a_excavator_btd700_queues_behind_and_nrf_gets_it_at_once (test_building_routing.GlobalEmergencyPolicyTests) ... [FAST PATH BUILDING] event=WORKER_IN_EQUIPMENT_ZONE zone=A outputs={'BTD700': 'IPC_ACCEPTED'} failures={}
+[FAST PATH BUILDING] event=EXPLOSION_SUSPECTED zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_explosion_is_global_for_zone_a_zone_b_and_no_zone (test_building_routing.GlobalEmergencyPolicyTests) ... [FAST PATH BUILDING] event=EXPLOSION_SUSPECTED zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+[FAST PATH BUILDING] event=EXPLOSION_SUSPECTED zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+[FAST PATH BUILDING] event=EXPLOSION_SUSPECTED zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+[FAST PATH BUILDING] event=EXPLOSION_SUSPECTED zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+[FAST PATH BUILDING] event=EXPLOSION_SUSPECTED zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_gas_during_b_excavator_never_deletes_the_running_warning (test_building_routing.GlobalEmergencyPolicyTests) ... [FAST PATH BUILDING] event=WORKER_IN_EQUIPMENT_ZONE zone=B outputs={'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+[FAST PATH BUILDING] event=GAS_DANGER zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_gas_is_global_for_zone_b_and_no_zone (test_building_routing.GlobalEmergencyPolicyTests) ... [FAST PATH BUILDING] event=GAS_DANGER zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+[FAST PATH BUILDING] event=GAS_DANGER zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+[FAST PATH BUILDING] event=GAS_DANGER zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_global_emergency_blocks_general_pcm_on_all_outputs_then_resumes (test_building_routing.GlobalEmergencyPolicyTests) ... [FAST PATH BUILDING] event=GAS_DANGER zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_global_partial_failure_retries_only_the_failed_output (test_building_routing.GlobalEmergencyPolicyTests) ... [FAST PATH BUILDING] event=GAS_DANGER zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'FAILED'} failures={'BIG1': 'OSError: BIG1 full'}
+[FAST PATH BUILDING] event=GAS_DANGER zone=ALL outputs={'BTD700': 'ALREADY_DELIVERED', 'BIG0': 'ALREADY_DELIVERED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_repeated_explosion_from_a_and_b_is_deduplicated_once (test_building_routing.GlobalEmergencyPolicyTests) ... [FAST PATH BUILDING] event=EXPLOSION_SUSPECTED zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+[FAST PATH BUILDING] event=EXPLOSION_SUSPECTED zone=ALL outputs={'BTD700': 'IPC_ACCEPTED', 'BIG0': 'PCM_QUEUED', 'BIG1': 'PCM_QUEUED'} failures={}
+ok
+test_unclear_zone_excavator_is_refused_with_error_and_no_output (test_building_routing.GlobalEmergencyPolicyTests) ... ok
+test_cam1_and_cam3_danger_register_both_zones (test_building_routing.VisionBuildingPathTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_cam1_cam2_is_zone_a_only_and_cam3_is_zone_b_only (test_building_routing.VisionBuildingPathTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_failed_zone_does_not_block_the_other_and_is_retried_alone_after_dedup (test_building_routing.VisionBuildingPathTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('zone A output down'), 'B': {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zone': 'B', 'building_mode': True, 'failed': {}}}, 'deduplicated': False}
+ok
+test_unknown_camera_is_never_assigned_to_a_zone (test_building_routing.VisionBuildingPathTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'status': 'invalid_zone', 'error': 'building mode: unclear or unknown zone'}
+ok
+test_vision_event_bridge_splits_a_b_label_and_blocks_unclear_label (test_building_routing.VisionBuildingPathTests) ... [SAY:FE VISION DANGER] NEW event_id=1 episode=None -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] event_id=2 -> WORKER_IN_EQUIPMENT_ZONE FAILED (attempt 1/5): {'status': 'invalid_zone', 'error': 'building mode: unclear or unknown zone'}
+[SAY:FE VISION DANGER] event_id=3 -> WORKER_IN_EQUIPMENT_ZONE FAILED (attempt 1/5): {'status': 'invalid_zone', 'error': 'building mode: unclear or unknown zone'}
+ok
+test_recorded_excavator_camera_lists_map_to_zone_a (test_building_routing.VisionPayloadCompatibilityTests) ... ok
+test_recorded_explosion_payloads_are_global_whatever_the_zone (test_building_routing.VisionPayloadCompatibilityTests) ... [SAY:FE AUDIO EVENT] A_EXPLOSION id=A_EXPLOSIONACAM2 -> EXPLOSION_SUSPECTED triggered
+[SAY:FE AUDIO EVENT] A_EXPLOSION id=A_EXPLOSIONACAM1 -> EXPLOSION_SUSPECTED triggered
+[SAY:FE AUDIO EVENT] B_EXPLOSION id=B_EXPLOSIONBCAM3 -> EXPLOSION_SUSPECTED triggered
+[SAY:FE AUDIO EVENT] B_EXPLOSION id=B_EXPLOSIONNoneNone -> EXPLOSION_SUSPECTED triggered
+[SAY:FE AUDIO EVENT] A_EXPLOSION id=A_EXPLOSIONBCAM2 -> EXPLOSION_SUSPECTED triggered
+ok
+test_unknown_event_names_are_never_classified_as_explosion (test_building_routing.VisionPayloadCompatibilityTests) ... ok
+test_emergency_requests_are_unchanged (test_ptt_outputs.Btd700GeneralIpcTests) ... ok
+test_general_flag_must_be_boolean_true (test_ptt_outputs.Btd700GeneralIpcTests) ... ok
+test_general_request_is_dropped_during_an_emergency (test_ptt_outputs.Btd700GeneralIpcTests) ... ok
+test_general_request_is_normal_priority (test_ptt_outputs.Btd700GeneralIpcTests) ... ok
+test_controller_no_longer_broadcasts_the_korean_original (test_ptt_outputs.PttWiringTests) ... ok
+test_ui_has_only_the_three_channel_checkboxes_and_no_mode_selector (test_ptt_outputs.PttWiringTests) ... ok
+test_worker_routes_ptt_to_the_selected_outputs (test_ptt_outputs.PttWiringTests) ... ok
+test_all_three_outputs (test_ptt_outputs.StartApiTests) ... 
+============================================================
+SAYFE BROADCAST START
+PTT OUTPUTS: ['BTD700', 'BIG0', 'BIG1'] | TRANSLATION: ['zh', 'vi']
+PID: 4321
+============================================================
+ok
+test_big0_only_is_chinese (test_ptt_outputs.StartApiTests) ... 
+============================================================
+SAYFE BROADCAST START
+PTT OUTPUTS: ['BIG0'] | TRANSLATION: ['zh']
+PID: 4321
+============================================================
+ok
+test_btd700_only_translates_chinese_and_uses_no_nrf_language (test_ptt_outputs.StartApiTests) ... 
+============================================================
+SAYFE BROADCAST START
+PTT OUTPUTS: ['BTD700'] | TRANSLATION: ['zh']
+PID: 4321
+============================================================
+ok
+test_invalid_empty_and_duplicate_outputs_never_launch (test_ptt_outputs.StartApiTests) ... ok
+test_old_languages_body_still_works (test_ptt_outputs.StartApiTests) ... 
+============================================================
+SAYFE BROADCAST START
+PTT OUTPUTS: ['BTD700', 'BIG0', 'BIG1'] | TRANSLATION: ['zh', 'vi']
+PID: 4321
+============================================================
+ok
+test_vietnamese_only (test_ptt_outputs.StartApiTests) ... 
+============================================================
+SAYFE BROADCAST START
+PTT OUTPUTS: ['BIG1'] | TRANSLATION: ['vi']
+PID: 4321
+============================================================
+ok
+test_all_three_channels (test_ptt_outputs.WorkerPttRoutingTests) ... ok
+test_big0_only_streams_chinese_to_the_nrf_only (test_ptt_outputs.WorkerPttRoutingTests) ... ok
+test_btd700_only_synthesises_chinese_to_a_wav_and_never_touches_the_nrf (test_ptt_outputs.WorkerPttRoutingTests) ... ok
+test_global_emergency_discards_the_whole_utterance (test_ptt_outputs.WorkerPttRoutingTests) ... ok
+test_vietnamese_only_goes_to_big1_and_not_to_btd700 (test_ptt_outputs.WorkerPttRoutingTests) ... ok
+test_zone_a_emergency_on_btd700_does_not_silence_the_nrf_channels (test_ptt_outputs.WorkerPttRoutingTests) ... ok
+test_zone_b_emergency_does_not_stop_the_btd700_speech (test_ptt_outputs.WorkerPttRoutingTests) ... ok
+test_queues_are_independent_and_bounded (test_auracast_pcm_queue.AuracastPcmQueueTest) ... ok
+test_ten_streams_remain_bounded_without_deadlock (test_auracast_pcm_queue.AuracastPcmQueueTest) ... [AURACAST][ZH] FIRST_PCM=20461.474701
+[AURACAST][ZH] QUEUE_FIRST_PUT=20461.475164
+[AURACAST][ZH] FIRST_PCM=20461.475449
+[AURACAST][ZH] QUEUE_FIRST_GET=20461.475510
+[AURACAST][ZH] PLAYBACK_FIRST_WRITE=20461.475815
+[AURACAST][ZH] FIRST_PCM=20461.476144
+[AURACAST][ZH] FIRST_PCM=20461.496549
+[AURACAST][ZH] FIRST_PCM=20461.517122
+[AURACAST][ZH] FIRST_PCM=20461.537614
+[AURACAST][ZH] FIRST_PCM=20461.558155
+[AURACAST][ZH] FIRST_PCM=20461.578497
+[AURACAST][ZH] FIRST_PCM=20461.598845
+[AURACAST][ZH] FIRST_PCM=20461.619299
+ok
+test_vi_first_pcm_reaches_consumer_before_zh_stream_finishes (test_auracast_pcm_queue.AuracastPcmQueueTest) ... [AURACAST][VI] FIRST_PCM=20461.666544
+[AURACAST][VI] QUEUE_FIRST_PUT=20461.667012
+[AURACAST][VI] QUEUE_FIRST_GET=20461.667159
+[AURACAST][VI] PLAYBACK_FIRST_WRITE=20461.667343
+ok
+test_vi_starts_without_waiting_for_zh (test_auracast_pcm_queue.AuracastPcmQueueTest) ... [AURACAST][VI] QUEUE_FIRST_PUT=20461.674429
+[AURACAST][VI] QUEUE_FIRST_GET=20461.674591
+[AURACAST][VI] PLAYBACK_FIRST_WRITE=20461.674745
+ok
+test_zh_first_pcm_reaches_consumer_before_vi_stream_finishes (test_auracast_pcm_queue.AuracastPcmQueueTest) ... [AURACAST][ZH] FIRST_PCM=20461.682122
+[AURACAST][ZH] QUEUE_FIRST_PUT=20461.682466
+[AURACAST][ZH] QUEUE_FIRST_GET=20461.682571
+[AURACAST][ZH] PLAYBACK_FIRST_WRITE=20461.682689
+ok
+test_zh_starts_without_waiting_for_vi (test_auracast_pcm_queue.AuracastPcmQueueTest) ... [AURACAST][ZH] QUEUE_FIRST_PUT=20461.689266
+[AURACAST][ZH] QUEUE_FIRST_GET=20461.689355
+[AURACAST][ZH] PLAYBACK_FIRST_WRITE=20461.689463
+ok
+test_idle_output_uses_20ms_cadence_and_stops_cleanly (test_auracast_pcm_queue.ContinuousSilenceTest) ... [AURACAST][ZH] QUEUE_FIRST_PUT=20461.696688
+[AURACAST][ZH] QUEUE_FIRST_GET=20461.696834
+[AURACAST][ZH] PLAYBACK_FIRST_WRITE=20461.696979
+ok
+test_running_aplay_gets_cadenced_stereo_silence_and_resumes_without_loss (test_auracast_pcm_queue.ContinuousSilenceTest) ... [AURACAST][ZH] QUEUE_FIRST_PUT=20461.863560
+[AURACAST][ZH] QUEUE_FIRST_GET=20461.863686
+[AURACAST][ZH] PLAYBACK_FIRST_WRITE=20461.863843
+[AURACAST][VI] QUEUE_FIRST_PUT=20461.945780
+[AURACAST][VI] QUEUE_FIRST_GET=20461.965426
+[AURACAST][VI] PLAYBACK_FIRST_WRITE=20461.965659
+ok
+test_default_enqueue_unchanged (test_korean_auracast_preempt.KoreanPreemptTests) ... [KO AURACAST] BTD 700 READY device=plughw:CARD=B700,DEV=0
+[KO AURACAST] QUEUED g.wav chunks=20
+[KO AURACAST] STOPPED
+ok
+test_emergency_active_window (test_korean_auracast_preempt.KoreanPreemptTests) ... [KO AURACAST] BTD 700 READY device=plughw:CARD=B700,DEV=0
+[KO AURACAST] EMERGENCY QUEUED gas.wav chunks=30 cleared_general=0
+[KO AURACAST] STOPPED
+ok
+test_emergency_discards_general_and_is_not_queued_behind_it (test_korean_auracast_preempt.KoreanPreemptTests) ... [KO AURACAST] BTD 700 READY device=plughw:CARD=B700,DEV=0
+[KO AURACAST] QUEUED general.wav chunks=200
+[KO AURACAST] EMERGENCY QUEUED gas.wav chunks=50 cleared_general=199
+[KO AURACAST] STOPPED
+ok
+test_general_after_emergency_still_plays_after_it (test_korean_auracast_preempt.KoreanPreemptTests) ... [KO AURACAST] BTD 700 READY device=plughw:CARD=B700,DEV=0
+[KO AURACAST] EMERGENCY QUEUED gas.wav chunks=30 cleared_general=0
+[KO AURACAST] QUEUED next.wav chunks=30
+[KO AURACAST] STOPPED
+ok
+test_same_emergency_repeat_is_ignored_while_pending (test_korean_auracast_preempt.KoreanPreemptTests) ... [KO AURACAST] BTD 700 READY device=plughw:CARD=B700,DEV=0
+[KO AURACAST] EMERGENCY QUEUED gas.wav chunks=50 cleared_general=0
+[KO AURACAST] EMERGENCY already pending, duplicate ignored gas.wav
+[KO AURACAST] STOPPED
+ok
+test_second_emergency_does_not_delete_first (test_korean_auracast_preempt.KoreanPreemptTests) ... [KO AURACAST] BTD 700 READY device=plughw:CARD=B700,DEV=0
+[KO AURACAST] EMERGENCY QUEUED gas.wav chunks=50 cleared_general=0
+[KO AURACAST] EMERGENCY QUEUED equip.wav chunks=50 cleared_general=0
+[KO AURACAST] STOPPED
+ok
+test_building_is_the_only_mode (test_broadcast_mode.ModeFileTests) ... ok
+test_missing_corrupt_or_legacy_file_means_building (test_broadcast_mode.ModeFileTests) ... ok
+test_names_and_commands_match_the_two_physical_bigs (test_broadcast_mode.ModeFileTests) ... ok
+test_async_firmware_logs_are_not_command_failures (test_broadcast_mode.ResponseParsingTests) ... ok
+test_err_level_log_is_reported_but_not_a_command_failure_by_itself (test_broadcast_mode.ResponseParsingTests) ... ok
+test_parse_show_real_capture (test_broadcast_mode.ResponseParsingTests) ... ok
+test_shell_error_is_a_command_failure (test_broadcast_mode.ResponseParsingTests) ... ok
+test_async_logs_during_stop_do_not_fail_the_mode_change (test_broadcast_mode.SerialCommandTests) ... ok
+test_clear_failure_rebuilds_previous_full_configuration (test_broadcast_mode.SerialCommandTests) ... ok
+test_commands_and_state_verification_sequence (test_broadcast_mode.SerialCommandTests) ... ok
+test_fast_path_after_clear_rebuilds_previous_complete_metadata (test_broadcast_mode.SerialCommandTests) ... ok
+test_fast_path_blocks_before_any_command (test_broadcast_mode.SerialCommandTests) ... ok
+test_fast_path_during_stop_restores_old_names_immediately (test_broadcast_mode.SerialCommandTests) ... ok
+test_nrf_serial_lock_rejects_a_second_process_owner (test_broadcast_mode.SerialCommandTests) ... ok
+test_real_shell_error_on_stop_fails_and_restarts (test_broadcast_mode.SerialCommandTests) ... ok
+test_start_is_attempted_after_a_name_error (test_broadcast_mode.SerialCommandTests) ... ok
+test_start_that_does_not_stream_is_a_state_error (test_broadcast_mode.SerialCommandTests) ... ok
+test_started_bigs_with_wrong_preset_are_rejected (test_broadcast_mode.SerialCommandTests) ... ok
+test_stop_that_does_not_stop_is_a_state_error (test_broadcast_mode.SerialCommandTests) ... ok
+test_default_both_channels_byte_identical_to_backup (test_foreign_slots.PcmSlotTests) ... [AURACAST][ZH] QUEUE_FIRST_PUT=20463.840625
+[AURACAST][VI] QUEUE_FIRST_PUT=20463.840946
+[AURACAST][ZH] QUEUE_FIRST_GET=20463.841116
+[AURACAST][VI] QUEUE_FIRST_GET=20463.841178
+[AURACAST][ZH] PLAYBACK_FIRST_WRITE=20463.841330
+[AURACAST][VI] PLAYBACK_FIRST_WRITE=20463.841363
+[AURACAST][ZH] QUEUE_FIRST_PUT=20463.882655
+[AURACAST][VI] QUEUE_FIRST_PUT=20463.882834
+[AURACAST][ZH] QUEUE_FIRST_GET=20463.883003
+[AURACAST][VI] QUEUE_FIRST_GET=20463.883111
+[AURACAST][ZH] PLAYBACK_FIRST_WRITE=20463.883259
+[AURACAST][VI] PLAYBACK_FIRST_WRITE=20463.883295
+ok
+test_default_one_channel_and_silence_identical (test_foreign_slots.PcmSlotTests) ... [AURACAST][ZH] QUEUE_FIRST_PUT=20463.926726
+[AURACAST][ZH] QUEUE_FIRST_GET=20463.926977
+[AURACAST][ZH] PLAYBACK_FIRST_WRITE=20463.927136
+[AURACAST][ZH] QUEUE_FIRST_PUT=20463.968524
+[AURACAST][ZH] QUEUE_FIRST_GET=20463.968758
+[AURACAST][ZH] PLAYBACK_FIRST_WRITE=20463.968901
+[AURACAST][VI] QUEUE_FIRST_PUT=20464.010925
+[AURACAST][VI] QUEUE_FIRST_GET=20464.011151
+[AURACAST][VI] PLAYBACK_FIRST_WRITE=20464.011324
+[AURACAST][VI] QUEUE_FIRST_PUT=20464.052682
+[AURACAST][VI] QUEUE_FIRST_GET=20464.052982
+[AURACAST][VI] PLAYBACK_FIRST_WRITE=20464.053161
+ok
+test_independent_bounded_queues_and_legacy_aliases (test_foreign_slots.PcmSlotTests) ... [AURACAST][ZH] QUEUE_FIRST_PUT=20464.094871
+ok
+test_invalid_assignment_never_starts_queue_thread_or_device (test_foreign_slots.PcmSlotTests) ... ok
+test_language_is_not_physical_side (test_foreign_slots.PcmSlotTests) ... [AURACAST][ZH] QUEUE_FIRST_PUT=20464.098169
+[AURACAST][VI] QUEUE_FIRST_PUT=20464.098397
+[AURACAST][VI] QUEUE_FIRST_GET=20464.098610
+[AURACAST][ZH] QUEUE_FIRST_GET=20464.098717
+[AURACAST][VI] PLAYBACK_FIRST_WRITE=20464.098876
+[AURACAST][ZH] PLAYBACK_FIRST_WRITE=20464.098917
+ok
+test_legacy_language_calls_same_pcm (test_foreign_slots.PcmSlotTests) ... [AURACAST][ZH] QUEUE_FIRST_PUT=20464.145211
+[AURACAST][VI] QUEUE_FIRST_PUT=20464.145472
+[AURACAST][ZH] QUEUE_FIRST_GET=20464.145659
+[AURACAST][VI] QUEUE_FIRST_GET=20464.145750
+[AURACAST][ZH] PLAYBACK_FIRST_WRITE=20464.145869
+[AURACAST][VI] PLAYBACK_FIRST_WRITE=20464.145900
+[AURACAST][ZH] QUEUE_FIRST_PUT=20464.187276
+[AURACAST][VI] QUEUE_FIRST_PUT=20464.187514
+[AURACAST][ZH] QUEUE_FIRST_GET=20464.187783
+[AURACAST][VI] QUEUE_FIRST_GET=20464.187896
+[AURACAST][ZH] PLAYBACK_FIRST_WRITE=20464.188048
+[AURACAST][VI] PLAYBACK_FIRST_WRITE=20464.188099
+ok
+test_preemption_and_stale_generation_drop_match_backup (test_foreign_slots.PcmSlotTests) ... [AURACAST][ZH] QUEUE_FIRST_PUT=20464.230981
+[AURACAST][VI] QUEUE_FIRST_PUT=20464.231116
+[AURACAST PREEMPT] generation=1 cleared_zh=1 cleared_vi=1
+[AURACAST][ZH] FIRST_PCM=20464.231338
+[AURACAST][VI] FIRST_PCM=20464.231761
+[AURACAST][ZH] QUEUE_FIRST_PUT=20464.232585
+[AURACAST][VI] QUEUE_FIRST_PUT=20464.232689
+[AURACAST PREEMPT] generation=1 cleared_zh=1 cleared_vi=1
+[AURACAST][ZH] FIRST_PCM=20464.232923
+[AURACAST][VI] FIRST_PCM=20464.233220
+ok
+test_ru_th_process_request_has_zero_tts_and_zero_queue_put (test_foreign_slots.RuntimeSlotTests) ... ok
+test_ru_th_tts_entrypoints_never_lookup_voice_or_put_pcm (test_foreign_slots.RuntimeSlotTests) ... ok
+test_ui_labels_and_no_ru_th_broadcast_controls (test_foreign_slots.RuntimeSlotTests) ... ok
+test_worker_tts_routes_slots_with_unchanged_voice_and_text (test_foreign_slots.RuntimeSlotTests) ... ok
+test_assignment_is_immutable (test_foreign_slots.SlotDefinitionTests) ... ok
+test_capability_precedes_runtime_and_duplicate_checks (test_foreign_slots.SlotDefinitionTests) ... ok
+test_defaults_and_fixed_outputs (test_foreign_slots.SlotDefinitionTests) ... ok
+test_duplicates_rejected (test_foreign_slots.SlotDefinitionTests) ... ok
+test_invalid_api_assignments (test_foreign_slots.SlotDefinitionTests) ... ok
+test_swap_is_structurally_supported_but_not_enabled_on_device (test_foreign_slots.SlotDefinitionTests) ... ok
+test_default_assignment_is_preserved (test_ru_th_nrf_routing.RuThNrfRoutingContracts) ... ok
+test_existing_piper_paths_are_unchanged (test_ru_th_nrf_routing.RuThNrfRoutingContracts) ... ok
+test_harness_does_not_reconfigure_device_or_capability (test_ru_th_nrf_routing.RuThNrfRoutingContracts) ... ok
+test_harness_has_no_firmware_or_fast_path_action (test_ru_th_nrf_routing.RuThNrfRoutingContracts) ... ok
+test_harness_test_matrix_is_exact (test_ru_th_nrf_routing.RuThNrfRoutingContracts) ... ok
+test_harness_uses_slot_api_and_existing_queue (test_ru_th_nrf_routing.RuThNrfRoutingContracts) ... ok
+test_phase4b_harness_has_no_firmware_or_safety_path_action (test_ru_th_nrf_routing.RuThNrfRoutingContracts) ... ok
+test_phase4b_harness_preserves_device_and_uses_existing_pipeline (test_ru_th_nrf_routing.RuThNrfRoutingContracts) ... ok
+test_physical_slot_mapping_is_preserved (test_ru_th_nrf_routing.RuThNrfRoutingContracts) ... ok
+test_ru_th_remain_broadcast_disabled (test_ru_th_nrf_routing.RuThNrfRoutingContracts) ... ok
+test_stable_alsa_device_is_preserved (test_ru_th_nrf_routing.RuThNrfRoutingContracts) ... ok
+test_capability_separation (test_piper_wav.PiperWavTests) ... ok
+test_missing_model_returns_status (test_piper_wav.PiperWavTests) ... ok
+test_no_overwrite (test_piper_wav.PiperWavTests) ... ok
+test_ru_wav_preserves_native_rate_and_never_claims_safety (test_piper_wav.PiperWavTests) ... ok
+test_sample_rate_mismatch_is_rejected_without_resampling (test_piper_wav.PiperWavTests) ... ok
+test_subprocess_failure_timeout_or_missing_wav_is_contained (test_piper_wav.PiperWavTests) ... ok
+test_th_dispatch_uses_separate_wrapper (test_piper_wav.PiperWavTests) ... ok
+test_th_invalid_text_and_existing_output_do_not_launch (test_piper_wav.PiperWavTests) ... ok
+test_th_missing_runtime_and_timeout_fail_closed (test_piper_wav.PiperWavTests) ... ok
+test_th_runtime_isolation_and_native_wav (test_piper_wav.PiperWavTests) ... ok
+test_unknown_and_empty_text_prevent_subprocess (test_piper_wav.PiperWavTests) ... ok
+test_device_appearing_after_first_scan_is_recovered (test_esp32_ble_auto_client.AutoReconnectTests) ... ok
+test_disconnect_causes_rescan_and_reconnect (test_esp32_ble_auto_client.AutoReconnectTests) ... ok
+test_exact_mac_wins (test_esp32_ble_auto_client.DeviceSelectionTests) ... ok
+test_name_and_service_fallback (test_esp32_ble_auto_client.DeviceSelectionTests) ... ok
+test_accepts_whitespace_and_signed_integer (test_esp32_ble_auto_client.GasTelemetryParserTests) ... ok
+test_does_not_invent_missing_fields (test_esp32_ble_auto_client.GasTelemetryParserTests) ... ok
+test_parses_observed_payload (test_esp32_ble_auto_client.GasTelemetryParserTests) ... ok
+test_reassembles_fragmented_notification (test_esp32_ble_auto_client.StreamDecoderTests) ... ok
+test_splits_multiple_frames (test_esp32_ble_auto_client.StreamDecoderTests) ... ok
+test_gas_threshold_crossing_and_rearm (test_esp32_ble_receiver.Esp32BleReceiverTests) ... [SAY:FE GAS] MQ=1100 > 1000
+[SAY:FE GAS] MQ=900 re-armed
+[SAY:FE GAS] MQ=1200 > 1000
+ok
+test_parse_mq_from_esp32_payload (test_esp32_ble_receiver.Esp32BleReceiverTests) ... ok
+test_threshold_value_itself_rearms (test_esp32_ble_receiver.Esp32BleReceiverTests) ... [SAY:FE GAS] MQ=1001 > 1000
+[SAY:FE GAS] MQ=1000 re-armed
+[SAY:FE GAS] MQ=1001 > 1000
+ok
+test_att_error (test_gas_ble_diag.DescribeErrorTests) ... ok
+test_empty_message_still_has_type_and_repr (test_gas_ble_diag.DescribeErrorTests) ... ok
+test_hci_error (test_gas_ble_diag.DescribeErrorTests) ... ok
+test_unknown_is_other_not_a_claim (test_gas_ble_diag.DescribeErrorTests) ... ok
+test_unwritable_path_never_raises (test_gas_ble_diag.DiagLogTests) ... [SAY:FE GAS] ble diag log disabled ([Errno 2] No such file or directory: '/proc/nope')
+ok
+test_writes_json_lines (test_gas_ble_diag.DiagLogTests) ... ok
+test_connect_failure_with_empty_message (test_gas_ble_diag.StageTests) ... [SAY:FE GAS] ESP32 unavailable; system continues (TimeoutError: TimeoutError())
+[SAY:FE GAS] disconnected; retrying
+[SAY:FE GAS] disconnected; retrying
+[SAY:FE GAS] disconnected; retrying
+[SAY:FE GAS] disconnected; retrying
+ok
+test_link_drop_after_notify_recorded_as_facts (test_gas_ble_diag.StageTests) ... [SAY:FE GAS] connected ESP32C3_MQ
+[SAY:FE GAS] disconnected; retrying
+[SAY:FE GAS] connected ESP32C3_MQ
+[SAY:FE GAS] disconnected; retrying
+[SAY:FE GAS] connected ESP32C3_MQ
+[SAY:FE GAS] disconnected; retrying
+[SAY:FE GAS] connected ESP32C3_MQ
+[SAY:FE GAS] disconnected; retrying
+ok
+test_start_notify_failure_is_distinguished (test_gas_ble_diag.StageTests) ... [SAY:FE GAS] connected ESP32C3_MQ
+[SAY:FE GAS] disconnected; retrying
+[SAY:FE GAS] connected ESP32C3_MQ
+[SAY:FE GAS] disconnected; retrying
+[SAY:FE GAS] connected ESP32C3_MQ
+[SAY:FE GAS] disconnected; retrying
+[SAY:FE GAS] connected ESP32C3_MQ
+[SAY:FE GAS] disconnected; retrying
+ok
+test_KNOWN_LIMITATION_event_carried_by_only_one_heartbeat_can_be_lost (test_audio_event_fast_path.BridgeTests) ... ok
+test_a_and_b_explosions_use_one_explosion_event (test_audio_event_fast_path.BridgeTests) ... [SAY:FE AUDIO EVENT] A_EXPLOSION id=a1 -> EXPLOSION_SUSPECTED triggered
+[SAY:FE AUDIO EVENT] B_EXPLOSION id=b1 -> EXPLOSION_SUSPECTED triggered
+ok
+test_accepted_time_formats (test_audio_event_fast_path.BridgeTests) ... [SAY:FE AUDIO EVENT] A_EXPLOSION id=iso -> EXPLOSION_SUSPECTED triggered
+[SAY:FE AUDIO EVENT] A_EXPLOSION id=ms -> EXPLOSION_SUSPECTED triggered
+[SAY:FE AUDIO EVENT] A_EXPLOSION id=sec -> EXPLOSION_SUSPECTED triggered
+[SAY:FE AUDIO EVENT] A_EXPLOSION id=naive -> EXPLOSION_SUSPECTED triggered
+ok
+test_camera_or_inference_fault_with_fresh_heartbeat_still_delivers_audio_event (test_audio_event_fast_path.BridgeTests) ... [SAY:FE AUDIO EVENT] A_EXPLOSION id=e1 -> EXPLOSION_SUSPECTED triggered
+ok
+test_corrupt_seen_file_is_ignored (test_audio_event_fast_path.BridgeTests) ... [SAY:FE AUDIO EVENT] A_EXPLOSION id=e1 -> EXPLOSION_SUSPECTED triggered
+ok
+test_disabled_by_default_starts_nothing (test_audio_event_fast_path.BridgeTests) ... [SAY:FE AUDIO EVENT] disabled (default); set SAYFE_AUDIO_EVENT_FASTPATH=1 only after the six warning WAVs have been reviewed
+ok
+test_error_result_without_event_counts_as_failure (test_audio_event_fast_path.BridgeTests) ... [SAY:FE AUDIO EVENT] A_EXPLOSION id=e1 -> EXPLOSION_SUSPECTED FAILED: {'status': 'invalid_slot_assignment'}
+[SAY:FE AUDIO EVENT] A_EXPLOSION id=e1 -> EXPLOSION_SUSPECTED triggered
+ok
+test_event_age_uses_vision_clock_only (test_audio_event_fast_path.BridgeTests) ... [SAY:FE AUDIO EVENT] A_EXPLOSION id=e1 -> EXPLOSION_SUSPECTED triggered
+ok
+test_event_field_decides_not_label (test_audio_event_fast_path.BridgeTests) ... [SAY:FE AUDIO EVENT] A_EXPLOSION id=e1 -> EXPLOSION_SUSPECTED triggered
+ok
+test_failed_trigger_is_retried_and_then_fires_once (test_audio_event_fast_path.BridgeTests) ... [SAY:FE AUDIO EVENT] A_EXPLOSION id=e1 -> EXPLOSION_SUSPECTED FAILED: queue full
+[SAY:FE AUDIO EVENT] A_EXPLOSION id=e1 -> EXPLOSION_SUSPECTED triggered
+ok
+test_garbage_payloads (test_audio_event_fast_path.BridgeTests) ... ok
+test_occurred_at_validation (test_audio_event_fast_path.BridgeTests) ... ok
+test_repeating_danger_and_audio_explosions_field_do_not_fire (test_audio_event_fast_path.BridgeTests) ... ok
+test_same_event_id_on_new_boot_is_a_new_event (test_audio_event_fast_path.BridgeTests) ... [SAY:FE AUDIO EVENT] A_EXPLOSION id=7 -> EXPLOSION_SUSPECTED triggered
+[SAY:FE AUDIO EVENT] A_EXPLOSION id=7 -> EXPLOSION_SUSPECTED triggered
+ok
+test_siren_is_off_unless_separately_enabled (test_audio_event_fast_path.BridgeTests) ... [SAY:FE AUDIO EVENT] A_SIREN id=s1 -> SITE_SIREN_DETECTED triggered
+[SAY:FE AUDIO EVENT] B_SIREN id=s2 -> SITE_SIREN_DETECTED triggered
+ok
+test_sixty_seconds_of_repetition_triggers_once (test_audio_event_fast_path.BridgeTests) ... [SAY:FE AUDIO EVENT] A_EXPLOSION id=e1 -> EXPLOSION_SUSPECTED triggered
+ok
+test_untrusted_heartbeats_never_fire (test_audio_event_fast_path.BridgeTests) ... ok
+test_worker_restart_does_not_rebroadcast (test_audio_event_fast_path.BridgeTests) ... [SAY:FE AUDIO EVENT] A_EXPLOSION id=e1 -> EXPLOSION_SUSPECTED triggered
+ok
+test_worker_started_late_ignores_old_repetitions_even_without_seen_file (test_audio_event_fast_path.BridgeTests) ... ok
+test_bridge_to_real_trigger_fast_path_with_fake_audio (test_audio_event_fast_path.FastPathRegistrationTests) ... ok
+test_candidate_events_resolve_to_candidate_files_only (test_audio_event_fast_path.FastPathRegistrationTests) ... ok
+test_existing_events_keep_their_original_files (test_audio_event_fast_path.FastPathRegistrationTests) ... ok
+test_missing_candidate_wav_raises_before_any_preemption (test_audio_event_fast_path.FastPathRegistrationTests) ... ok
+test_audio_events_are_bounded_and_object_only (test_audio_event_fast_path.RealReceiverTests) ... [SAY:FE VISION HB] listening 127.0.0.1:36331 peer=127.0.0.1
+ok
+test_comm_lost_blocks_events_and_existing_health_state_is_unchanged (test_audio_event_fast_path.RealReceiverTests) ... [SAY:FE VISION HB] listening 127.0.0.1:44971 peer=127.0.0.1
+ok
+test_health_fields_are_unchanged_by_the_passthrough (test_audio_event_fast_path.RealReceiverTests) ... [SAY:FE VISION HB] listening 127.0.0.1:45757 peer=127.0.0.1
+ok
+test_repeating_danger_heartbeats_do_not_fire (test_audio_event_fast_path.RealReceiverTests) ... [SAY:FE VISION HB] listening 127.0.0.1:43763 peer=127.0.0.1
+ok
+test_split_and_coalesced_json_lines_reach_the_bridge_once (test_audio_event_fast_path.RealReceiverTests) ... [SAY:FE VISION HB] listening 127.0.0.1:46281 peer=127.0.0.1
+[SAY:FE AUDIO EVENT] A_EXPLOSION id=e1 -> EXPLOSION_SUSPECTED triggered
+ok
+test_tcp_reconnect_same_boot_does_not_repeat_and_new_boot_does (test_audio_event_fast_path.RealReceiverTests) ... [SAY:FE VISION HB] listening 127.0.0.1:38289 peer=127.0.0.1
+[SAY:FE AUDIO EVENT] A_EXPLOSION id=e1 -> EXPLOSION_SUSPECTED triggered
+[SAY:FE AUDIO EVENT] A_EXPLOSION id=e1 -> EXPLOSION_SUSPECTED triggered
+ok
+test_threaded_bridge_picks_up_event_from_file (test_audio_event_fast_path.RealReceiverTests) ... [SAY:FE VISION HB] listening 127.0.0.1:36159 peer=127.0.0.1
+[SAY:FE AUDIO EVENT] not evaluating events: heartbeat_state_WAITING_FIRST_HEARTBEAT
+[SAY:FE AUDIO EVENT] A_EXPLOSION id=thr -> EXPLOSION_SUSPECTED triggered
+ok
+test_after_announcement_a_gap_and_recovery_with_danger_does_not_repeat (test_vision_risk_fast_path.CommunicationTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+ok
+test_garbage_payloads (test_vision_risk_fast_path.CommunicationTests) ... [SAY:FE VISION RISK] data unusable: response is not an object
+[SAY:FE VISION RISK] data unusable: vision not running
+ok
+test_long_gap_then_danger_on_recovery_is_not_announced (test_vision_risk_fast_path.CommunicationTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] disarmed (no usable data for 5.5s)
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+ok
+test_recovery_then_safe_then_danger_works_again (test_vision_risk_fast_path.CommunicationTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] disarmed (no usable data for 5.5s)
+[SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_short_gap_while_armed_keeps_armed_and_still_detects_danger (test_vision_risk_fast_path.CommunicationTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_untrustworthy_observations_are_a_gap_not_safe_or_danger (test_vision_risk_fast_path.CommunicationTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] data unusable: vision not running
+[SAY:FE VISION RISK] data unusable: inference not alive
+[SAY:FE VISION RISK] data unusable: observation fault
+[SAY:FE VISION RISK] data unusable: observation='STALE'
+[SAY:FE VISION RISK] data unusable: intrusion_detected missing/not boolean
+ok
+test_disabled_by_default (test_vision_risk_fast_path.DefaultsTests) ... [SAY:FE VISION RISK] disabled (default); set SAYFE_VISION_RISK_FASTPATH=1 to broadcast WORKER_IN_EQUIPMENT_ZONE on a new Vision DANGER+intrusion
+ok
+test_event_is_the_existing_excavator_event_and_has_wavs (test_vision_risk_fast_path.DefaultsTests) ... ok
+test_error_result_without_event_counts_as_failure (test_vision_risk_fast_path.FailureTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': {'status': 'invalid_slot_assignment'}}, 'deduplicated': False}
+ok
+test_failed_broadcast_is_retried_then_fires_once (test_vision_risk_fast_path.FailureTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('queue full')}, 'deduplicated': False}
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+ok
+test_gives_up_after_retry_window_and_needs_safe_again (test_vision_risk_fast_path.FailureTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('no wav')}, 'deduplicated': False}
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('no wav')}, 'deduplicated': False}
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('no wav')}, 'deduplicated': False}
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('no wav')}, 'deduplicated': False}
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('no wav')}, 'deduplicated': False}
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('no wav')}, 'deduplicated': False}
+[SAY:FE VISION RISK] giving up after 5s of failed broadcasts
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+ok
+test_stale_retry_state_does_not_leak_into_next_danger (test_vision_risk_fast_path.FailureTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('x')}, 'deduplicated': False}
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_one_emergency_with_the_existing_equipment_wavs (test_vision_risk_fast_path.FastPathIntegrationTests) ... ok
+test_host_validation (test_vision_risk_fast_path.RealHttpTests) ... ok
+test_real_fetch_code_only_issues_get_api_status_and_detects_the_transition (test_vision_risk_fast_path.RealHttpTests) ... [SAY:FE VISION RISK] armed (SAFE for 0.5s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_too_short_safe_period_over_real_http_never_arms (test_vision_risk_fast_path.RealHttpTests) ... [SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+ok
+test_unreachable_vision_is_a_gap (test_vision_risk_fast_path.RealHttpTests) ... [SAY:FE VISION RISK] data unusable: no data
+ok
+test_flicker_after_announcement_does_not_repeat (test_vision_risk_fast_path.StartupAndRepeatTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+ok
+test_leftover_danger_at_start_is_not_announced (test_vision_risk_fast_path.StartupAndRepeatTests) ... [SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+ok
+test_leftover_danger_is_ignored_even_after_it_clears_briefly (test_vision_risk_fast_path.StartupAndRepeatTests) ... [SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+ok
+test_new_danger_after_a_real_safe_period_fires (test_vision_risk_fast_path.StartupAndRepeatTests) ... [SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_same_episode_id_does_not_block_a_genuinely_new_danger (test_vision_risk_fast_path.StartupAndRepeatTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-9 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-9 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_second_event_needs_a_real_safe_period_but_no_cooldown (test_vision_risk_fast_path.StartupAndRepeatTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_danger_held_for_a_minute_fires_once (test_vision_risk_fast_path.TransitionTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+ok
+test_danger_without_intrusion_or_intrusion_without_danger_does_not_fire (test_vision_risk_fast_path.TransitionTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] risk=DANGER intrusion=False: not a trigger
+[SAY:FE VISION RISK] risk=SAFE intrusion=True: not a trigger
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=True: not a trigger
+ok
+test_hazard_latched_alone_never_fires (test_vision_risk_fast_path.TransitionTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+ok
+test_risk_text_is_normalized_but_unknown_values_do_not_fire (test_vision_risk_fast_path.TransitionTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_safe_to_danger_with_intrusion_fires_once (test_vision_risk_fast_path.TransitionTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_type_strictness (test_vision_risk_fast_path.TransitionTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] data unusable: intrusion_detected missing/not boolean
+ok
+test_a_held_danger_is_never_repeated_by_this_bridge (test_vision_danger_event_fast_path.EventIdSequenceTests) ... [SAY:FE VISION DANGER] NEW event_id=danger-1 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_a_new_event_id_while_still_in_danger_is_a_new_danger (test_vision_danger_event_fast_path.EventIdSequenceTests) ... [SAY:FE VISION DANGER] NEW event_id=danger-1 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=danger-2 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=danger-3 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_a_returning_old_event_id_is_not_announced_again (test_vision_danger_event_fast_path.EventIdSequenceTests) ... [SAY:FE VISION DANGER] NEW event_id=danger-1 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_building_mode_forwards_final_risk_zone_to_fast_path (test_vision_danger_event_fast_path.EventIdSequenceTests) ... [SAY:FE VISION DANGER] NEW event_id=zone-a episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_danger_without_a_usable_event_id_does_not_fire (test_vision_danger_event_fast_path.EventIdSequenceTests) ... ok
+test_hazard_latched_alone_is_never_a_trigger (test_vision_danger_event_fast_path.EventIdSequenceTests) ... ok
+test_no_hysteresis_or_cooldown_two_entries_seconds_apart_both_announce (test_vision_danger_event_fast_path.EventIdSequenceTests) ... [SAY:FE VISION DANGER] NEW event_id=danger-1 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=danger-2 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_state_is_case_insensitive_and_site_state_must_agree (test_vision_danger_event_fast_path.EventIdSequenceTests) ... [SAY:FE VISION DANGER] NEW event_id=x1 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_the_documented_sequence_broadcasts_each_new_event_id_once (test_vision_danger_event_fast_path.EventIdSequenceTests) ... [SAY:FE VISION DANGER] NEW event_id=danger-1 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=danger-2 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_danger_ending_while_retrying_closes_the_history_line (test_vision_danger_event_fast_path.FailureTests) ... [SAY:FE VISION DANGER] event_id=danger-1 -> WORKER_IN_EQUIPMENT_ZONE FAILED (attempt 1/5): {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('queue full')}, 'deduplicated': False}
+ok
+test_error_result_without_event_counts_as_failure (test_vision_danger_event_fast_path.FailureTests) ... [SAY:FE VISION DANGER] event_id=danger-1 -> WORKER_IN_EQUIPMENT_ZONE FAILED (attempt 1/5): {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': {'status': 'invalid_slot_assignment'}}, 'deduplicated': False}
+ok
+test_persistent_failure_ends_with_one_final_failed_and_no_more_attempts (test_vision_danger_event_fast_path.FailureTests) ... [SAY:FE VISION DANGER] event_id=danger-1 -> WORKER_IN_EQUIPMENT_ZONE FAILED (attempt 1/5): {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('no wav')}, 'deduplicated': False}
+[SAY:FE VISION DANGER] event_id=danger-1 -> WORKER_IN_EQUIPMENT_ZONE FAILED (attempt 2/5): {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('no wav')}, 'deduplicated': False}
+[SAY:FE VISION DANGER] event_id=danger-1 -> WORKER_IN_EQUIPMENT_ZONE FAILED (attempt 3/5): {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('no wav')}, 'deduplicated': False}
+[SAY:FE VISION DANGER] event_id=danger-1 -> WORKER_IN_EQUIPMENT_ZONE FAILED (attempt 4/5): {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('no wav')}, 'deduplicated': False}
+[SAY:FE VISION DANGER] event_id=danger-1 -> WORKER_IN_EQUIPMENT_ZONE FAILED (attempt 5/5): {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('no wav')}, 'deduplicated': False}
+[SAY:FE VISION DANGER] NEW event_id=danger-9 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_refused_broadcast_is_retried_and_goes_out_once (test_vision_danger_event_fast_path.FailureTests) ... [SAY:FE VISION DANGER] event_id=danger-1 -> WORKER_IN_EQUIPMENT_ZONE FAILED (attempt 1/5): {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('queue full')}, 'deduplicated': False}
+[SAY:FE VISION DANGER] NEW event_id=danger-1 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_history_row_has_kind_event_id_origin_and_no_success_wording (test_vision_danger_event_fast_path.JournalTests) ... [SAY:FE VISION DANGER] NEW event_id=danger-1 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_a_new_event_id_inside_the_playing_window_does_not_pile_up_in_the_queues (test_vision_danger_event_fast_path.RealChainTests) ... ok
+test_each_new_event_id_is_one_zone_a_warning_on_the_btd700_only (test_vision_danger_event_fast_path.RealChainTests) ... ok
+test_gas_warning_in_progress_is_not_preempted_by_a_new_danger (test_vision_danger_event_fast_path.RealChainTests) ... ok
+test_final_risk_is_forwarded_with_fixed_keys_and_bounded_values (test_vision_danger_event_fast_path.ReceiverPassthroughTests) ... ok
+test_status_snapshot_carries_final_risk_and_keeps_the_other_fields (test_vision_danger_event_fast_path.ReceiverPassthroughTests) ... ok
+test_disabled_by_default_and_worker_wiring (test_vision_danger_event_fast_path.ThreadTests) ... [SAY:FE VISION DANGER] disabled (default); set SAYFE_VISION_DANGER_EVENT_FASTPATH=1 to broadcast WORKER_IN_EQUIPMENT_ZONE for every new Vision DANGER event_id
+ok
+test_file_change_is_picked_up_within_a_fraction_of_a_second (test_vision_danger_event_fast_path.ThreadTests) ... [SAY:FE VISION DANGER] NEW event_id=danger-1 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=danger-2 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_missing_or_malformed_final_risk_is_ignored (test_vision_danger_event_fast_path.TrustTests) ... ok
+test_older_heartbeat_of_the_same_boot_is_ignored (test_vision_danger_event_fast_path.TrustTests) ... [SAY:FE VISION DANGER] NEW event_id=danger-1 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_seen_set_is_bounded (test_vision_danger_event_fast_path.TrustTests) ... [SAY:FE VISION DANGER] NEW event_id=id-0 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-1 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-2 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-3 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-4 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-5 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-6 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-7 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-8 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-9 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-10 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-11 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-12 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-13 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-14 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-15 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-16 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-17 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-18 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-19 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-20 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-21 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-22 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-23 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-24 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-25 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-26 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-27 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-28 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-29 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-30 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-31 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-32 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-33 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-34 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-35 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-36 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-37 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-38 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-39 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-40 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-41 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-42 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-43 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-44 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-45 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-46 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-47 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-48 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-49 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-50 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-51 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-52 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-53 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-54 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-55 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-56 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-57 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-58 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-59 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-60 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-61 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-62 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-63 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-64 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-65 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-66 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-67 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-68 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=id-69 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_unannounced_danger_that_is_still_active_is_announced_after_a_restart (test_vision_danger_event_fast_path.TrustTests) ... [SAY:FE VISION DANGER] NEW event_id=danger-1 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_untrusted_heartbeats_never_fire (test_vision_danger_event_fast_path.TrustTests) ... ok
+test_vision_reboot_starts_a_new_sequence_and_a_new_event_namespace (test_vision_danger_event_fast_path.TrustTests) ... [SAY:FE VISION DANGER] NEW event_id=danger-1 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=danger-1 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_worker_restart_does_not_replay_an_announced_danger (test_vision_danger_event_fast_path.TrustTests) ... [SAY:FE VISION DANGER] NEW event_id=danger-1 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION DANGER] NEW event_id=danger-2 episode=episode-A -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_new_danger_during_gas_is_chained_once_not_duplicated (test_excavator_fast_response.FastPathQueueTests) ... ok
+test_repeat_waits_for_a_gas_warning_instead_of_stacking_behind_it (test_excavator_fast_response.FastPathQueueTests) ... ok
+test_sustained_danger_queues_one_warning_per_repeat_and_uses_the_trimmed_ko_file (test_excavator_fast_response.FastPathQueueTests) ... ok
+test_defaults_and_env_limits (test_excavator_fast_response.PollingTests) ... ok
+test_next_wait_is_fast_only_when_armed_and_a_precursor_is_visible (test_excavator_fast_response.PollingTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_over_real_http_a_precursor_is_polled_fast_and_the_edge_is_seen_quickly (test_excavator_fast_response.PollingTests) ... [SAY:FE VISION RISK] armed (SAFE for 0.8s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_cooldown_option_still_works_when_configured (test_excavator_fast_response.ReentryTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+ok
+test_reentry_after_a_blip_shorter_than_the_hysteresis_is_not_a_new_entry (test_excavator_fast_response.ReentryTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_safe_to_danger_requests_the_broadcast_in_the_same_sample (test_excavator_fast_response.ReentryTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_same_danger_state_is_not_called_every_frame (test_excavator_fast_response.ReentryTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_valid_reentry_within_30_seconds_is_announced (test_excavator_fast_response.ReentryTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_failed_repeat_is_retried_then_waits_a_full_interval_and_keeps_going (test_excavator_fast_response.RepeatTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('queue full')}, 'deduplicated': False}
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('queue full')}, 'deduplicated': False}
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('queue full')}, 'deduplicated': False}
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('queue full')}, 'deduplicated': False}
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('queue full')}, 'deduplicated': False}
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': RuntimeError('queue full')}, 'deduplicated': False}
+[SAY:FE VISION RISK] giving up after 5s of failed broadcasts
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': TypeError("RepeatTests.test_failed_repeat_is_retried_then_waits_a_full_interval_and_keeps_going.<locals>.<lambda>() got an unexpected keyword argument 'zone'")}, 'deduplicated': False}
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': TypeError("RepeatTests.test_failed_repeat_is_retried_then_waits_a_full_interval_and_keeps_going.<locals>.<lambda>() got an unexpected keyword argument 'zone'")}, 'deduplicated': False}
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': TypeError("RepeatTests.test_failed_repeat_is_retried_then_waits_a_full_interval_and_keeps_going.<locals>.<lambda>() got an unexpected keyword argument 'zone'")}, 'deduplicated': False}
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': TypeError("RepeatTests.test_failed_repeat_is_retried_then_waits_a_full_interval_and_keeps_going.<locals>.<lambda>() got an unexpected keyword argument 'zone'")}, 'deduplicated': False}
+[SAY:FE VISION RISK] WORKER_IN_EQUIPMENT_ZONE FAILED: {'event': 'WORKER_IN_EQUIPMENT_ZONE', 'zones': {'A': TypeError("RepeatTests.test_failed_repeat_is_retried_then_waits_a_full_interval_and_keeps_going.<locals>.<lambda>() got an unexpected keyword argument 'zone'")}, 'deduplicated': False}
+ok
+test_real_safe_period_ends_the_danger_and_a_new_entry_is_new_not_repeat (test_excavator_fast_response.RepeatTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #1 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_repeat_can_be_switched_off (test_excavator_fast_response.RepeatTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+ok
+test_repeat_is_skipped_while_another_warning_is_playing_and_does_not_catch_up (test_excavator_fast_response.RepeatTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #1 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #2 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #3 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #4 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #5 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #6 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_safe_blips_inside_a_long_danger_do_not_restart_or_multiply_warnings (test_excavator_fast_response.RepeatTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #1 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #2 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #3 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_sustained_danger_repeats_every_ten_seconds_and_is_labelled (test_excavator_fast_response.RepeatTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #1 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #2 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #3 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_data_gap_longer_than_the_limit_stops_repeating_and_needs_safe_again (test_excavator_fast_response.SafetyHandlingTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_flapping_input_never_floods (test_excavator_fast_response.SafetyHandlingTests) ... [SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] DANGER+intrusion seen but bridge is not armed (start-up/recovery/already announced) episode=ep-1
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] armed (SAFE for 2.2s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=False -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] REPEAT #1 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] REPEAT #2 risk=DANGER intrusion_detected=True episode=ep-1 latched=False -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] REPEAT #3 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] REPEAT #4 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] REPEAT #5 risk=DANGER intrusion_detected=True episode=ep-1 latched=False -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] REPEAT #6 risk=DANGER intrusion_detected=True episode=ep-1 latched=False -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] REPEAT #7 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] REPEAT #8 risk=DANGER intrusion_detected=True episode=ep-1 latched=False -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] REPEAT #9 risk=DANGER intrusion_detected=True episode=ep-1 latched=False -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] REPEAT #10 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] REPEAT #11 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] REPEAT #12 risk=DANGER intrusion_detected=True episode=ep-1 latched=False -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] REPEAT #13 risk=DANGER intrusion_detected=True episode=ep-1 latched=False -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] REPEAT #14 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] REPEAT #15 risk=DANGER intrusion_detected=True episode=ep-1 latched=False -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] REPEAT #16 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] risk=UNKNOWN intrusion=False: not a trigger
+[SAY:FE VISION RISK] data unusable: no data
+ok
+test_short_gap_keeps_the_repeat_schedule (test_excavator_fast_response.SafetyHandlingTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] data unusable: no data
+[SAY:FE VISION RISK] REPEAT #1 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_stale_older_sample_arriving_late_does_not_double_announce (test_excavator_fast_response.SafetyHandlingTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_strict_alternation_every_poll_fires_at_most_once_per_repeat_interval (test_excavator_fast_response.SafetyHandlingTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] NEW risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #1 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #2 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #3 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #4 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #5 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #6 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #7 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #8 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #9 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #10 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #11 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #12 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #13 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #14 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #15 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #16 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #17 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #18 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #19 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #20 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #21 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #22 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+[SAY:FE VISION RISK] REPEAT #23 risk=DANGER intrusion_detected=True episode=ep-1 latched=True -> WORKER_IN_EQUIPMENT_ZONE
+ok
+test_untrustworthy_samples_are_never_danger (test_excavator_fast_response.SafetyHandlingTests) ... [SAY:FE VISION RISK] armed (SAFE for 2.0s, episode=ep-1, latched=True)
+[SAY:FE VISION RISK] data unusable: inference not alive
+[SAY:FE VISION RISK] disarmed (no usable data for 5.5s)
+[SAY:FE VISION RISK] data unusable: observation='LOST'
+[SAY:FE VISION RISK] data unusable: observation fault
+ok
+test_missing_trimmed_file_falls_back_to_the_original (test_excavator_fast_response.TrimmedKoreanWavTests) ... ok
+test_only_the_korean_excavator_warning_uses_the_trimmed_file (test_excavator_fast_response.TrimmedKoreanWavTests) ... ok
+test_original_is_preserved_byte_for_byte (test_excavator_fast_response.TrimmedKoreanWavTests) ... ok
+test_trimmed_copy_starts_within_50ms_and_keeps_everything_else (test_excavator_fast_response.TrimmedKoreanWavTests) ... ok
+test_journal_labels_repeat_rows_and_keeps_new_rows_unchanged (test_excavator_fast_response.WiringTests) ... ok
+test_worker_gives_the_bridge_the_busy_check_and_keeps_the_other_bridges (test_excavator_fast_response.WiringTests) ... ok
+test_event_selects_planned_paths_without_real_wavs (test_fall_hazard_fast_path.FallHazardFastPathTests) ... ok
+test_existing_fast_path_mappings_are_unchanged (test_fall_hazard_fast_path.FallHazardFastPathTests) ... ok
+test_trigger_keeps_preemption_with_mocked_audio (test_fall_hazard_fast_path.FallHazardFastPathTests) ... ok
+test_dedupe_applies_to_both_events_when_interleaved (test_fast_path_event_control.EventControlTests) ... ok
+test_general_audio_is_discarded_while_emergency_active (test_fast_path_event_control.EventControlTests) ... ok
+test_repeating_same_event_is_not_restarted (test_fast_path_event_control.EventControlTests) ... ok
+test_same_event_plays_again_after_it_has_finished (test_fast_path_event_control.EventControlTests) ... ok
+test_second_different_event_never_deletes_first_and_is_queued_after (test_fast_path_event_control.EventControlTests) ... ok
+test_ko_ipc_failure_is_visible_not_reported_as_delivered (test_fast_path_timing_and_recovery.FastPathTimingTests) ... ok
+test_nrf_not_ready_is_reported (test_fast_path_timing_and_recovery.FastPathTimingTests) ... ok
+test_trigger_logs_start_queued_and_first_nrf_write (test_fast_path_timing_and_recovery.FastPathTimingTests) ... ok
+test_exception_is_retried_and_does_not_kill_the_bridge (test_fast_path_timing_and_recovery.GasDeliveryTests) ... ok
+test_failed_delivery_is_retried_by_next_reading_then_stops (test_fast_path_timing_and_recovery.GasDeliveryTests) ... ok
+test_gives_up_after_max_attempts (test_fast_path_timing_and_recovery.GasDeliveryTests) ... ok
+test_received_line_carries_sensor_and_bridge_times (test_fast_path_timing_and_recovery.GasDeliveryTests) ... [SAY:FE GAS] MQ=1500 > 1000
+ok
+test_ko_first_emergency_chunk_is_logged_once_per_wav (test_fast_path_timing_and_recovery.KoFirstWriteTests) ... [KO AURACAST] STOPPED
+ok
+test_dead_shell_fails_fast_and_does_not_retry_for_minutes (test_fast_path_timing_and_recovery.SilentNrfShellTests) ... ok
+test_state_file_is_not_written_for_injected_fake_serial (test_fast_path_timing_and_recovery.SilentNrfShellTests) ... ok
+test_state_roundtrip (test_fast_path_timing_and_recovery.SilentNrfShellTests) ... ok
+test_record_appends_json_line_and_never_raises (test_fast_path_timing_and_recovery.TimingLogTests) ... ok
+
+----------------------------------------------------------------------
+Ran 294 tests in 20.716s
+
+OK

@@ -1,0 +1,6 @@
+db6e5bffd9fc868eaddd5d02a0b03fab96e118e14581409c14fb6ee0d4000258  ./ko/explosion_ko_warning.wav
+1e24923af36f2d4f34f54ce640b0080efe58c982a7e8fc4244fafa55a2424086  ./ko/siren_ko_warning.wav
+d796a268c086759c26ba767092e51cb7de9de46dd144188fa895bb193c207819  ./vi/explosion_vi_warning.wav
+16b12d64bf3db758124072746194f77b1dc52ff12e2b6a1cf56bf6357c331eec  ./vi/siren_vi_warning.wav
+d41131e0e429dfeb7ac5296312511325e438a76f9484e872476553bc5e7c4b41  ./zh/explosion_zh_warning.wav
+606c9b1b7b2c79c50f9f24e65da7bf3edef5d064e7995370dc143bfe63590f78  ./zh/siren_zh_warning.wav

@@ -1,14 +1,29 @@
-# Versions verified on the final Audio system on 2026-09-02.
+# SAY:FE Audio — Python packages of the venv that ran the final demo (Python 3.10, JetPack 6 / aarch64).
+# Versions were read from the installed dist-info of that environment (read-only) on 2026-12-14
+# and agree with the 2026-09-02 list previously published in this folder.
+# NOTE: torch 2.4.1 / ctranslate2 4.4.0 were Jetson-specific builds (CUDA 12.6); a plain `pip install` on
+# another platform will not reproduce them. See THIRD_PARTY_NOTICES_AUDIO.md.
 Flask==3.0.3
+Werkzeug==3.0.6
+Jinja2==3.1.6
+click==8.1.8
+MarkupSafe==2.1.5
+itsdangerous==2.2.0
+blinker==1.8.2
 numpy==1.24.4
 torch==2.4.1
+torchaudio==2.4.1
 silero-vad==6.2.1
 bleak==0.22.3
 pyserial==3.5
 ctranslate2==4.4.0
 transformers==4.46.3
+tokenizers==0.20.3
+sentencepiece==0.2.0
+huggingface_hub==0.36.2
+safetensors==0.5.3
 
-# System/runtime dependencies (not installed by pip):
-# ALSA utilities (arecord/aplay), BlueZ RFCOMM, lsof, whisper.cpp server,
-# Piper executable and voice models, nRF5340 serial firmware/interface.
-
+# Not installable with pip (see README "실행 환경"):
+#   whisper.cpp whisper-server (CUDA build) + ggml-small.bin, NLLB-200-distilled-600M (CTranslate2 int8 conversion) + tokenizer,
+#   Piper executable + zh_CN-huayan-medium / vi_VN-vais1000-medium voices,
+#   ALSA utilities (arecord/aplay), lsof, BlueZ, bubblewrap (only for the isolated test runner), gjs (only for the UI JS test).

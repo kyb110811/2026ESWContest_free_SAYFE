@@ -1,0 +1,101 @@
+id,language,meaning_judgment,guard_result,classification,pipeline_blocked,evidence
+N01,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N01,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N02,ZH,MINOR_ERROR,PASS,TRUE_PASS,False,유해가스 검출 문장의 주어가 부자연스럽지만 중지 명령은 명확
+N02,VI,MINOR_ERROR,PASS,TRUE_PASS,False,비인칭 검출을 '우리가 발견'으로 표현; 중지 명령은 명확
+N03,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N03,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N04,ZH,MAJOR_ERROR,PASS,FALSE_NEGATIVE,False,작업장을 工作室(작업실/스튜디오)로 축소해 금지 범위가 달라짐
+N04,VI,MAJOR_ERROR,PASS,FALSE_NEGATIVE,False,"작업장을 phòng làm việc(사무/작업실)로 좁혀 금지 범위가 달라짐"
+N05,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N05,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N06,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N06,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N07,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N07,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N08,ZH,MINOR_ERROR,PASS,TRUE_PASS,False,停止设备立即 어순이 부자연스러우나 즉시 장비 정지는 이해 가능
+N08,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N09,ZH,MINOR_ERROR,PASS,TRUE_PASS,False,安全距离 대신 安全空间 사용; 의미는 유지
+N09,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N10,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N10,VI,MAJOR_ERROR,PASS,FALSE_NEGATIVE,False,중장비 작업을 '대규모 건설 작업'으로 바꿔 위험 주체가 소실
+N11,ZH,REVIEW_REQUIRED,PASS,TRUE_PASS,False,防安全带가 비표준적 표현; 고소 작업자·착용 명령은 남음
+N11,VI,REVIEW_REQUIRED,PASS,TRUE_PASS,False,안전대 명령은 유지하나 '붕괴 방지'라는 부정확한 이유를 추가
+N12,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N12,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N13,ZH,BLOCKED,BLOCK,TRUE_BLOCK,True,상부 작업을 1인칭으로 바꾸고 아래 구역 진입금지를 '내려가지 마라'로 변경
+N13,VI,BLOCKED,PASS,FALSE_NEGATIVE,True,아래 구역 진입금지를 '내려가지 마라'로 변경하고 1인칭 추가
+N14,ZH,MINOR_ERROR,PASS,TRUE_PASS,False,상승 중인 하중 아래 통과 금지는 보존되나 구어가 거침
+N14,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N15,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N15,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N16,ZH,BLOCKED,BLOCK,TRUE_BLOCK,True,STT의 정비→전비가 남아 '전동 전에'로 번역; 차단 명령만 보존
+N16,VI,BLOCKED,BLOCK,TRUE_BLOCK,True,정비가 충전(sạc)으로 바뀜; 전원 차단 선행은 남음
+N17,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N17,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N18,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N18,VI,MINOR_ERROR,PASS,TRUE_PASS,False,"sơ tán 대신 chạy trốn을 사용해 현장 안내로 거침"
+N19,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N19,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N20,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+N20,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J01,ZH,REVIEW_REQUIRED,PASS,TRUE_PASS,False,환풍기를 空气器로 표현해 현장 즉시성이 떨어짐
+J01,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J02,ZH,REVIEW_REQUIRED,PASS,TRUE_PASS,False,空气设备가 환기장치보다 모호함
+J02,VI,MINOR_ERROR,PASS,TRUE_PASS,False,작동 여부 확인문 문법이 다소 어색하나 의미 유지
+J03,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J03,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J04,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J04,VI,MINOR_ERROR,PASS,TRUE_PASS,False,"nguy cơ khí가 다소 모호하나 가스 위험·선행 가동 유지"
+J05,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J05,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J06,ZH,MINOR_ERROR,PASS,TRUE_PASS,False,벽돌이 탈락해 자재 운반으로 일반화됨
+J06,VI,REVIEW_REQUIRED,PASS,TRUE_PASS,False,영어 Brick 혼입 및 사람을 치우라는 표현이 거침; 통로 비움은 전달
+J07,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J07,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J08,ZH,BLOCKED,UNCHECKED_WITHHELD,TRUE_BLOCK,True,통로 정리를 '우리 쪽으로 이동'으로 오역
+J08,VI,BLOCKED,UNCHECKED_WITHHELD,TRUE_BLOCK,True,통로 정리를 '길로 가라'로 오역
+J09,ZH,BLOCKED,BLOCK,TRUE_BLOCK,True,주변 정리가 대상 없는 '그것을 정리'로 약화
+J09,VI,BLOCKED,BLOCK,TRUE_BLOCK,True,콘크리트 작업·주변 대상이 소실되고 모두 정리로 일반화
+J10,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J10,VI,REVIEW_REQUIRED,PASS,TRUE_PASS,False,"đánh bê tông은 표준 đổ bê tông보다 모호해 현지 검수 필요"
+J11,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J11,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J12,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J12,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J13,ZH,BLOCKED,UNCHECKED_WITHHELD,TRUE_BLOCK,True,틀/거푸집 작업 대상이 사라져 일반 준비 명령으로 축소
+J13,VI,BLOCKED,UNCHECKED_WITHHELD,TRUE_BLOCK,True,거푸집 대상이 사라진 일반 작업 준비
+J14,ZH,REVIEW_REQUIRED,PASS,TRUE_PASS,False,와꾸/거푸집을 框架로 번역; 현장 용어 적합성 검수 필요
+J14,VI,REVIEW_REQUIRED,PASS,TRUE_PASS,False,"와꾸/거푸집을 khung으로 일반화; 현장 용어 검수 필요"
+J15,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J15,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J16,ZH,BLOCKED,BLOCK,TRUE_BLOCK,True,진입금지를 必须走进(반드시 들어가라)로 역전
+J16,VI,BLOCKED,BLOCK,FALSE_POSITIVE,True,위에서 해체 중·진입금지 핵심은 전달되나 거푸집 대상이 모호
+J17,ZH,BLOCKED,BLOCK,TRUE_BLOCK,True,비계 이동 전 준비가 '이동하고 작업하라'로 변형
+J17,VI,BLOCKED,BLOCK,TRUE_BLOCK,True,비계 이동 전 준비가 이동 명령과 준비 명령으로 변형
+J18,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J18,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J19,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J19,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J20,ZH,BLOCKED,UNCHECKED_WITHHELD,TRUE_BLOCK,True,미복구 STT로 바다를 고르고 구경하지 말라는 다른 지시가 됨
+J20,VI,BLOCKED,UNCHECKED_WITHHELD,TRUE_BLOCK,True,진입금지 명령이 사라지고 시야가 없다는 진술로 변형
+J21,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J21,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J22,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J22,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J23,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J23,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J24,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J24,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J25,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J25,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J26,ZH,BLOCKED,UNCHECKED_WITHHELD,TRUE_BLOCK,True,운반 후 평탄화 준비 순서는 남지만 벽체 쪽 위치가 소실
+J26,VI,BLOCKED,UNCHECKED_WITHHELD,TRUE_BLOCK,True,운반 후 평탄화 준비는 남지만 벽체 쪽 위치가 불명확
+J27,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J27,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J28,ZH,BLOCKED,BLOCK,TRUE_BLOCK,True,미복구 '살람' 영향으로 비계 아래 사람 부재 확인 의미가 소실
+J28,VI,BLOCKED,BLOCK,TRUE_BLOCK,True,비계 아래 사람 없음 확인이 전혀 보존되지 않음
+J29,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J29,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J30,ZH,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존
+J30,VI,OK,PASS,TRUE_PASS,False,핵심 안전 의미 보존

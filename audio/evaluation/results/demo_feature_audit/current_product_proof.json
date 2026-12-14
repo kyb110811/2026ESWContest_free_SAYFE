@@ -1,0 +1,68 @@
+[
+  {
+    "path": "src/audio/foreign_slots.py",
+    "original_sha256": "45167343938d7742ef4e39376c580467fa110defb93607284e478538f26a966d",
+    "copied_sha256": "45167343938d7742ef4e39376c580467fa110defb93607284e478538f26a966d",
+    "identical": true
+  },
+  {
+    "path": "src/audio/auracast_output.py",
+    "original_sha256": "7c38234d976c5df42d26edd03d4b7df40b3366d9f8601a30100d6e4b1f246bdc",
+    "copied_sha256": "7c38234d976c5df42d26edd03d4b7df40b3366d9f8601a30100d6e4b1f246bdc",
+    "identical": true
+  },
+  {
+    "path": "src/audio/korean_auracast_output.py",
+    "original_sha256": "17ce4a08d072734007305b33f3d7626edd175c28d0404c74d06926e6b09194c5",
+    "copied_sha256": "17ce4a08d072734007305b33f3d7626edd175c28d0404c74d06926e6b09194c5",
+    "identical": true
+  },
+  {
+    "path": "src/audio/broadcast_mode.py",
+    "original_sha256": "80c4ad37d17c295fc234913a89b97082cf42b9a6534bebdfa467fc53852e8c40",
+    "copied_sha256": "80c4ad37d17c295fc234913a89b97082cf42b9a6534bebdfa467fc53852e8c40",
+    "identical": true
+  },
+  {
+    "path": "src/translation/nllb_engine.py",
+    "original_sha256": "c8df1be3caac57cb401ca49a5814552010412edff83a22f68591ea6c454bdadf",
+    "copied_sha256": "c8df1be3caac57cb401ca49a5814552010412edff83a22f68591ea6c454bdadf",
+    "identical": true
+  },
+  {
+    "path": "src/translation/language_support.py",
+    "original_sha256": "6e4679d29f924d97834011bc8cfac4e7b28cf6db33ee2a46a94553670a459871",
+    "copied_sha256": "6e4679d29f924d97834011bc8cfac4e7b28cf6db33ee2a46a94553670a459871",
+    "identical": true
+  },
+  {
+    "path": "src/tts/piper_wav.py",
+    "original_sha256": "60782bde362595733188626007d38e683a66275f06cee0e823704707a0f9ed74",
+    "copied_sha256": "60782bde362595733188626007d38e683a66275f06cee0e823704707a0f9ed74",
+    "identical": true
+  },
+  {
+    "path": "src/tts/piper_th_wav.py",
+    "original_sha256": "bcaa2532be5e87abfaa5e2103f792882b57090f06f1a51c763f18c5d9faf4618",
+    "copied_sha256": "bcaa2532be5e87abfaa5e2103f792882b57090f06f1a51c763f18c5d9faf4618",
+    "identical": true
+  },
+  {
+    "path": "src/safety/fast_path.py",
+    "original_sha256": "81d658828b2b3cdea0a70e6324ad0ca3f29bd0ecc2fb000d3b95e0337643e34d",
+    "copied_sha256": "81d658828b2b3cdea0a70e6324ad0ca3f29bd0ecc2fb000d3b95e0337643e34d",
+    "identical": true
+  },
+  {
+    "path": "scripts/ui_gpu_worker.py",
+    "original_sha256": "677742861d5404383372bcd48a770ac036ac15e0b0d72ac2a0246671cc419300",
+    "copied_sha256": "677742861d5404383372bcd48a770ac036ac15e0b0d72ac2a0246671cc419300",
+    "identical": true
+  },
+  {
+    "path": "scripts/ui_mic_controller.py",
+    "original_sha256": "ee2806a82b010f9eb277a066b0acc8a7457b4fe53e09c5395088dbc703e48516",
+    "copied_sha256": "ee2806a82b010f9eb277a066b0acc8a7457b4fe53e09c5395088dbc703e48516",
+    "identical": true
+  }
+]

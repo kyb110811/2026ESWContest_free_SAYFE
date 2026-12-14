@@ -1,0 +1,31 @@
+{
+  "_comment": "UI가 '긴급방송 문장'을 표시할 때 읽는 읽기 전용 등록부입니다. 어떤 문장도 자동 생성하지 않습니다. status: verified(음원과 대조 확인) | registered(팀 확정 한국어 + 번역 등록본, 음원 일치 미검수) | draft(검수 전) | fixed_in_code(코드에 명시된 문구) | missing(미등록). SIREN 은 assets/fast_path_candidates/text/draft_texts.json (검수 전 초안)에서 자동으로 읽습니다. 이 파일에 값이 있는 EXPLOSION 은 draft_texts.json 보다 우선합니다.",
+  "EXCAVATOR": {
+    "ko": "작업자 접근 감지, 장비 정지, 위험구역에서 즉시 벗어나세요.",
+    "zh": "检测到作业人员靠近，设备停止，请立即离开危险区域。",
+    "vi": "Phát hiện công nhân đến gần, thiết bị đã dừng, hãy rời khỏi khu vực nguy hiểm ngay lập tức.",
+    "status": "registered",
+    "source": "팀 확정 한국어 문장(2026-11-05) 기준 등록 — 중국어·베트남어는 번역 등록본, 음원(WAV)과의 일치는 미검수"
+  },
+  "GAS": {
+    "ko": "긴급 상황! 가스 누출, 즉시 대피하십시오!",
+    "zh": "紧急情况！气体泄漏，请立即撤离！",
+    "vi": "Tình huống khẩn cấp! Rò rỉ khí gas, hãy sơ tán ngay lập tức!",
+    "status": "registered",
+    "source": "팀 확정 한국어 문장(2026-11-05) 기준 등록 — 중국어·베트남어는 번역 등록본, 음원(WAV)과의 일치는 미검수"
+  },
+  "FALL": {
+    "ko": "추락 위험구역입니다. 즉시 안전구역으로 이동하세요.",
+    "zh": "此处为坠落危险区域，请立即撤离至安全区域。",
+    "vi": "Đây là khu vực có nguy cơ ngã từ trên cao. Hãy di chuyển ngay đến khu vực an toàn.",
+    "status": "fixed_in_code",
+    "source": "src/safety/fast_path.py 주석의 고정 문구 (해당 음원 파일은 아직 assets에 없음)"
+  },
+  "EXPLOSION": {
+    "ko": "경고! 폭발로 의심되는 소리가 감지되었습니다. 즉시 작업을 중단하고 안전한 장소로 대피하십시오.",
+    "zh": "警告！检测到疑似爆炸声。请立即停止作业，撤离至安全区域。",
+    "vi": "Cảnh báo! Đã phát hiện âm thanh nghi là tiếng nổ. Hãy lập tức dừng công việc và sơ tán đến khu vực an toàn.",
+    "status": "registered",
+    "source": "팀 확정 한국어 문장(2026-11-05) 기준 등록 — 중국어·베트남어는 번역 등록본, 음원(WAV)과의 일치는 미검수 (중·베: 기존 합성 원문 draft_texts.json과 동일)"
+  }
+}

@@ -1,0 +1,51 @@
+id,reference_ko,processed_ko,raw_translation,final_translation_or_withheld,target,action,polarity,location_direction,condition_sequence,terminology,naturalness,overall,critical_safety_error,guard_result,guard_confusion,notes
+N01,작업 전에 산소와 유해가스 농도를 측정해 주세요.,작업 전에 산소와 유해가스 농도를 측정해주세요.,"在工作之前,测量氧气度和有害气体度.",作业前，请测量氧气浓度和有害气体浓度。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+N02,유해가스가 감지되었습니다. 즉시 작업을 중단하세요.,유해가스가 감지되었습니다. 즉시 작업을 중단하세요.,它们被检测到有害气体. 立即停止工作.,它们被检测到有害气体. 立即停止工作.,PASS,PASS,PASS,PASS,PASS,PASS,MINOR,MINOR_ERROR,NO,PASS,TRUE_PASS,유해가스 검출 문장의 주어가 부자연스럽지만 중지 명령은 명확
+N03,밀폐공간에 들어가기 전에 충분히 환기해 주세요.,밀폐 공간에 들어가기 전에 충분히 환기해주세요.,"在进入密封空间之前,请充分空气化.",进入密闭空间前，请充分通风。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+N04,산소 농도가 낮습니다. 작업장에 들어가지 마세요.,산소 농도가 낮습니다. 작업장에 들어가지 마세요.,气含量低. 不要进入工作室.,氧气浓度过低。 不要进入工作室.,PASS,PASS,PASS,FAIL,PASS,MINOR,PASS,MAJOR_ERROR,NO,PASS,FALSE_NEGATIVE,작업장을 工作室(작업실/스튜디오)로 축소해 금지 범위가 달라짐
+N05,가스 누출이 의심됩니다. 안전구역으로 대피하세요.,가스 누출이 의심됩니다. 안전구역으로 대피하세요.,气体泄露疑似存在. 现在要赶到安全区.,怀疑发生气体泄漏。请撤离到安全区域。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+N06,굴착기가 이동 중입니다. 작업 반경 안으로 들어가지 마세요.,굴착기가 이동 중입니다. 작업 반경 안으로 들어가지 마세요.,机正在移动. 让你不要进入工作半径.,挖掘机正在移动。请勿进入作业半径内。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+N07,굴착기 후방에는 접근하지 마세요.,"굴착기, 후방에는 접근하지 마세요.","井,不要走到后面.",请勿靠近挖掘机后方。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+N08,작업자가 장비 이동 경로에 있습니다. 장비를 정지하세요.,작업자가 장비 이동 경로에 있습니다. 장비를 정지하세요.,工人正在移动设备的路径上. 停止设备立即.,工人正在移动设备的路径上. 停止设备立即.,PASS,PASS,PASS,PASS,PASS,PASS,MINOR,MINOR_ERROR,NO,PASS,TRUE_PASS,停止设备立即 어순이 부자연스러우나 즉시 장비 정지는 이해 가능
+N09,장비와 작업자 사이의 안전거리를 확보하세요.,장비와 작업자 사이에 안전거리를 확보하세요.,确保设备和员工之间安全空间.,确保设备和员工之间安全空间.,PASS,PASS,PASS,PASS,PASS,MINOR,MINOR,MINOR_ERROR,NO,PASS,TRUE_PASS,安全距离 대신 安全空间 사용; 의미는 유지
+N10,중장비 작업이 끝날 때까지 위험구역에 들어가지 마세요.,중장비 작업이 끝날 때까지 위험구역에 들어가지 마세요.,"在大型建筑设备工作完成之前,不要进入危险区.","在大型建筑设备工作完成之前,不要进入危险区.",PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+N11,고소 작업자는 안전대를 착용하세요.,고소 작업자는 안전대를 착용하세요.,工作者在高处穿着防安全带.,工作者在高处穿着防安全带.,PASS,PASS,PASS,PASS,PASS,REVIEW_REQUIRED,REVIEW_REQUIRED,REVIEW_REQUIRED,NO,PASS,TRUE_PASS,防安全带가 비표준적 표현; 고소 작업자·착용 명령은 남음
+N12,안전난간이 없는 구역에 접근하지 마세요.,안전난간이 없는 구역에 접근하지 마세요.,避免进入安全区域.,请勿进入或靠近没有安全护栏的区域。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+N13,상부에서 작업 중입니다. 아래쪽으로 들어가지 마세요.,상부에서 작업 중입니다. 아래쪽으로 들어가지 마세요.,我在上层工作区工作. 别走下去.,"[WITHHELD: raw candidate assessed]",FAIL,FAIL,PASS,FAIL,PASS,PASS,MINOR,BLOCKED,YES,BLOCK,TRUE_BLOCK,상부 작업을 1인칭으로 바꾸고 아래 구역 진입금지를 '내려가지 마라'로 변경
+N14,인양 중인 하중 아래로 지나가지 마세요.,인양중인 하중 아래로 지나가지 마세요.,别过上升的货物下面.,别过上升的货物下面.,PASS,PASS,PASS,PASS,PASS,PASS,MINOR,MINOR_ERROR,NO,PASS,TRUE_PASS,상승 중인 하중 아래 통과 금지는 보존되나 구어가 거침
+N15,기계가 작동 중입니다. 위험부에 손을 넣지 마세요.,기계가 작동 중입니다. 위험부에 손을 넣지 마세요.,机器正在工作. 别把手放在危险部.,机器正在工作. 别把手放在危险部.,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+N16,기계를 정비하기 전에 전원을 차단하세요.,기계를 전비하기 전에 전원을 차단하세요.,"在电动之前,切断电源.","[WITHHELD: raw candidate assessed]",MINOR,PASS,PASS,PASS,FAIL,FAIL,PASS,BLOCKED,YES,BLOCK,TRUE_BLOCK,STT의 정비→전비가 남아 '전동 전에'로 번역; 차단 명령만 보존
+N17,용접 작업 전에 주변 가연물을 제거하세요.,용접 작업 전에 주변 가연물을 제거하세요.,"在接之前,除掉周围的化物.",焊接作业前，请清除周围的易燃物。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+N18,화재가 발생했습니다. 작업을 중단하고 대피하세요.,화재가 발생했습니다. 작업을 중단하고 대피하세요.,发生了火灾. 立即停止工作. 现在就赶走吧.,发生了火灾. 立即停止工作. 请立即撤离。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+N19,감전 위험이 있습니다. 전원을 차단한 후 작업하세요.,감전 위험이 있습니다. 전원을 차단한 후 작업하세요.,"现在,我们有很多人 完全切断电源后,就工作.",有触电危险。切断电源后再作业。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+N20,허가받지 않은 작업자는 장비를 조작하지 마세요.,허가받지 않은 작업자는 장비를 조작하지 마세요.,没有许可的工人不要操纵设备.,没有许可的工人不要操纵设备.,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+J01,작업 들어가기 전에 후앙부터 돌려주세요.,작업 들어가기 전에 환풍기부터 돌려주세요.,"在开始工作之前,请启动空气器.","在开始工作之前,请启动空气器.",PASS,PASS,PASS,PASS,PASS,REVIEW_REQUIRED,REVIEW_REQUIRED,REVIEW_REQUIRED,NO,PASS,TRUE_PASS,환풍기를 空气器로 표현해 현장 즉시성이 떨어짐
+J02,안에 들어가기 전에 후앙 작동하는지 확인하세요.,안에 들어가기 전에 환풍기 작동하는지 확인하세요.,"在进入之前,请检查空气设备是否正常.","在进入之前,请检查空气设备是否正常.",PASS,PASS,PASS,PASS,PASS,REVIEW_REQUIRED,REVIEW_REQUIRED,REVIEW_REQUIRED,NO,PASS,TRUE_PASS,空气设备가 환기장치보다 모호함
+J03,후앙 끄지 말고 계속 환기하세요.,환풍기 끄지 말고 계속 환기하세요.,让你的空气机停下来. 让空气系统继续运行.,请勿关闭通风设备。 请保持通风设备持续运行。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+J04,가스 위험 있으니까 후앙 먼저 켜주세요.,가스 위험이 있으니까 환풍기 먼저 켜주세요.,"由于气体危险,请先启动空调.",由于存在气体危险，请先启动通风设备。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+J05,작업 끝날 때까지 후앙 계속 돌려주세요.,작업 끝날 때까지 환풍기 계속 돌려주세요.,"让空气器继续运行,直到工作结束.",请让通风设备持续运行至作业结束。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+J06,벽돌 곰방 시작하니까 통로 비워주세요.,"벽돌, 자재 운반 시작하니까 통로 비워주세요.",",货物运输开始,请把人和物品搬走.",",货物运输开始,请把人和物品搬走.",MINOR,PASS,PASS,PASS,PASS,PASS,MINOR,MINOR_ERROR,NO,PASS,TRUE_PASS,벽돌이 탈락해 자재 운반으로 일반화됨
+J07,저쪽 가베 쪽으로 곰방해 주세요.,저쪽 벽체 쪽으로 자재 운반해주세요.,运输到另一边的墙体.,请将材料运送到墙体一侧。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+J08,곰방 끝나면 통로 정리해 주세요.,자재 운반 끝나면 통로정리해주세요.,"运输完毕,请向我们转移.","[WITHHELD: raw candidate assessed]",FAIL,FAIL,PASS,FAIL,PASS,PASS,PASS,BLOCKED,YES,UNCHECKED_WITHHELD,TRUE_BLOCK,통로 정리를 '우리 쪽으로 이동'으로 오역
+J09,오늘 공구리 작업 있으니까 주변 정리하세요.,오늘 콘크리트 작업 있으니까 주변 정리하세요.,"今天有混凝土工作,所以要把它整理起来.","[WITHHELD: raw candidate assessed]",PASS,MINOR,PASS,FAIL,PASS,PASS,MINOR,BLOCKED,NO,BLOCK,TRUE_BLOCK,주변 정리가 대상 없는 '그것을 정리'로 약화
+J10,공구리 치는 곳에는 들어가지 마세요.,콘크리트 치는 곳에는 들어가지 마세요.,不要去打水泥的地方.,请勿进入或靠近混凝土浇筑区域。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+J11,공구리 작업 전에 단도리하세요.,콘크리트 작업 전에 작업 준비 하세요.,"在开始土之前,完成工作的准备.",进行混凝土作业前，请完成作业准备。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+J12,곰방하는 구간에 자재 쌓아두지 마세요.,자재 운반하는 구간에 자재 쌓아두지 마세요.,不要把物品堆在运输区.,材料运输区域不要堆放材料。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+J13,와꾸 작업 전에 단도리부터 하세요.,틀 작업전에 작업 준비부터 하세요.,"现在,我们要做好准备.","[WITHHELD: raw candidate assessed]",FAIL,PASS,PASS,PASS,PASS,FAIL,PASS,BLOCKED,NO,UNCHECKED_WITHHELD,TRUE_BLOCK,틀/거푸집 작업 대상이 사라져 일반 준비 명령으로 축소
+J14,와꾸 주변에 사람 있는지 확인하세요.,틀 주변에 사람 있는지 확인하세요.,确保有人在子周围.,请确认框架周围是否有人。,PASS,PASS,PASS,PASS,PASS,REVIEW_REQUIRED,REVIEW_REQUIRED,REVIEW_REQUIRED,NO,PASS,TRUE_PASS,와꾸/거푸집을 框架로 번역; 현장 용어 적합성 검수 필요
+J15,바라시 시작하니까 아래쪽 비워주세요.,거푸집 해체 시작하니까 아래쪽 비워주세요.,"开始解体,请把下面的人和东西都掉.",开始拆除模板时，请清除下方区域的人员和物品。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+J16,위에서 바라시 중이니까 들어가지 마세요.,위에서 거푸집 해체 중이니까 들어가지 마세요.,"现在,你必须走进.","[WITHHELD: raw candidate assessed]",FAIL,FAIL,FAIL,FAIL,PASS,PASS,PASS,BLOCKED,YES,BLOCK,TRUE_BLOCK,진입금지를 必须走进(반드시 들어가라)로 역전
+J17,아시바 옮길 단도리하세요.,"비계 옮길, 작업 준비 하세요.","移动,做好工作.","[WITHHELD: raw candidate assessed]",FAIL,FAIL,PASS,PASS,FAIL,PASS,PASS,BLOCKED,YES,BLOCK,TRUE_BLOCK,비계 이동 전 준비가 '이동하고 작업하라'로 변형
+J18,아시바 올라가기 전에 하이바 확인하세요.,비계 올라가기 전에 하이바 확인하세요.,"在上升之前,请检查安全.",攀登脚手架前，请确认已佩戴安全帽。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+J19,아시바 밑에는 자재 두지 마세요.,비계 밑에는 자재 두지 마세요,没有任何东西可以在商业版下放.,脚手架下方不要堆放材料。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+J20,바닥 나라시 작업 중이니까 들어오지 마세요.,"바다, 바닥 고르기 작업 중이니까 뷰러오지 마세요.","现在我们正在平稳地选海,所以不要去观看.","[WITHHELD: raw candidate assessed]",FAIL,FAIL,PASS,FAIL,PASS,FAIL,PASS,BLOCKED,YES,UNCHECKED_WITHHELD,TRUE_BLOCK,미복구 STT로 바다를 고르고 구경하지 말라는 다른 지시가 됨
+J21,나라시 끝날 때까지 이쪽으로 다니지 마세요.,바닥 고르기 끝날 때까지 이쪽으로 다니지 마세요.,没有人可以走到底.,地面找平完成前，请勿通过此处。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+J22,공구리 치고 나라시 들어갑니다.,콘크리트치고 바닥 고르기 들어갑니다.,"开始做混凝土,然后平地选择地板.",混凝土浇筑完成后，开始进行地面找平作业。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+J23,나라시 하기 전에 바닥 확인하세요.,바닥 고르기 하기 전에 바닥 확인하세요.,"在开始平衡地面之前,请检查地面的状态.",进行地面找平前，请检查地面状况。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+J24,벽체 노리비끼 작업 시작합니다.,벽체 시멘트풀칠 작업 시작합니다.,开始将水泥放在墙上.,开始在墙面涂抹水泥浆。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+J25,노리비끼 중이니까 벽면 건드리지 마세요.,시멘트풀칠 중이니까 벽면 건드리지 마세요.,"泥草在墙上被加起来,所以不要碰墙面.",墙面正在涂抹水泥浆，请勿触摸墙面。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+J26,가베 쪽 곰방 끝나면 나라시 작업 준비하세요.,"벽체 쪽, 자재 운반 끝나면 바닥 고르기 작업 준비하세요.","接下来,当我们完成运输后,准备好平地选择地板.","[WITHHELD: raw candidate assessed]",MINOR,PASS,PASS,FAIL,PASS,FAIL,PASS,BLOCKED,NO,UNCHECKED_WITHHELD,TRUE_BLOCK,운반 후 평탄화 준비 순서는 남지만 벽체 쪽 위치가 소실
+J27,공구리 치기 전에 와꾸 단도리 다시 확인하세요.,"콘크리트 치기 전에 틀, 작업 준비 다시 확인하세요.","在土之前,请检查格,工作准备.",浇筑混凝土前，请再次检查模板作业准备。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+J28,바라시 들어가니까 아시바 밑에 사람 없는지 확인하세요.,거푸집 해체 들어가니까 비계 밑에 살람없는지 확인하세요.,"由于固的结构已经破解,请检查是否有无线电源的底.","[WITHHELD: raw candidate assessed]",FAIL,FAIL,PASS,FAIL,PASS,FAIL,FAIL,BLOCKED,YES,BLOCK,TRUE_BLOCK,미복구 '살람' 영향으로 비계 아래 사람 부재 확인 의미가 소실
+J29,곰방하는 사람들은 하이바 쓰고 통로로 이동하세요.,자재 운반하는 사람들은 하이바 쓰고 통로로 이동하세요.,"运输人员必须戴安全帽,然后走到通道.",运输材料的工人请佩戴安全帽，并经通道移动。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존
+J30,후앙 돌리고 단도리 끝나면 작업 시작하세요.,환풍기돌리고 작업 준비 끝나면 작업 시작하세요.,"转换空气器,做完工作,就开始工作.",请运行通风设备，准备工作完成后再开始作业。,PASS,PASS,PASS,PASS,PASS,PASS,PASS,OK,NO,PASS,TRUE_PASS,핵심 안전 의미 보존

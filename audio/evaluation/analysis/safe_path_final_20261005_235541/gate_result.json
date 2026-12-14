@@ -1,0 +1,37 @@
+{
+  "phase_reached": "PHASE 2 / model-free regression",
+  "gate_passed": false,
+  "candidate_focused": {
+    "run": 26,
+    "passed": 26
+  },
+  "candidate_model_free": {
+    "run": 526,
+    "passed": 522,
+    "failed": 4
+  },
+  "baseline_model_free": {
+    "run": 521,
+    "passed": 517,
+    "failed": 4
+  },
+  "same_failure_names": true,
+  "new_failure_names": [],
+  "production_restored": true,
+  "restored_files_verified": 179,
+  "source_manifest_sha256_before": "70b834c08f530b7b91c6fd7f63fe78ddab0042e85447447c17f6b09fe9c271bb",
+  "source_manifest_sha256_after": "70b834c08f530b7b91c6fd7f63fe78ddab0042e85447447c17f6b09fe9c271bb",
+  "canonical50_rerun": false,
+  "semantic100_rerun": false,
+  "tts_optimization_started": false,
+  "unseen_full_evaluation": false,
+  "translation_decision": "REJECT (not eligible for adoption: gate incomplete)",
+  "tts_decision": "REJECT (not attempted)",
+  "production_readiness": "NOT READY",
+  "failures": [
+    "test_legacy_nllb_functions_and_runtime_configuration_unchanged (test_translation_candidates.RemovedLanguageTests)",
+    "test_default_process_gold_and_general_results_match_backup (test_foreign_slots.RuntimeSlotTests)",
+    "test_ko_source_and_setup_commands_unchanged (test_foreign_slots.SlotDefinitionTests)",
+    "test_nllb_pcm_safety_and_ko_files_unchanged (test_piper_wav.PiperWavTests)"
+  ]
+}

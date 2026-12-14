@@ -1,0 +1,50 @@
+﻿section,metric,meaning,old_jetson,new_jetson,unit,difference_new_minus_old,improvement,improvement_unit
+Speed,STT MEAN,WAV 입력을 Whisper가 한국어 텍스트로 변환하는 시간,0.6335290984001767,0.62050680163417,sec,-0.013022296766006636,2.055516755093219,% latency reduction
+Speed,STT P50,WAV 입력을 Whisper가 한국어 텍스트로 변환하는 시간,0.6128986344992882,0.6264095610001732,sec,0.013510926500885034,-2.2044308373966084,% latency reduction
+Speed,STT P95,WAV 입력을 Whisper가 한국어 텍스트로 변환하는 시간,0.7202106901997467,0.7423813099999279,sec,0.0221706198001812,-3.0783519464328273,% latency reduction
+Speed,STT MIN,WAV 입력을 Whisper가 한국어 텍스트로 변환하는 시간,0.4905813590012258,0.45627895099983107,sec,-0.034302408001394724,6.992195559821305,% latency reduction
+Speed,STT MAX,WAV 입력을 Whisper가 한국어 텍스트로 변환하는 시간,1.9971560170015437,0.7628011480001078,sec,-1.2343548690014359,61.80563053129172,% latency reduction
+Speed,Translation MEAN,production 번역 경로의 wall time,0.5207163577195024,0.3919496256097573,sec,-0.1287667321097451,24.728766477335956,% latency reduction
+Speed,Translation P50,production 번역 경로의 wall time,0.4569923819981341,0.3712462039998172,sec,-0.08574617799831685,18.763152598606545,% latency reduction
+Speed,Translation P95,production 번역 경로의 wall time,0.702930126249339,0.5515208010001516,sec,-0.1514093252491875,21.539740522585102,% latency reduction
+Speed,Translation MIN,production 번역 경로의 wall time,0.2586377779953182,0.23767505199998595,sec,-0.02096272599533222,8.105051844248248,% latency reduction
+Speed,Translation MAX,production 번역 경로의 wall time,1.9848257999983616,0.5733926460000021,sec,-1.4114331539983596,71.11118537453135,% latency reduction
+Speed,Parallel TTS MEAN,ZH/VI Piper 시작부터 두 생성 프로세스 완료까지,1.84701911271899,1.4624669587804964,sec,-0.38455215393849373,20.82015022423866,% latency reduction
+Speed,Parallel TTS P50,ZH/VI Piper 시작부터 두 생성 프로세스 완료까지,1.857124861497141,1.461837143000139,sec,-0.39528771849700206,21.28492955386622,% latency reduction
+Speed,Parallel TTS P95,ZH/VI Piper 시작부터 두 생성 프로세스 완료까지,2.274096850597925,1.7622705300000234,sec,-0.5118263205979017,22.506795190509493,% latency reduction
+Speed,Parallel TTS MIN,ZH/VI Piper 시작부터 두 생성 프로세스 완료까지,1.3141654319988447,1.0716452189999472,sec,-0.24252021299889748,18.454313824860268,% latency reduction
+Speed,Parallel TTS MAX,ZH/VI Piper 시작부터 두 생성 프로세스 완료까지,2.372270309002488,1.9026567519999844,sec,-0.4696135570025035,19.795954753569823,% latency reduction
+Speed,ZH First Audio MEAN,WAV 입력부터 중국어 첫 TTS PCM 준비까지,2.7043459552992135,2.298537774292654,sec,-0.40580818100655947,15.005779131600052,% latency reduction
+Speed,ZH First Audio P50,WAV 입력부터 중국어 첫 TTS PCM 준비까지,2.638242276498204,2.2603411950001373,sec,-0.37790108149806656,14.323971868105415,% latency reduction
+Speed,ZH First Audio P95,WAV 입력부터 중국어 첫 TTS PCM 준비까지,3.1674726887009452,2.6268422479997753,sec,-0.54063044070117,17.068195808908303,% latency reduction
+Speed,ZH First Audio MIN,WAV 입력부터 중국어 첫 TTS PCM 준비까지,1.9833346380037256,1.7081682089999504,sec,-0.2751664290037752,13.873928470322936,% latency reduction
+Speed,ZH First Audio MAX,WAV 입력부터 중국어 첫 TTS PCM 준비까지,5.997850456995366,2.8135018299997228,sec,-3.184348626995643,53.09149752611285,% latency reduction
+Speed,VI First Audio MEAN,WAV 입력부터 베트남어 첫 TTS PCM 준비까지,2.676581200459477,2.206466056439007,sec,-0.47011514402047005,17.564015765326584,% latency reduction
+Speed,VI First Audio P50,WAV 입력부터 베트남어 첫 TTS PCM 준비까지,2.591446681995876,2.2452714280000237,sec,-0.34617525399585247,13.35837840696903,% latency reduction
+Speed,VI First Audio P95,WAV 입력부터 베트남어 첫 TTS PCM 준비까지,3.2361985725980045,2.6584297140000217,sec,-0.5777688585979828,17.85331912232298,% latency reduction
+Speed,VI First Audio MIN,WAV 입력부터 베트남어 첫 TTS PCM 준비까지,2.0611271939997096,1.5498778019998554,sec,-0.5112493919998542,24.804359162704166,% latency reduction
+Speed,VI First Audio MAX,WAV 입력부터 베트남어 첫 TTS PCM 준비까지,5.729482404000009,2.748917590999781,sec,-2.9805648130002282,52.021537074960946,% latency reduction
+Speed,Both Languages Ready MEAN,두 외국어 모두 첫 PCM 출력 가능 상태가 될 때까지,2.806150810239633,2.3195889579511992,sec,-0.4865618522884336,17.33911985460551,% latency reduction
+Speed,Both Languages Ready P50,두 외국어 모두 첫 PCM 출력 가능 상태가 될 때까지,2.743372351000289,2.2903236480001397,sec,-0.45304870300014954,16.51429864542299,% latency reduction
+Speed,Both Languages Ready P95,두 외국어 모두 첫 PCM 출력 가능 상태가 될 때까지,3.266781307299607,2.664864656999953,sec,-0.6019166502996542,18.425373285768302,% latency reduction
+Speed,Both Languages Ready MIN,두 외국어 모두 첫 PCM 출력 가능 상태가 될 때까지,2.1087430979969213,1.8053595710000536,sec,-0.30338352699686766,14.386936335917323,% latency reduction
+Speed,Both Languages Ready MAX,두 외국어 모두 첫 PCM 출력 가능 상태가 될 때까지,5.997850456995366,2.8135018299997228,sec,-3.184348626995643,53.09149752611285,% latency reduction
+Speed,E2E Complete MEAN,WAV 입력부터 ZH/VI TTS 전체 생성 완료까지,3.0016382121198695,2.476269241195102,sec,-0.5253689709247675,17.50274129651795,% latency reduction
+Speed,E2E Complete P50,WAV 입력부터 ZH/VI TTS 전체 생성 완료까지,2.918037050996645,2.409013820999917,sec,-0.5090232299967283,17.444029020223482,% latency reduction
+Speed,E2E Complete P95,WAV 입력부터 ZH/VI TTS 전체 생성 완료까지,3.679786279050677,2.9974008140000024,sec,-0.6823854650506744,18.544160266468477,% latency reduction
+Speed,E2E Complete MIN,WAV 입력부터 ZH/VI TTS 전체 생성 완료까지,2.151284785999451,1.8431822799998372,sec,-0.30810250599961364,14.321790773808424,% latency reduction
+Speed,E2E Complete MAX,WAV 입력부터 ZH/VI TTS 전체 생성 완료까지,6.0500805219999165,3.1979575619998286,sec,-2.852122960000088,47.141900833037,% latency reduction
+Accuracy,Raw CER,STT 원문과 정답의 글자 단위 오류율,4.8838,4.5576,%,-0.32620000000000005,-0.32620000000000005,percentage points
+Accuracy,Corrected CER,보정 후 정답과의 글자 단위 오류율,1.764,0.7682,%,-0.9958,-0.9958,percentage points
+Accuracy,Raw WER,STT 원문과 정답의 단어 단위 오류율,18.734,20.8338,%,2.0997999999999983,2.0997999999999983,percentage points
+Accuracy,Corrected WER,보정 후 정답과의 단어 단위 오류율,12.0288,11.7428,%,-0.2859999999999996,-0.2859999999999996,percentage points
+Accuracy,Initial Safety Pass,fallback 전 NLLB 원 번역의 ZH/VI 동시 Guard 통과; New는 Verified 우회 문장 제외,14/50 (28.0%),9/50 (18.0%),count/rate,,,
+Accuracy,Fallback Count,안전 의미 보강을 위해 fallback이 사용된 문장 수,36,31,sentences,-5.0,,
+Accuracy,Final Safety Pass,Verified/fallback 및 최종 semantic gate 이후 ZH/VI 동시 통과,50/50 (100.0%),39/50 (78.0%),count/rate,,,
+Resources,CPU Mean,benchmark 처리 중 시스템 전체 자원 사용량,50.33958904109589,48.055197792088315,%,-2.2843912490075766,,
+Resources,CPU Peak,benchmark 처리 중 시스템 전체 자원 사용량,100.0,100.0,%,0.0,,
+Resources,GPU Mean,benchmark 처리 중 시스템 전체 자원 사용량,30.69431117203564,34.41984732824427,%,3.7255361562086335,,
+Resources,GPU Peak,benchmark 처리 중 시스템 전체 자원 사용량,99.0,99.0,%,0.0,,
+Resources,RAM Peak,benchmark 처리 중 시스템 전체 자원 사용량,6045.91015625,4639.03125,MB,-1406.87890625,,
+Resources,SWAP Peak,benchmark 처리 중 시스템 전체 자원 사용량,469.0,0.0,MB,-469.0,,
+Resources,OOM,Legacy-compatible field; Old/New 모두 kernel OOM detector가 아닌 완료 상태 기록,False,False,boolean,,,

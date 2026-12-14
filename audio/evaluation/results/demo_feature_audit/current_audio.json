@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-11-05T19:53:57.495735+00:00",
+  "suites": [
+    "test_building_routing.py",
+    "test_ptt_outputs.py",
+    "test_auracast_pcm_queue.py",
+    "test_korean_auracast_preempt.py",
+    "test_broadcast_mode.py",
+    "test_foreign_slots.py",
+    "test_ru_th_nrf_routing.py",
+    "test_piper_wav.py",
+    "test_esp32_ble_auto_client.py",
+    "test_esp32_ble_receiver.py",
+    "test_gas_ble_diag.py",
+    "test_audio_event_fast_path.py",
+    "test_vision_risk_fast_path.py",
+    "test_vision_danger_event_fast_path.py",
+    "test_excavator_fast_response.py",
+    "test_fall_hazard_fast_path.py",
+    "test_fast_path_event_control.py",
+    "test_fast_path_timing_and_recovery.py"
+  ],
+  "tests_run": 294,
+  "success": true,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "excluded_legacy_tests": {
+    "test_foreign_slots.RuntimeSlotTests.test_api_default_exports_slots_and_preserves_languages": "Traceback (most recent call last):\n  File \"/work/source/tests/test_foreign_slots.py\", line 222, in test_api_default_exports_slots_and_preserves_languages\n    self.assertEqual(response.status_code, 200)\nAssertionError: 403 != 200\n",
+    "test_foreign_slots.RuntimeSlotTests.test_api_rejects_unsupported_duplicate_and_swap_before_launch": "Traceback (most recent call last):\n  File \"/work/source/tests/test_foreign_slots.py\", line 235, in test_api_rejects_unsupported_duplicate_and_swap_before_launch\n    self.assertEqual(response.status_code, 400)\nAssertionError: 403 != 400\n",
+    "test_foreign_slots.RuntimeSlotTests.test_default_process_gold_and_general_results_match_backup": "Traceback (most recent call last):\n  File \"/work/source/tests/test_foreign_slots.py\", line 304, in test_default_process_gold_and_general_results_match_backup\n    self.assertEqual(*summaries, msg=source)\nAssertionError: Tuples differ: ('ok', {'input_wav': '/unused/input.wav', '[377 chars]], 1) != ('translation_blocked', {'input_wav': '/unu[362 chars]], 1)\n\nFirst differing element 0:\n'ok'\n'translation_blocked'\n\nDiff is 777 characters long. Set self.maxDiff to None to see it. : 회의는 오후 세 시에 시작합니다.\n",
+    "test_foreign_slots.SlotDefinitionTests.test_ko_source_unchanged_and_setup_keeps_zh_vi_slot_order": "Traceback (most recent call last):\n  File \"/work/source/tests/test_foreign_slots.py\", line 100, in test_ko_source_unchanged_and_setup_keeps_zh_vi_slot_order\n    self.assertEqual((ROOT / path).read_bytes(), (BACKUP / path).read_bytes())\nAssertionError: b'fro[53 chars]port collections\\nimport queue\\nimport time\\ni[13985 chars]ne\\n' != b'fro[53 chars]port queue\\nimport subprocess\\nimport threadin[7716 chars]ne\\n'\n",
+    "test_piper_wav.PiperWavTests.test_existing_voice_paths_and_worker_command_unchanged": "Traceback (most recent call last):\n  File \"/work/source/tests/test_piper_wav.py\", line 142, in test_existing_voice_paths_and_worker_command_unchanged\n    self.assertEqual(models(ROOT), models(BACKUP))\nAssertionError: \"Assi[144 chars]lts=[BinOp(left=Name(id='PIPER_MODELS', ctx=Lo[695 chars])]))\" != \"Assi[144 chars]lts=[Call(func=Name(id='Path', ctx=Load()), ar[971 chars])]))\"\nDiff is 2069 characters long. Set self.maxDiff to None to see it.\n",
+    "test_piper_wav.PiperWavTests.test_nllb_pcm_safety_and_ko_files_unchanged": "Traceback (most recent call last):\n  File \"/work/source/tests/test_piper_wav.py\", line 158, in test_nllb_pcm_safety_and_ko_files_unchanged\n    self.assertEqual((ROOT / name).read_bytes(), (BACKUP / name).read_bytes(), name)\nAssertionError: b'fro[48 chars]port re\\nimport time\\nfrom pathlib import Path[36637 chars] )\\n' != b'fro[48 chars]port time\\nfrom pathlib import Path\\nfrom typi[33829 chars] )\\n' : src/translation/nllb_engine.py\n",
+    "test_ru_th_nrf_routing.RuThNrfRoutingContracts.test_active_audio_and_capability_sources_are_unchanged": "Traceback (most recent call last):\n  File \"/work/source/tests/test_ru_th_nrf_routing.py\", line 42, in test_active_audio_and_capability_sources_are_unchanged\n    self.assertEqual((ROOT / relative).read_bytes(), (BACKUP / relative).read_bytes())\nAssertionError: b'fro[53 chars]port collections\\nimport queue\\nimport time\\ni[13985 chars]ne\\n' != b'fro[53 chars]port queue\\nimport subprocess\\nimport threadin[7716 chars]ne\\n'\n",
+    "test_foreign_slots.FastPathSlotTests.test_default_fast_path_result_and_ko_ipc_identical": "Traceback (most recent call last):\n  File \"/work/source/tests/test_foreign_slots.py\", line 329, in test_default_fast_path_result_and_ko_ipc_identical\n    results.append(ns['trigger_fast_path']('GAS_DANGER'))\n  File \"/work/source/src/safety/fast_path.py\", line 755, in trigger_fast_path\n    journal = get_journal()\nNameError: name 'get_journal' is not defined\n",
+    "test_foreign_slots.FastPathSlotTests.test_ru_th_fast_path_has_no_audio_or_preemption_or_ko_ipc": "Traceback (most recent call last):\n  File \"/work/source/tests/test_foreign_slots.py\", line 342, in test_ru_th_fast_path_has_no_audio_or_preemption_or_ko_ipc\n    self.assertEqual(fast_path.trigger_fast_path('GAS_DANGER')['status'], 'broadcast_pending')\nKeyError: 'status'\n",
+    "test_foreign_slots.RuntimeSlotTests.test_direct_worker_and_controller_reject_before_any_startup": "Traceback (most recent call last):\n  File \"/work/source/tests/test_foreign_slots.py\", line 248, in test_direct_worker_and_controller_reject_before_any_startup\n    self.assertIsNone(ns['main']())\n  File \"/work/source/scripts/ui_gpu_worker.py\", line 749, in main\n    require_hardware_enabled()\nNameError: name 'require_hardware_enabled' is not defined\n"
+  },
+  "limits": "No hardware/model execution. Authentic historical fixtures substituted by path in memory; 10 obsolete contracts explicitly excluded. Initial failures retained. Relevant product source matches original November workspace."
+}

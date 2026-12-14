@@ -1,0 +1,36 @@
+[ALL 50]
+문장 수              : 50
+Raw CER 평균         : 4.88%
+Corrected CER 평균   : 1.76%
+Raw WER 평균         : 18.73%
+Corrected WER 평균   : 12.03%
+
+[GENERAL N01-N20]
+문장 수              : 20
+Raw CER 평균         : 4.86%
+Corrected CER 평균   : 1.02%
+Raw WER 평균         : 21.70%
+Corrected WER 평균   : 11.57%
+
+[FIELD J01-J30]
+문장 수              : 30
+Raw CER 평균         : 4.90%
+Corrected CER 평균   : 2.26%
+Raw WER 평균         : 16.75%
+Corrected WER 평균   : 12.33%
+
+[STT LATENCY - ALL 50]
+Mean : 0.8053 sec
+P50  : 0.7806 sec
+P95  : 0.8823 sec
+Min  : 0.6187 sec
+Max  : 2.4471 sec
+
+[STT LATENCY - WARM 49]
+Mean : 0.7718 sec
+P50  : 0.7801 sec
+P95  : 0.8802 sec
+Min  : 0.6187 sec
+Max  : 0.8919 sec
+
+Cold first inference : 2.4471 sec

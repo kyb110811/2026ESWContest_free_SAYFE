@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+venv_gpu/
+# Runtime output, logs, caches
+output/
+output_finals_*/
+cache/
+*.log
+*.log.*
+!evaluation/results/**/*.log
+*.pid
+*.lock
+*.tmp
+.*.tmp
+# Models, binaries, large media (not distributable here)
+models/
+piper_linux/
+piper_models/
+third_party/
+*.onnx
+*.bin
+*.gguf
+*.pt
+*.engine
+# Recorded / generated audio (keep only assets/fast_path*, data/old_test_audio)
+data/recordings/
+data/vad_chunks/
+data/vad_test/
+**/realtime_safe_path/
+**/vad_test/
+**/tts_warmup/
+# Local, device-specific configuration (use workspace_launcher/demo.env.example)
+demo.env
+.env
+*.bak
+*.bak_*
+*.backup
+*.zip
+*.tar
+*.tar.gz
+.DS_Store
+.vscode/

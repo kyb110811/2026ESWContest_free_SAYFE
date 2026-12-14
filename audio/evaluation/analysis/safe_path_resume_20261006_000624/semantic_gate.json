@@ -1,0 +1,51 @@
+{
+  "benchmark": "/home/user/construction_safety/benchmark/comparison/20261006_000926",
+  "same_50_input_hashes": true,
+  "same_raw_stt_all_50": true,
+  "operational_translation": 50,
+  "safety_pass": 40,
+  "blocked": 10,
+  "unchecked": 4,
+  "tts": 40,
+  "safety_completion": 40,
+  "newly_blocked_ids": [],
+  "critical_legacy_comparable": {
+    "ZH": 7,
+    "VI": 7
+  },
+  "critical_final_candidates": {
+    "ZH": 6,
+    "VI": 6
+  },
+  "guard_fn_final_candidates": 1,
+  "guard_fp_final_candidates": 2,
+  "categories": {
+    "ZH": {
+      "OK": 31,
+      "MINOR_ERROR": 5,
+      "REVIEW_REQUIRED": 4,
+      "BLOCKED": 10
+    },
+    "VI": {
+      "OK": 31,
+      "MINOR_ERROR": 4,
+      "REVIEW_REQUIRED": 4,
+      "BLOCKED": 10,
+      "MAJOR_ERROR": 1
+    }
+  },
+  "boundaries": {
+    "guard_unsafe_to_tts": 0,
+    "unchecked_to_tts": 0,
+    "blocked_to_tts": 0,
+    "one_language_guard_unsafe_to_either_tts": 0,
+    "semantically_unsafe_to_tts_language_results": 1,
+    "semantic_new_regressions": 1
+  },
+  "translation_gate_pass": false,
+  "final_decision": {
+    "translation": "REJECT",
+    "tts": "REJECT_NOT_ATTEMPTED",
+    "safe_path": "NOT READY"
+  }
+}

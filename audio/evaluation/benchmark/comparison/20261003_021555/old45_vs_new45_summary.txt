@@ -1,0 +1,81 @@
+SAYFE LATENCY COMPARISON: OLD50/NEW45 AND SAME-45
+==============================================================================
+Old source: /home/user/construction_safety/benchmark/e2e/e2e_50_results.csv
+New source: /home/user/construction_safety/benchmark/comparison/20261003_021555/new_jetson_results.csv
+No benchmark was rerun. This report is a read-only recalculation from saved rows.
+
+Excluded from OLD SAME-45: J09, J17, J20, J26, J28
+OLD SAME-45 count: 45
+NEW SAME-45 count: 45
+ID sets equal: True
+
+[OLD50 vs NEW45 - EXISTING OFFICIAL COMPARISON]
+Old denominator: 50 successful rows; New denominator: 45 successful rows.
+This table is retained unchanged in old_vs_new_metrics.csv.
+
+Metric | Old50 | New45 | Difference | Improvement
+STT MEAN | 0.6335s | 0.6538s | +0.0203s | -3.20% latency reduction
+STT P50 | 0.6129s | 0.6618s | +0.0489s | -7.98% latency reduction
+STT P95 | 0.7202s | 0.7575s | +0.0372s | -5.17% latency reduction
+Translation MEAN | 0.5207s | 0.4004s | -0.1204s | +23.11% latency reduction
+Translation P50 | 0.4570s | 0.3858s | -0.0712s | +15.57% latency reduction
+Translation P95 | 0.7029s | 0.5498s | -0.1531s | +21.79% latency reduction
+Parallel TTS MEAN | 1.8470s | 1.6729s | -0.1742s | +9.43% latency reduction
+Parallel TTS P50 | 1.8571s | 1.6811s | -0.1760s | +9.48% latency reduction
+Parallel TTS P95 | 2.2741s | 2.0787s | -0.1954s | +8.59% latency reduction
+ZH First Audio MEAN | 2.7043s | 2.5082s | -0.1962s | +7.25% latency reduction
+ZH First Audio P50 | 2.6382s | 2.5249s | -0.1134s | +4.30% latency reduction
+ZH First Audio P95 | 3.1675s | 2.9282s | -0.2392s | +7.55% latency reduction
+VI First Audio MEAN | 2.6766s | 2.3699s | -0.3067s | +11.46% latency reduction
+VI First Audio P50 | 2.5914s | 2.3811s | -0.2103s | +8.12% latency reduction
+VI First Audio P95 | 3.2362s | 2.7379s | -0.4983s | +15.40% latency reduction
+Both Languages Ready MEAN | 2.8062s | 2.5648s | -0.2413s | +8.60% latency reduction
+Both Languages Ready P50 | 2.7434s | 2.6023s | -0.1410s | +5.14% latency reduction
+Both Languages Ready P95 | 3.2668s | 2.9683s | -0.2984s | +9.14% latency reduction
+E2E Complete MEAN | 3.0016s | 2.7284s | -0.2732s | +9.10% latency reduction
+E2E Complete P50 | 2.9180s | 2.7398s | -0.1782s | +6.11% latency reduction
+E2E Complete P95 | 3.6798s | 3.3024s | -0.3774s | +10.26% latency reduction
+
+[OLD SAME-45 vs NEW SAME-45 - FAIR ID-MATCHED COMPARISON]
+Both sides contain exactly the same 45 IDs.
+
+Metric | Old Same-45 | New Same-45 | Difference | Improvement
+STT MEAN | 0.6348s | 0.6538s | +0.0191s | -3.00% latency reduction
+STT P50 | 0.6124s | 0.6618s | +0.0494s | -8.07% latency reduction
+STT P95 | 0.7203s | 0.7575s | +0.0371s | -5.16% latency reduction
+Translation MEAN | 0.5239s | 0.4004s | -0.1235s | +23.57% latency reduction
+Translation P50 | 0.4549s | 0.3858s | -0.0691s | +15.19% latency reduction
+Translation P95 | 0.7104s | 0.5498s | -0.1606s | +22.61% latency reduction
+Parallel TTS MEAN | 1.8373s | 1.6729s | -0.1645s | +8.95% latency reduction
+Parallel TTS P50 | 1.8464s | 1.6811s | -0.1652s | +8.95% latency reduction
+Parallel TTS P95 | 2.2835s | 2.0787s | -0.2048s | +8.97% latency reduction
+ZH First Audio MEAN | 2.6960s | 2.5082s | -0.1878s | +6.97% latency reduction
+ZH First Audio P50 | 2.6320s | 2.5249s | -0.1071s | +4.07% latency reduction
+ZH First Audio P95 | 3.1794s | 2.9282s | -0.2512s | +7.90% latency reduction
+VI First Audio MEAN | 2.6467s | 2.3699s | -0.2768s | +10.46% latency reduction
+VI First Audio P50 | 2.5290s | 2.3811s | -0.1479s | +5.85% latency reduction
+VI First Audio P95 | 3.2448s | 2.7379s | -0.5070s | +15.62% latency reduction
+Both Languages Ready MEAN | 2.7871s | 2.5648s | -0.2222s | +7.97% latency reduction
+Both Languages Ready P50 | 2.7334s | 2.6023s | -0.1310s | +4.79% latency reduction
+Both Languages Ready P95 | 3.2736s | 2.9683s | -0.3053s | +9.33% latency reduction
+E2E Complete MEAN | 2.9963s | 2.7284s | -0.2679s | +8.94% latency reduction
+E2E Complete P50 | 2.9034s | 2.7398s | -0.1636s | +5.63% latency reduction
+E2E Complete P95 | 3.6834s | 3.3024s | -0.3810s | +10.34% latency reduction
+
+[METRIC MEANINGS]
+- STT = WAV 입력을 Whisper가 한국어 텍스트로 변환하는 시간
+- Translation = production 번역 경로의 wall time
+- Parallel TTS = ZH/VI Piper 시작부터 두 생성 프로세스 완료까지
+- ZH First Audio = WAV 입력부터 중국어 첫 TTS PCM 준비까지
+- VI First Audio = WAV 입력부터 베트남어 첫 TTS PCM 준비까지
+- Both Languages Ready = 두 언어 모두 첫 PCM이 준비될 때까지
+- E2E Complete = WAV 입력부터 ZH/VI TTS 전체 생성 완료까지
+- P50 = 전체 대상의 절반이 이 시간 이내 처리됨
+- P95 = 전체 대상의 95%가 이 시간 이내 처리됨
+
+[CALCULATION]
+- Mean = arithmetic mean.
+- P50/P95 = legacy linear interpolation at (n-1)*q.
+- Difference = New - Old.
+- Improvement = (Old - New) / Old * 100.
+- Improvement is calculated only in this comparison report.

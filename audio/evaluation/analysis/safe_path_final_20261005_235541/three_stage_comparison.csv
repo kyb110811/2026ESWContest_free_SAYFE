@@ -1,0 +1,36 @@
+section,metric,A_old_jetson,B_before_production,C_after_optimization,unit,A_to_B_improvement,B_to_C_improvement,note
+Speed,STT MEAN,0.6335290984001767,0.6206926840000164,NOT RUN,sec,2.0261759771690824,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,STT P50,0.6128986344992882,0.6272841979998702,NOT RUN,sec,-2.347135837940715,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,STT P95,0.7202106901997467,0.7318944417002285,NOT RUN,sec,-1.6222685471721356,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,Translation MEAN,0.5207163577195024,0.399794419549994,NOT RUN,sec,23.22222768247396,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,Translation P50,0.4569923819981341,0.3800728484998217,NOT RUN,sec,16.83168834499881,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,Translation P95,0.702930126249339,0.5588515198001687,NOT RUN,sec,20.496860366184347,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,Parallel TTS MEAN,1.84701911271899,1.5247351998750331,NOT RUN,sec,17.448867238278005,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,Parallel TTS P50,1.857124861497141,1.5198721804999877,NOT RUN,sec,18.159935715107135,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,Parallel TTS P95,2.274096850597925,1.8318164446001446,NOT RUN,sec,19.44861784938897,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,ZH First Audio MEAN,2.7043459552992135,2.3536428328000283,NOT RUN,sec,12.968130864025598,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,ZH First Audio P50,2.638242276498204,2.3598141325003326,NOT RUN,sec,10.553547203687259,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,ZH First Audio P95,3.1674726887009452,2.7312642306498898,NOT RUN,sec,13.771498633819467,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,VI First Audio MEAN,2.676581200459477,2.2759307026499984,NOT RUN,sec,14.968740636028558,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,VI First Audio P50,2.591446681995876,2.2247166774998277,NOT RUN,sec,14.151555077089254,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,VI First Audio P95,3.2361985725980045,2.6750673582000215,NOT RUN,sec,17.339208389413187,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,Both Languages Ready MEAN,2.806150810239633,2.398623842775021,NOT RUN,sec,14.522632425083767,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,Both Languages Ready P50,2.743372351000289,2.407508235500245,NOT RUN,sec,12.242746245422401,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,Both Languages Ready P95,3.266781307299607,2.7835417985505955,NOT RUN,sec,14.792527056194892,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,E2E Complete MEAN,3.0016382121198695,2.5466508562499826,NOT RUN,sec,15.157967873435279,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,E2E Complete P50,2.918037050996645,2.500860039499912,NOT RUN,sec,14.296494671109391,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Speed,E2E Complete P95,3.679786279050677,3.072340355349934,NOT RUN,sec,16.507641412735897,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Accuracy,Raw CER,4.8838,4.5576,NOT RUN,%,-0.32620000000000005,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Accuracy,Corrected CER,1.764,0.7682,NOT RUN,%,-0.9958,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Accuracy,Raw WER,18.734,20.8338,NOT RUN,%,2.0997999999999983,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Accuracy,Corrected WER,12.0288,11.7428,NOT RUN,%,-0.2859999999999996,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Accuracy,Initial Safety Pass,14/50 (28.0%),10/50 (20.0%),NOT RUN,count/rate,,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Accuracy,Fallback Count,36,31,NOT RUN,sentences,,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Accuracy,Final Safety Pass,50/50 (100.0%),40/50 (80.0%),NOT RUN,count/rate,,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Resources,CPU Mean,50.33958904109589,48.93037916857012,NOT RUN,%,,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Resources,CPU Peak,100.0,100.0,NOT RUN,%,,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Resources,GPU Mean,30.69431117203564,33.81456953642384,NOT RUN,%,,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Resources,GPU Peak,99.0,99.0,NOT RUN,%,,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Resources,RAM Peak,6045.91015625,4724.37109375,NOT RUN,MB,,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Resources,SWAP Peak,469.0,0.0,NOT RUN,MB,,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.
+Resources,OOM,False,False,NOT RUN,boolean,,N/A,Historical A/B; C stopped at model-free gate. Production restored to B source.

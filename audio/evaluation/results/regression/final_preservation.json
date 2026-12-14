@@ -1,0 +1,448 @@
+{
+  "checked_at": "2026-11-06T06:08:04.655347+09:00",
+  "original": "/home/user/SAYFE_ZONE_ROUTING_DEV_20261105",
+  "baseline_recorded_at": "2026-11-06T04:06:20.503552+09:00",
+  "original_entry_count": 2411,
+  "original_differences": [],
+  "original_unchanged": true,
+  "development_content_changes": [
+    "AGENTS.md",
+    "run_ui_finals.sh",
+    "scripts/test_ui_polling_gjs.js",
+    "scripts/verify_watchdog_recovery.py",
+    "src/sensors/control_ble_service.py",
+    "src/stt/vad_engine.py",
+    "src/ui/broadcast_view.py",
+    "src/ui/device_health.py",
+    "src/ui/safety_web_final.py",
+    "src/ui/vision_bridge.py",
+    "src/watchdog/vision_heartbeat.py",
+    "tests/test_broadcast_view.py",
+    "tests/test_control_ble_health.py",
+    "tests/test_control_ble_service.py",
+    "tests/test_control_heartbeat_health.py",
+    "tests/test_control_heartbeat_receiver.py",
+    "tests/test_control_vision_bridge.py",
+    "tests/test_control_vision_envelope.py",
+    "tests/test_control_vision_health.py",
+    "tests/test_device_health.py",
+    "tests/test_fast_path_ui_texts.py",
+    "tests/test_final_ui_contract.py",
+    "tests/test_ui_candidate_banner.py",
+    "tests/test_ui_polling.py",
+    "tests/test_ui_state_sync.py",
+    "tests/test_watchdog_recovery_integration.py"
+  ],
+  "development_tree_differences": [
+    {
+      "path": "AGENTS.md",
+      "before": {
+        "mode": "0o664",
+        "mtime_ns": 1793535148927425105,
+        "type": "file",
+        "size": 1190,
+        "sha256": "656a5f7dced31471af134c8ab83930c026b9c9f0587e5bce4e6b60b5929231a0"
+      },
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793908212291022348,
+        "type": "file",
+        "size": 2069,
+        "sha256": "4cd03fe1c81be47ae3bf2e86f036f5f847c9457ccf3a8e95da8a7a8947968231"
+      }
+    },
+    {
+      "path": "run_ui_finals.sh",
+      "before": {
+        "mode": "0o775",
+        "mtime_ns": 1793862284707640833,
+        "type": "file",
+        "size": 6707,
+        "sha256": "9f5e582bdcaa5938f58c6e2961476a4f3f0af58db1cd9203ae1dda6a7731b69d"
+      },
+      "after": {
+        "mode": "0o775",
+        "mtime_ns": 1793911999584585716,
+        "type": "file",
+        "size": 6869,
+        "sha256": "9ea90845219c2cd4d368d9dec0ab13d9704666909a94fdf4cd1f697e399ce122"
+      }
+    },
+    {
+      "path": "scripts",
+      "before": {
+        "mode": "0o707",
+        "mtime_ns": 1793870156168054192,
+        "type": "directory"
+      },
+      "after": {
+        "mode": "0o707",
+        "mtime_ns": 1793907089609660025,
+        "type": "directory"
+      }
+    },
+    {
+      "path": "scripts/test_ui_polling_gjs.js",
+      "before": null,
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793907402128719718,
+        "type": "file",
+        "size": 18385,
+        "sha256": "c0bce1d2b8ccc33f0dc253c0a27ee359aa7e93b47737332fb072736dcd479549"
+      }
+    },
+    {
+      "path": "scripts/verify_watchdog_recovery.py",
+      "before": null,
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793911999664587523,
+        "type": "file",
+        "size": 3353,
+        "sha256": "4e782614088365cab48db758728bb5b0bce3096f8da226abbe11c5dc4b2d3da4"
+      }
+    },
+    {
+      "path": "src/sensors",
+      "before": {
+        "mode": "0o707",
+        "mtime_ns": 1793711303725464515,
+        "type": "directory"
+      },
+      "after": {
+        "mode": "0o707",
+        "mtime_ns": 1793909903073220767,
+        "type": "directory"
+      }
+    },
+    {
+      "path": "src/sensors/control_ble_service.py",
+      "before": null,
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793910677938726734,
+        "type": "file",
+        "size": 18856,
+        "sha256": "55e435e563be56c1058554b57718d8967201cbd616ca7ab9e3a5f18ad6d0eecd"
+      }
+    },
+    {
+      "path": "src/stt/vad_engine.py",
+      "before": {
+        "mode": "0o664",
+        "mtime_ns": 1793534938638374613,
+        "type": "file",
+        "size": 7573,
+        "sha256": "d56dd5e698297f4fec5b19642a4d785e9e936c1c4fc96ab709a238b553ce0760"
+      },
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793908264436200407,
+        "type": "file",
+        "size": 7676,
+        "sha256": "7f8ce63ad604cad0a480d97a4f5c6c0a9e2e37433394a562df4987d41248832b"
+      }
+    },
+    {
+      "path": "src/ui",
+      "before": {
+        "mode": "0o707",
+        "mtime_ns": 1793861696419327313,
+        "type": "directory"
+      },
+      "after": {
+        "mode": "0o707",
+        "mtime_ns": 1793906961926775889,
+        "type": "directory"
+      }
+    },
+    {
+      "path": "src/ui/broadcast_view.py",
+      "before": {
+        "mode": "0o664",
+        "mtime_ns": 1793901785396377874,
+        "type": "file",
+        "size": 45673,
+        "sha256": "31d5023b75062ae075d79f1a5e695d8c229e6e59a826de2bab13aaef14bda4ea"
+      },
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793912008716792033,
+        "type": "file",
+        "size": 48036,
+        "sha256": "7d35f833f88c1436d747f1bb7cf6f264d5493ff12592c61291198e91de719d8d"
+      }
+    },
+    {
+      "path": "src/ui/device_health.py",
+      "before": null,
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793912008664790858,
+        "type": "file",
+        "size": 23364,
+        "sha256": "cb467a2d2c223a613c9116e423ea5eb25c27cf1de101adb9d750fb0bb031069a"
+      }
+    },
+    {
+      "path": "src/ui/safety_web_final.py",
+      "before": {
+        "mode": "0o664",
+        "mtime_ns": 1793901785400377998,
+        "type": "file",
+        "size": 100905,
+        "sha256": "23529a397b0979252b64a637d4307c1577577a560a3f487c50b4c089e2373b07"
+      },
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793911999488583547,
+        "type": "file",
+        "size": 110730,
+        "sha256": "8b8197484599578a82a2a8b80849139af0c77539d5bb960b69bd029f3f753ea8"
+      }
+    },
+    {
+      "path": "src/ui/vision_bridge.py",
+      "before": {
+        "mode": "0o664",
+        "mtime_ns": 1793862241099289104,
+        "type": "file",
+        "size": 12469,
+        "sha256": "b5baa58976b94ef9caef570832c088d7e26aa39c02e0b20005cda24b5d494547"
+      },
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793911780735641421,
+        "type": "file",
+        "size": 17740,
+        "sha256": "dcce97d16ef6b4389edae9b682d03ca2a0ea501f21140df6404b15b54229f7a0"
+      }
+    },
+    {
+      "path": "src/watchdog/vision_heartbeat.py",
+      "before": {
+        "mode": "0o664",
+        "mtime_ns": 1793782470272637972,
+        "type": "file",
+        "size": 30565,
+        "sha256": "02b564da7899d670c1e0bcac36d4b9e9f3540e5b91628380ba276f0b60f0f603"
+      },
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793911972575975530,
+        "type": "file",
+        "size": 31412,
+        "sha256": "4da05477962594036740cca3113a5a1437d9a2ff1ddf3fea402be05609ec2294"
+      }
+    },
+    {
+      "path": "tests",
+      "before": {
+        "mode": "0o707",
+        "mtime_ns": 1793885622782826380,
+        "type": "directory"
+      },
+      "after": {
+        "mode": "0o707",
+        "mtime_ns": 1793912075238294905,
+        "type": "directory"
+      }
+    },
+    {
+      "path": "tests/test_broadcast_view.py",
+      "before": {
+        "mode": "0o664",
+        "mtime_ns": 1793868410334521839,
+        "type": "file",
+        "size": 33334,
+        "sha256": "29ac9ab6e23aad3af6131c86c443d18fdd02b8ef33e5484e1378ee542898f6cb"
+      },
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793906473403742739,
+        "type": "file",
+        "size": 36970,
+        "sha256": "756fe641c48a2420006170ec687af715c7d4e9c5a55896e19238b04dc13d481b"
+      }
+    },
+    {
+      "path": "tests/test_control_ble_health.py",
+      "before": null,
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793909987355124886,
+        "type": "file",
+        "size": 9947,
+        "sha256": "659550d1c08b7b28e38bd36ab665a5adaf3545b400c52bb83b22c5eae368cac1"
+      }
+    },
+    {
+      "path": "tests/test_control_ble_service.py",
+      "before": null,
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793910705643352644,
+        "type": "file",
+        "size": 22225,
+        "sha256": "d16a7113a2518939b67b817cc1c4de1ae3d2ad3889a876df71002c17d8a3a135"
+      }
+    },
+    {
+      "path": "tests/test_control_heartbeat_health.py",
+      "before": null,
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793912075238294905,
+        "type": "file",
+        "size": 8925,
+        "sha256": "7d37cf9e99b24866fe711fcdea10acdc1db02cc2345e95c57170817a239fac11"
+      }
+    },
+    {
+      "path": "tests/test_control_heartbeat_receiver.py",
+      "before": null,
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793912038769470991,
+        "type": "file",
+        "size": 8757,
+        "sha256": "b94863473f42fb344fa889e0d279aec03b47c40b247dfa20a1271121a19bd648"
+      }
+    },
+    {
+      "path": "tests/test_control_vision_bridge.py",
+      "before": null,
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793911223563053626,
+        "type": "file",
+        "size": 10115,
+        "sha256": "896a07c7494cd2b9f50befbf6be406e1f1c51d3cea4e14fe557adf6e65e3a158"
+      }
+    },
+    {
+      "path": "tests/test_control_vision_envelope.py",
+      "before": null,
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793911817616474643,
+        "type": "file",
+        "size": 8817,
+        "sha256": "3494672b46604913b3e5cde41431b471cc110c6b3a66d1443bd8d6721187c6a1"
+      }
+    },
+    {
+      "path": "tests/test_control_vision_health.py",
+      "before": null,
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793911357346076089,
+        "type": "file",
+        "size": 9443,
+        "sha256": "08c989a94e8fa915e5a07001134921c416589e50c1d670a7a0465161c75f3bd4"
+      }
+    },
+    {
+      "path": "tests/test_device_health.py",
+      "before": null,
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793907081069467113,
+        "type": "file",
+        "size": 12760,
+        "sha256": "bc6f64e1656b839efb18edc6481ed78cd569874d14da3fde126b16de49584458"
+      }
+    },
+    {
+      "path": "tests/test_fast_path_ui_texts.py",
+      "before": {
+        "mode": "0o664",
+        "mtime_ns": 1793885622782826380,
+        "type": "file",
+        "size": 9528,
+        "sha256": "ba16dacf9aec8812010467cad31d23dee239bd4314c7b872bc26f34982bdb806"
+      },
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793907299578403090,
+        "type": "file",
+        "size": 9772,
+        "sha256": "b9a94eff5ecd6e9876ad5ab005e7594a2dd89acbdbc9ff7cb58df7c8acff4f15"
+      }
+    },
+    {
+      "path": "tests/test_final_ui_contract.py",
+      "before": {
+        "mode": "0o664",
+        "mtime_ns": 1793880018334059653,
+        "type": "file",
+        "size": 4777,
+        "sha256": "dd58413b6bf842170d039adeecd0493e813f7f11e1d4ae52f929bec2974a733c"
+      },
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793907263741593542,
+        "type": "file",
+        "size": 4911,
+        "sha256": "e224ea24d0dfde0e13ce768512cfb978ebc8e62f7051672be32aa85a243b5aba"
+      }
+    },
+    {
+      "path": "tests/test_ui_candidate_banner.py",
+      "before": {
+        "mode": "0o664",
+        "mtime_ns": 1793874186676823129,
+        "type": "file",
+        "size": 2141,
+        "sha256": "2e31babf8171ee4f3268d6a5caeeafac50db4ce13e347b0a0338b77a59cc166b"
+      },
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793906473455743913,
+        "type": "file",
+        "size": 2589,
+        "sha256": "d7014d921622356897b543b65afa99d1096c1ab5c255b7058a7b0f54ecdd982d"
+      }
+    },
+    {
+      "path": "tests/test_ui_polling.py",
+      "before": null,
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793907469854249670,
+        "type": "file",
+        "size": 5556,
+        "sha256": "2070cebf337b01488bf59b3b493e7a9a403419ac5ee0d0963497e4665ad83e17"
+      }
+    },
+    {
+      "path": "tests/test_ui_state_sync.py",
+      "before": {
+        "mode": "0o664",
+        "mtime_ns": 1792988124540873634,
+        "type": "file",
+        "size": 7309,
+        "sha256": "08f758315bef567b5a04ca51dd22322ff2259ac9b969169e0f3f90c15bd6621b"
+      },
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793907594817072679,
+        "type": "file",
+        "size": 8340,
+        "sha256": "8b04b1a5ee6dff5964a22a7b171a5c420faf9995115b1665f2734e6ce7342ac5"
+      }
+    },
+    {
+      "path": "tests/test_watchdog_recovery_integration.py",
+      "before": null,
+      "after": {
+        "mode": "0o664",
+        "mtime_ns": 1793912059737944717,
+        "type": "file",
+        "size": 28701,
+        "sha256": "fbefcd0b6abca3c4489659f2d9c25d054bb6c6f309c7d851db6dcf9254b127c6"
+      }
+    }
+  ]
+}

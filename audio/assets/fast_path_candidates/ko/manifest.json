@@ -1,0 +1,28 @@
+[
+  {
+    "filename": "siren_ko_warning.wav",
+    "source_recording": "현장 경보음.m4a",
+    "label": "사이렌/현장 경보음 감지",
+    "duration_seconds": 6.85,
+    "sample_rate": 16000,
+    "channels": 1,
+    "bits_per_sample": 16,
+    "encoding": "PCM signed little-endian",
+    "peak_dbfs": -1.27,
+    "rms_dbfs": -22.98,
+    "sha256": "1e24923af36f2d4f34f54ce640b0080efe58c982a7e8fc4244fafa55a2424086"
+  },
+  {
+    "filename": "explosion_ko_warning.wav",
+    "source_recording": "폭발 경고.m4a",
+    "label": "폭발 의심 소리 감지",
+    "duration_seconds": 8.29,
+    "sample_rate": 16000,
+    "channels": 1,
+    "bits_per_sample": 16,
+    "encoding": "PCM signed little-endian",
+    "peak_dbfs": -3.68,
+    "rms_dbfs": -23.42,
+    "sha256": "db6e5bffd9fc868eaddd5d02a0b03fab96e118e14581409c14fb6ee0d4000258"
+  }
+]

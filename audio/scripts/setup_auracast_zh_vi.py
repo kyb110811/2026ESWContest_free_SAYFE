@@ -1,49 +1,25 @@
-import serial
-import time
+# Startup entrypoint: rebuild and verify the physical three-channel baseline.
+from src.runtime_paths import require_hardware_enabled
 
-PORT = "/dev/ttyACM0"
-BAUD = 115200
+require_hardware_enabled()
 
-commands = [
-    "nac stop",
-    "nac clear",
-
-    "nac preset 48_4_2 0",
-    "nac preset 48_4_2 1",
-
-    "nac num_bises 1 0 0",
-    "nac num_bises 1 1 0",
-
-    'nac program_info "Construction Safety Chinese" 0 0',
-    'nac program_info "Construction Safety Vietnamese" 1 0',
-
-    'nac broadcast_name "CHINESE              " 0',
-    'nac broadcast_name "VIETNAMESE           " 1',
-
-    "nac start",
-]
+from src.audio.broadcast_mode import (
+    BroadcastMode,
+    configure_transmitter_names,
+    save_mode,
+)
 
 print("========================================")
 print("Auracast ZH / VI Setup")
 print("========================================")
 
-with serial.Serial(PORT, baudrate=BAUD, timeout=1) as ser:
-    time.sleep(1)
+config = BroadcastMode()
+configure_transmitter_names(config)
 
-    for cmd in commands:
-        print("SEND:", cmd)
-        ser.reset_input_buffer()
-        ser.write((cmd + "\r\n").encode("utf-8"))
-        ser.flush()
-        time.sleep(1)
-
-        response = ser.read_all().decode(
-            "utf-8",
-            errors="ignore",
-        ).strip()
-
-        if response:
-            print("RECV:", response)
+# The startup setup above is the physical three-channel baseline.  Persist it
+# only after every command was sent so worker-side routing and transmitter
+# names start in the same mode.
+save_mode(config)
 
 print("========================================")
 print("Auracast setup complete")

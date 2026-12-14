@@ -1,24 +1,22 @@
 from __future__ import annotations
 
+import json
 import os
+import signal
 import shutil
 import subprocess
 import sys
 import threading
 from datetime import datetime
 from pathlib import Path
+from src.runtime_paths import CACHE_ROOT, OUTPUT_ROOT, PROJECT_ROOT, PYTHON_BIN, require_hardware_enabled
 
-PROJECT = Path(
-    os.getenv(
-        "SAYFE_PROJECT_ROOT",
-        str(Path(__file__).resolve().parents[1]),
-    )
-).resolve()
-VENV_PYTHON = Path(sys.executable)
+PROJECT = PROJECT_ROOT
+VENV_PYTHON = PYTHON_BIN
+MIC_STATE_PATH = OUTPUT_ROOT / "final_ui" / "admin_mic_state.json"
 
 KO_DIR = (
-    PROJECT
-    / "output"
+    OUTPUT_ROOT
     / "realtime_safe_path"
     / "ko_input"
 )
@@ -37,16 +35,38 @@ from src.stt.vad_engine import (
     record_one_utterance,
 )
 
+from src.audio.btd700_ipc import handle_fast_path_request_line  # noqa: F401 - IPC contract lives in a light module
 from src.audio.korean_auracast_output import (
     get_korean_auracast_playback,
     stop_korean_auracast_playback,
 )
 
 
+def write_mic_state(status: str, session_id: str) -> None:
+    MIC_STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "status": status,
+        "pid": os.getpid(),
+        "session_id": session_id,
+        "timestamp": datetime.now().astimezone().isoformat(
+            timespec="milliseconds"
+        ),
+    }
+    temporary = MIC_STATE_PATH.with_name(
+        f".{MIC_STATE_PATH.name}.{os.getpid()}.tmp"
+    )
+    temporary.write_text(
+        json.dumps(payload, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    os.replace(temporary, MIC_STATE_PATH)
+
+
 def main():
+    require_hardware_enabled()
     env = os.environ.copy()
 
- 
+    # UI에서 선택한 방송 언어
     selected_languages = {
         lang.strip()
         for lang in env.get(
@@ -56,33 +76,88 @@ def main():
         if lang.strip()
     }
 
+    from src.translation.language_support import invalid_language_status
+    language_error = invalid_language_status(selected_languages)
+    if language_error:
+        print("[SAY:FE]", language_error, flush=True)
+        return
+
+    from src.translation.language_support import blocked_broadcast_languages, broadcast_block_status
+    if blocked_broadcast_languages(selected_languages):
+        print("[SAY:FE]", broadcast_block_status(selected_languages), flush=True)
+        return
+
+    from src.audio.foreign_slots import runtime_assignment
+    _, slot_error = runtime_assignment(env)
+    if slot_error:
+        print("[SAY:FE]", slot_error, flush=True)
+        return
+
+    mic_session_id = env.get("SAYFE_MIC_SESSION_ID", "").strip()
+    capture_request = threading.Event()
+    capture_phase = "starting"
+
+    def request_one_capture(_signum, _frame):
+        nonlocal capture_phase
+        if capture_phase != "ready":
+            return
+        capture_phase = "requested"
+        capture_request.set()
+
+    signal.signal(signal.SIGUSR1, request_one_capture)
+    write_mic_state(capture_phase, mic_session_id)
+
     print(
         "[SAY:FE] Selected languages:",
         sorted(selected_languages),
     )
 
-  
+    # -----------------------------------------------------
+    # Korean Auracast
+    # BTD 700에 무음 PCM을 지속 공급하여
+    # 프로그램 실행 중 KO Auracast 방송을 유지한다.
+    # -----------------------------------------------------
+    # BTD700 is ALWAYS opened, whatever the admin PTT checkboxes say,
+    # because automatic emergency warnings and the original Korean microphone audio use it.
     ko_playback = None
-
-    if "ko" in selected_languages:
+    try:
         ko_playback = get_korean_auracast_playback()
-        print("[SAY:FE] KO channel enabled")
-    else:
-        print("[SAY:FE] KO channel disabled")
+        print("[SAY:FE] BTD700 channel enabled · KOREAN")
+    except Exception as error:      # nRF-only PTT must still work; BTD700 outputs then report FAILED
+        print(f"[SAY:FE] BTD700 channel UNAVAILABLE: {type(error).__name__}: {error}", flush=True)
 
-   
+    # Hugging Face tokenizer 내부 CPU 병렬화 비활성화
+    # NLLB CUDA/GPU 사용 및 TTS 병렬 실행에는 영향 없음
     env["TOKENIZERS_PARALLELISM"] = "false"
 
-    env.setdefault(
-        "CONSTRUCTION_SAFETY_TRANSLATION_DEVICE",
-        "cuda",
+    env[
+        "CONSTRUCTION_SAFETY_NLLB_MODEL"
+    ] = os.environ.get(
+        "CONSTRUCTION_SAFETY_NLLB_MODEL",
+        str(PROJECT / "models" / "nllb_600m_ct2_int8"),
     )
+
+    env[
+        "CONSTRUCTION_SAFETY_TRANSLATION_DEVICE"
+    ] = "cuda"
+
+    env[
+        "CONSTRUCTION_SAFETY_NLLB_TOKENIZER"
+    ] = str(
+        PROJECT / "models" / "nllb_tokenizer"
+    )
+
+    env[
+        "HF_HOME"
+    ] = str(CACHE_ROOT / "huggingface")
 
     env[
         "PYTHONPATH"
     ] = str(PROJECT)
 
- 
+    # GPU worker의 Fast Path 스레드는 BTD 700을 직접 열지 않는다.
+    # 전용 단방향 pipe로 WAV 경로만 보내고, 이 owner 프로세스가
+    # 기존 KoreanAuracastPlayback queue에 넣는다.
     ko_fast_path_read_fd = None
     ko_fast_path_write_fd = None
     pass_fds = ()
@@ -134,14 +209,10 @@ def main():
             for line in request_pipe:
                 if not line.strip():
                     continue
-                wav_path = Path(line.strip())
                 try:
-                    chunks = ko_playback.enqueue_wav(wav_path)
-                    print(
-                        "[KO FAST PATH IPC] "
-                        f"queued {wav_path.name} chunks={chunks}",
-                        flush=True,
-                    )
+                    outcome = handle_fast_path_request_line(line, ko_playback)
+                    if outcome.get("status") not in ("queued", "queued_general"):
+                        print(f"[BTD700 IPC] {outcome['status']}", flush=True)
                 except Exception as error:
                     print(
                         "[KO FAST PATH IPC] ERROR:",
@@ -166,7 +237,7 @@ def main():
             "GPU Worker 시작 실패"
         )
 
-  
+    # Wait until models are loaded
     while True:
         line = worker.stdout.readline()
 
@@ -188,11 +259,20 @@ def main():
     print("=" * 70)
 
     utterance = 0
+    capture_phase = "ready"
+    write_mic_state(capture_phase, mic_session_id)
 
     try:
         while True:
+            capture_request.wait()
+            capture_request.clear()
+            capture_phase = "listening"
+            write_mic_state(capture_phase, mic_session_id)
+
             # System Python + Silero VAD
             source = record_one_utterance()
+            capture_phase = "processing"
+            write_mic_state(capture_phase, mic_session_id)
 
             utterance += 1
 
@@ -210,39 +290,17 @@ def main():
                 destination,
             )
 
-            print()
-            print(
-                "한국어 원음 저장:",
-                destination,
-            )
+            # The original microphone WAV is retained so BTD700 can play Korean unchanged;
+            # the worker creates Chinese/Vietnamese speech for BIG0/BIG1.
 
-            
-            if ko_playback is not None:
-                try:
-                    ko_chunks = ko_playback.enqueue_wav(
-                        destination
-                    )
-
-                    print(
-                        "[KO AURACAST] "
-                        f"한국어 원음 queued "
-                        f"chunks={ko_chunks}"
-                    )
-
-                except Exception as error:
-                    print(
-                        "[KO AURACAST] ERROR:",
-                        error,
-                    )
-
-      
+            # Send WAV path to warm GPU worker
             worker.stdin.write(
                 str(destination) + "\n"
             )
 
             worker.stdin.flush()
 
-            
+            # Wait for this utterance to finish
             while True:
                 line = worker.stdout.readline()
 
@@ -263,8 +321,10 @@ def main():
 
             print()
             print("=" * 70)
-            print("다음 발화를 기다립니다.")
+            print("관리자 음성 입력 대기 중입니다.")
             print("=" * 70)
+            capture_phase = "ready"
+            write_mic_state(capture_phase, mic_session_id)
 
     except KeyboardInterrupt:
         print()
@@ -299,6 +359,9 @@ def main():
                 stop_korean_auracast_playback()
             except Exception:
                 pass
+
+        capture_phase = "stopped"
+        write_mic_state(capture_phase, mic_session_id)
 
 
 if __name__ == "__main__":

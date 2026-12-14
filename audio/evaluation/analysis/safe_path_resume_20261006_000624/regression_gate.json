@@ -1,0 +1,17 @@
+{
+  "baseline_failures": [
+    "test_default_process_gold_and_general_results_match_backup (test_foreign_slots.RuntimeSlotTests)",
+    "test_ko_source_and_setup_commands_unchanged (test_foreign_slots.SlotDefinitionTests)",
+    "test_legacy_nllb_functions_and_runtime_configuration_unchanged (test_translation_candidates.RemovedLanguageTests)",
+    "test_nllb_pcm_safety_and_ko_files_unchanged (test_piper_wav.PiperWavTests)"
+  ],
+  "candidate_failures": [
+    "test_default_process_gold_and_general_results_match_backup (test_foreign_slots.RuntimeSlotTests)",
+    "test_ko_source_and_setup_commands_unchanged (test_foreign_slots.SlotDefinitionTests)",
+    "test_legacy_nllb_functions_and_runtime_configuration_unchanged (test_translation_candidates.RemovedLanguageTests)",
+    "test_nllb_pcm_safety_and_ko_files_unchanged (test_piper_wav.PiperWavTests)"
+  ],
+  "new_failures": [],
+  "functional_safety_failures": [],
+  "gate_pass": true
+}

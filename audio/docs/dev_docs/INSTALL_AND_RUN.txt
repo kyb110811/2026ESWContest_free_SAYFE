@@ -1,0 +1,51 @@
+SAYFE Final Competition UI
+==========================
+
+1) 기존 파일은 그대로 둡니다.
+   - src/ui/safety_web.py
+   - run_ui_demo.sh
+
+2) 이 패키지의 새 파일만 Jetson 프로젝트에 복사합니다.
+
+   src/ui/safety_web_final.py
+     -> ~/construction_safety/src/ui/safety_web_final.py
+
+   run_ui_final.sh
+     -> ~/construction_safety/run_ui_final.sh
+
+   docs/FINAL_UI_TELEMETRY_SCHEMA.md
+     -> ~/construction_safety/docs/FINAL_UI_TELEMETRY_SCHEMA.md
+
+3) 권한 설정
+
+   cd ~/construction_safety
+   chmod +x run_ui_final.sh
+
+4) 기존 UI가 5000번 포트에서 실행 중이면 먼저 종료합니다.
+
+   pgrep -af "safety_web.py|safety_web_final.py"
+
+   필요한 PID만 확인 후 종료:
+   kill <PID>
+
+5) 결선용 UI 실행
+
+   cd ~/construction_safety
+   ./run_ui_final.sh
+
+6) 브라우저
+
+   http://127.0.0.1:5000
+
+7) 기존 UI로 즉시 복귀
+
+   결선 UI 종료 후:
+   ./run_ui_demo.sh
+
+주의
+----
+- 기존 safety_web.py/run_ui_demo.sh는 수정하지 않습니다.
+- 기존 방송 시작/종료, KOREAN/CHINESE/VIETNAMESE 선택 로직은 유지합니다.
+- Vision/Gas/Control 데이터가 아직 연결되지 않았으면 UI는 WAITING으로 표시합니다.
+- 임의의 거리/판정값을 생성하지 않습니다.
+- 기존 콜론 포함 표기는 새 UI에서 SAYFE로 변경했습니다.

@@ -1,0 +1,2 @@
+﻿completed,total_cases,benchmark_total_sec,cpu_mean_percent,cpu_peak_percent,ram_peak_mb,swap_peak_mb,gpu_mean_percent,gpu_peak_percent,tegrastats_ram_peak_mb,fallback_count,all_safe_true,failures,oom
+50,50,150.0925567259983,50.33958904109589,100.0,6045.91015625,469.0,30.69431117203564,99.0,5891.0,36,50,0,False

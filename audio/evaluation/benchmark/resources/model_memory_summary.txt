@@ -1,0 +1,18 @@
+=====================================================================================
+MODEL MEMORY STAGE BENCHMARK
+=====================================================================================
+Stage                                    RAM MB    Delta MB     SWAP MB     GPU %
+-------------------------------------------------------------------------------------
+baseline                                 2385.7         0.0       468.8       0.0
+whisper_loaded                           2609.8       224.0       468.8       0.0
+nllb_loaded                              3967.4      1581.6       468.8       0.0
+zh_tts_active                            4042.5      1656.8       468.8       0.0
+vi_tts_active                            4042.6      1656.9       468.8       0.0
+dual_tts_active                          4119.7      1734.0       468.8       0.0
+full_safe_path_after_translation         4932.3      2546.6       468.8       0.0
+
+Execution devices:
+Whisper : CUDA (whisper.cpp / ggml-cuda)
+NLLB    : CUDA / CTranslate2 int8_float16
+Piper ZH: CPU / ONNX Runtime
+Piper VI: CPU / ONNX Runtime

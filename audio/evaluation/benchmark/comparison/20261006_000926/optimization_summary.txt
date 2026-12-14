@@ -1,0 +1,26 @@
+SAYFE OPTIMIZATION SUMMARY
+========================================================================
+STT Recovery / terminology normalization
+Old benchmark: normalizer-only E2E; current: Recovery -> normalizer -> construction rules.
+Measured Corrected CER: 1.76% -> 0.77%.
+Measured Corrected WER: 12.03% -> 11.74%.
+
+Verified Translation / semantic fail-closed
+Old benchmark: safety-aware NLLB/fallback; current: guarded verified lookup before NLLB plus final semantic block.
+Verified used: 0/50; fallback used: 33/50; final safe: 40/50.
+Measured Translation wall Mean: 0.5207s -> 0.4020s.
+
+Parallel Piper / raw PCM first-ready
+Parallel --output_raw and first-ready measurement existed in the legacy baseline and remain enabled.
+Measured TTS wall Mean: 1.8470s -> 1.5222s.
+Measured Both Ready Mean: 2.8062s -> 2.3973s.
+
+NLLB CUDA / int8_float16 / preload
+These were already present in the old benchmark and remain present; they are not claimed as new A->C changes.
+
+Hardware/runtime
+Current environment records NVMe root, JetPack/L4T/CUDA and MAXN_SUPER in environment.txt.
+The old environment has no matching storage/version/power snapshot, so no isolated hardware causal claim is made.
+
+Causality limitation
+A->C is a total observed change. No fair B run exists, so individual changes are linked to their affected stage but not claimed as isolated causes.

@@ -1,0 +1,32 @@
+========================================================================
+FAST PATH LATENCY BENCHMARK
+========================================================================
+
+Event                    : GAS_DANGER
+Runs                     : 30
+Completed                : 30/30
+Failures                 : 0
+
+[ZH]
+Mean                     : 15.150 ms
+P50                      : 14.996 ms
+P95                      : 17.907 ms
+Min                      : 11.002 ms
+Max                      : 20.968 ms
+
+[VI]
+Mean                     : 35.890 ms
+P50                      : 35.637 ms
+P95                      : 38.740 ms
+Min                      : 31.915 ms
+Max                      : 41.987 ms
+
+NOTE:
+- Fast Path event 진입부터 playback worker의 첫 PCM write까지 측정.
+- 사전 생성된 ZH/VI 경고음 사용.
+- STT / NLLB / realtime Piper는 우회.
+- Bluetooth LE Audio 무선 및 수신기 자체 지연은 포함하지 않음.
+
+CSV     : benchmark/final/fast_path_30_results.csv
+SUMMARY : benchmark/final/fast_path_30_summary.txt
+========================================================================

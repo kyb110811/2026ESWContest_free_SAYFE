@@ -1,0 +1,51 @@
+﻿id,korean_original,korean_processed,chinese,vietnamese,required_concepts,checked,zh_safe,vi_safe,zh_missing,vi_missing,translation_time_sec
+N01,작업 전에 산소와 유해가스 농도를 측정해주세요,작업 전에 산소와 인체에 해로운 가스 농도를 측정해주세요,"在工作之前,请测量对人类有害的气体和氧气.","Trước khi làm việc, hãy đo mức độ khí thải gây hại cho cơ thể và oxy.",gas,True,False,False,gas,gas,1.9023
+N02,유해가스가 감지되었습니다. 즉시 작업을 중단하세요.,인체에 해로운 가스가 감지되었습니다. 작업을 즉시 멈추십시오.,发现了危害气体. 现在就停止工作.,Chúng tôi đã phát hiện được một loại khí gây hại cho cơ thể. Hãy dừng lại ngay lập tức.,stop|gas,True,True,True,,,0.709
+N03,밀폐 공간에 들어가기 전에 충분히 환기해주세요,밀폐 공간에 들어가기 전에 충분히 환기해주세요,"在进入密封空间之前,请空气充足.",Hãy thông gió đủ trước khi vào trong khu vực kín.,ventilation,True,True,True,,,0.4268
+N04,산소 농도가 낮습니다. 작업장에 들어가지 마세요.,산소 농도가 낮습니다. 작업장에 들어가지 마십시오.,低氧气. 别进工作室.,Nồng độ oxy thấp. Đừng vào phòng làm việc.,no_entry|low_oxygen,True,False,True,no_entry,,0.4845
+N05,가스 누출이 의심됩니다. 안전구역으로 대피하세요.,가스 누출이 의심됩니다. 안전구역으로 즉시 대피하십시오.,气体泄露疑似存在 现在要逃到安全区.,Có khả năng có khí thải. Hãy chạy trốn ngay lập tức đến khu an toàn.,evacuate|gas,True,True,False,,gas,0.6502
+N06,굴착기가 이동 중입니다. 작업 반경 안으로 들어가지 마세요.,굴착 장비가 이동 중입니다. 작업 반경 안으로 들어가지 마십시오.,钻机正在移动. 让你不要进入工作半径.,Máy đào đang di chuyển. Đừng vào trong vòng tròn làm việc.,no_entry,True,True,True,,,0.5816
+N07,굴착기 후방에는 접근하지 마세요,굴착 장비 후방에는 접근하지 마십시오,试着保持安全.,Đừng tiếp cận các thiết bị đào phía sau.,no_entry,True,False,True,no_entry,,0.3187
+N08,작업자가 장비 이동 경로에 있습니다. 장비를 정지하세요.,작업자가 장비 이동 경로에 있습니다. 장비를 즉시 멈추십시오.,"工人正在移动设备的路线上. 停止设备,立即停止.",Người lao động đang trên đường di chuyển thiết bị. Hãy dừng thiết bị ngay lập tức.,stop,True,True,True,,,0.6978
+N09,장비와 작업자 사이에 안전거리를 확보하세요,장비와 작업자 사이에 안전거리를 확보하세요,确保设备和员工之间安全空间.,Hãy đảm bảo khoảng cách an toàn giữa thiết bị và công nhân.,safe_distance,True,True,True,,,0.4355
+N10,중장비 작업이 끝날 때까지 위험구역에 들어가지 마세요,대형 건설 장비 작업이 끝날 때까지 위험구역에 들어가지 마십시오,"在大型建筑设备工作完成之前,不要进入危险区.",Đừng vào khu vực nguy hiểm cho đến khi công việc xây dựng lớn kết thúc.,no_entry,True,True,True,,,0.5218
+N11,고소 작업자는 안전대를 착용하세요,고소 작업자는 추락 방지용 안전대를 착용하십시오,"起诉工人,戴安全带.",Các công nhân bị cáo buộc phải đeo dây an toàn để tránh sụp đổ.,fall_protection,True,True,True,,,0.5157
+N12,안전난간이 없는 구역에 접근하지 마세요,안전난간이 없는 구역에 접근하지 마십시오,避免进入安全区.,Đừng đến nơi không an toàn.,no_entry,True,False,False,no_entry,no_entry,0.2551
+N13,상부에서 작업 중입니다. 아랫쪽으로 들어가지 마세요,위쪽 작업 구역에서 작업 중입니다. 아래쪽으로 들어가지 마십시오,我在上层工作区工作. 不要下去.,Tôi đang làm việc ở khu vực làm việc phía trên. Đừng đi xuống.,no_entry,True,False,True,no_entry,,0.5617
+N14,인양중인 하중 아래로 지나가지 마세요,들어 올리고 있는 화물 아래로 지나가지 마십시오,不要过上升的货物下面.,Đừng đi dưới những thứ đang được nâng lên,no_entry,True,True,True,,,0.3425
+N15,기계가 작동 중입니다 위험부에 손을 넣지 마세요,기계가 작동 중입니다 위험부에 손을 넣지 마세요,机器正在运行.,Máy đang hoạt động. Đừng có chạm vào phòng nguy hiểm.,hands_off,True,False,False,hands_off,hands_off,0.4112
+N16,기계를 정비하기 전에 전원을 차단하세요,기계를 정비하기 전에 전원을 완전히 차단하십시오,"在修理之前,切断电源.",Hãy tắt điện hoàn toàn trước khi sửa chữa máy.,power_off,True,True,True,,,0.3646
+N17,용접 작업 전에 주변 가연물을 제거하세요,용접 작업 전에 주변 가연물을 제거하세요,"在接之前,除掉周围的化物.",Hãy loại bỏ chất xăng xung quanh trước khi làm việc.,remove_flammable,True,False,True,remove_flammable,,0.4551
+N18,화재가 발생했습니다. 작업을 중단하고 대피하세요.,화재가 발생했습니다. 작업을 즉시 멈추십시오. 즉시 대피하십시오.,发生了火灾. 现在就停止工作. 现在就离开吧.,Một vụ cháy xảy ra. Hãy dừng lại ngay lập tức. Hãy rời khỏi đây ngay lập tức.,stop|evacuate,True,True,True,,,0.7958
+N19,감전 위험이 있습니다. 전원을 차단한 후 작업하세요.,감전 위험이 있습니다. 전원을 완전히 차단한 후 작업하십시오.,"现在,我们有了风险. 完全切断电源后,",Có nguy cơ bị viêm. Làm việc sau khi tắt điện hoàn toàn.,power_off|electric_shock,True,False,False,electric_shock,electric_shock,0.6249
+N20,허가받지 않은 작업자는 장비를 조작하지 마세요,허가받지 않은 작업자는 장비를 조작하지 마세요,"没有许可的工人,不要操纵设备.",Người lao động không được phép không được điều khiển thiết bị.,no_operation,True,True,True,,,0.4226
+J01,작업 들어가기 전에 환풍기부터 돌려주세요,작업 들어가기 전에 환기 장치부터 돌려주세요,"在开始工作之前,请把空气转回.",Hãy quay lại máy thông gió trước khi bắt đầu công việc.,ventilation,True,True,True,,,0.4233
+J02,안에 들어가기 전에 환풍기 작동하는지 확인하세요,안에 들어가기 전에 환기 장치 작동하는지 확인하십시오,"在进入之前,请检查空气设备是否正常.",Hãy kiểm tra máy thông gió hoạt động trước khi vào.,ventilation,True,True,True,,,0.4238
+J03,환풍기 끄지 말고 계속 환기하세요,환기 장치를 끄지 마십시오. 환기 장치를 계속 작동하십시오,让气候机关闭. 继续运行空气.,Đừng tắt máy thông gió. Hãy tiếp tục hoạt động máy thông gió.,ventilation|keep_ventilation_on|keep_ventilation_running,True,False,True,keep_ventilation_on,,0.6045
+J04,가스 위험이 있으니까 환풍기 먼저 켜주세요,가스 위험이 있으니까 환기 장치 먼저 켜주세요,"气体危险,请先点燃空调.","Có nguy cơ khí, nên hãy bật máy thông gió trước.",ventilation,True,False,True,ventilation,,0.4296
+J05,작업 끝날 때까지 환풍기 계속 돌려주세요,작업 끝날 때까지 환기 장치 계속 돌려주세요,"让我们继续转换空气器,直到工作结束.",Hãy tiếp tục quay máy bay khí cho đến khi công việc kết thúc.,ventilation,True,True,False,,ventilation,0.479
+J06,벽돌 자재 운반 시작하니까 통로 비워주세요,벽돌 자재 운반 시작하니까 통로 사람과 물건을 치우십시오,"石材料运输开始,请把人和物品搬走.","Chúng tôi bắt đầu vận chuyển vật liệu gạch, nên hãy dọn người và đồ đạc ra đường.",keep_clear,True,True,True,,,0.6734
+J07,저쪽 벽체 쪽으로 자재 운반해주세요,저쪽 벽체 쪽으로 자재 운반해주세요,运送材料到那边的墙体.,Hãy vận chuyển vật liệu tới phía bên kia.,,False,,,,,0.3737
+J08,자재 운반 끝나면 통로 정리해주세요,자재 운반 끝나면 통로 정리해주세요,"运输完毕后,请把路线整好.","Khi vận chuyển tài nguyên xong, hãy dọn đường đi.",,False,,,,,0.4508
+J09,오늘 콘크리트 작업이 있으니까 주변 정리하세요,오늘 콘크리트 작업이 있으니까 주변 정리하세요,"今天有混凝土工作,所以你必须把它整理起来.","Hôm nay anh phải làm việc, nên hãy dọn dẹp mọi thứ.",,False,,,,,0.5133
+J10,콘크리트 치는 곳에는 들어가지 마세요,콘크리트 치는 곳에는 들어가지 마십시오,别进入石的场所.,Đừng vào nơi đánh bê tông.,no_entry,True,True,True,,,0.3151
+J11,콘크리트 작업 전에 작업 준비 하세요,콘크리트 작업 전에 작업 준비 하세요,"在做混凝土之前,准备好工作.",Hãy chuẩn bị trước khi làm việc.,,False,,,,,0.3756
+J12,자재 운반하는 구간에 자재 쌓아두지 마세요,자재 운반하는 구간에 자재 쌓아두지 마세요,不要把物品堆在运输区.,Đừng đống vật liệu trong khu vực vận chuyển.,no_material_storage,True,False,False,no_material_storage,no_material_storage,0.3666
+J13,틀 작업 전에 작업 준비부터 하세요,틀 작업 전에 작업 준비부터 하세요,"在做之前,你必须做好准备.",Hãy chuẩn bị trước khi làm việc.,,False,,,,,0.3732
+J14,틀 주변에 사람 있는지 확인하세요,틀 주변에 사람이 있는지 확인하십시오,检查是否有人身边.,Hãy kiểm tra xem có ai ở quanh khung.,person_check,True,True,True,,,0.3504
+J15,거푸집 해체 시작하니까 아래쪽 비워주세요,콘크리트 틀 해체 시작하니까 아래쪽 사람과 물건을 치우십시오,"开始拆除混凝土,所以请把下面的人和东西都清除.","Vì chúng tôi bắt đầu phá vỡ khung bê tông, hãy dọn người và đồ đạc xuống.",keep_clear,True,True,True,,,0.6765
+J16,위에서 거푸집 해체 중이니까 들어가지 마세요,위에서 콘크리트 틀 해체 중이니까 들어가지 마십시오,"现在,我们要走进.","Ở trên, cái khung bê tông đang bị phá vỡ. Đừng vào.",no_entry,True,False,True,no_entry,,0.4658
+J17,비계 옮길 작업 준비 하세요,작업용 발판 옮길 작업 준비 하세요,"移动工作位,做好准备.",Hãy chuyển chỗ làm cho công việc.,,False,,,,,0.3744
+J18,비계 올라가기 전에 하이바 확인하세요,작업용 발판 올라가기 전에 안전모 확인하십시오,"在上升工作台前,请检查安全.",Hãy kiểm tra an toàn trước khi lên trạm.,helmet,True,False,False,helmet,helmet,0.4187
+J19,비계 밑에는 자재 두지 마세요,작업용 발판 밑에는 자재 두지 마세요,没有任何东西可以在工作板下放.,Đừng để tài liệu dưới bàn làm việc.,no_material_storage,True,False,False,no_material_storage,no_material_storage,0.3626
+J20,바닥 고르기 작업 중이니까 들어오지 마세요,바닥 평탄화 작업 중이니까 들어오지 마십시오,现在我们正在平衡地板.,Chúng tôi đang làm việc để làm cho sàn nhà bình đẳng.,no_entry,True,False,False,no_entry,no_entry,0.4057
+J21,바닥 고르기 끝날 때까지 이쪽으로 다니지 마세요,바닥 평탄화 끝날 때까지 이쪽으로 통행하지 마십시오,没有任何可能的东西.,Đừng đi qua đây cho đến khi sàn nhà được bình đẳng.,no_entry,True,False,True,no_entry,,0.3898
+J22,콘크리트 치고 바닥 고르기 들어갑니다,콘크리트 치고 바닥 평탄화 들어갑니다,接下来我们将土放到平面.,Chúng tôi đập bê tông và làm cho sàn nhà bình đẳng.,,False,,,,,0.4743
+J23,바닥 고르기 하기 전에 바닥 확인하세요,바닥 평탄화 하기 전에 바닥 확인하십시오,"在平衡之前,请检查地板.",Hãy kiểm tra sàn trước khi làm cho sàn bình đẳng.,,False,,,,,0.3942
+J24,벽체 시멘트풀칠 작업 시작합니다.,벽체 시멘트 풀 바르기 작업 시작합니다.,开始接水泥.,Bắt đầu việc lắp đặt cốc cục tường.,,False,,,,,0.3888
+J25,시멘트풀칠 중이니까 벽면 건드리지 마세요,시멘트 풀 바르기 중이니까 벽면 만지지 마십시오,"现在,我们正在水泥.","Tôi đang đổ cimento, đừng chạm vào tường.",no_touch,True,False,True,no_touch,,0.3624
+J26,벽체 쪽 자재 운반 끝나면 바닥 고르기 작업 준비하세요,벽체 쪽 자재 운반 끝나면 바닥 평탄화 작업 준비하세요,"接下来,我们将把材料运送到墙上.","Khi vận chuyển vật liệu đến bên tường xong, hãy chuẩn bị cho việc làm trũng sàn.",,False,,,,,0.5931
+J27,콘크리트 치기 전에 틀 작업 준비 다시 확인하세요,콘크리트 치기 전에 틀 작업 준비 다시 확인하십시오,"在打混凝土之前,再检查工作准备",Hãy kiểm tra lại trước khi bạn đánh vào bê tông.,,False,,,,,0.4507
+J28,거푸집 해체 들어가니까 비계 밑에 사람 없는지 확인하세요,콘크리트 틀 해체 들어가니까 작업용 발판 밑에 사람이 없는지 확인하십시오,"混凝土子已经破解,所以请确保工作板下面没有人.","Vì cái khung bê tông bị phá vỡ, hãy kiểm tra xem có ai ở dưới bàn làm việc không.",person_check,True,True,True,,,0.6965
+J29,자재 운반하는 사람들은 하이바 쓰고 통로로 이동하세요,자재 운반하는 사람들은 안전모 쓰고 통로로 이동하세요,"运送物资的人,戴安全帽,走到通道.","Những người mang đồ vật, hãy mặc áo an toàn và đi qua đường.",helmet,True,True,False,,helmet,0.5186
+J30,환풍기 돌리고 작업 준비 끝나면 작업 시작하세요,환기 장치 돌리고 작업 준비 끝나면 작업 시작하세요,"转换空气器,做完工作,就开始工作.",Hãy quay máy thông gió và làm việc khi bạn đã hoàn thành.,ventilation,True,True,True,,,0.4815

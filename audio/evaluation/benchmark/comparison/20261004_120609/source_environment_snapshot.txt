@@ -1,0 +1,41 @@
+SAYFE CANONICAL 50 BENCHMARK - PRE-RUN SNAPSHOT
+============================================================
+Snapshot date: 2026-10-04 (Asia/Seoul)
+Result directory: benchmark/comparison/20261004_120609
+
+[Source SHA256]
+c562a37f9cfa8065d4f456ea6f7c5b54975e876065eac65923f58bc2866f8f2d  src/translation/safety_guard.py
+69ca962e9016269ad11c0d7b3f721313b3207a2de6fa328633f4c610f9620769  src/translation/safety_fallback.py
+c09a6c88ecfad802f09c50611bcd83f1a3034bfb232ba991c6fca2385aaebcc0  src/translation/nllb_engine.py
+8e0fa8f72090467041053d0be409c0eeb1c9a384da612ce351859e0819cf9ce9  src/translation/safety_preprocessor.py
+ed496bcec149d0873da0d6e19bad6e23b6f8273f0ec52f512f36a590157d0bd7  src/safety/construction_rules.py
+c8a828f4c8a5ba3c990e04496f4547b4252d9f82feb5382184a235f600706ac6  src/safety/normalizer.py
+44894794ef856823e64050577ef9ac3e095a46d1ac802a594171117d55881dc9  src/stt/construction_stt_recovery.py
+6c077086608ed66bfd4a85ef4a6235e9ff6d0442d9b1922ec5b88435fa312134  src/translation/verified_site_translations.py
+97186d0e8d23d2fb17d9e46cd9775cc95daa78783c312bc19c06084d7e86d485  benchmark/new_jetson_production_comparison_50.py
+
+The same hashes were observed after the benchmark.
+
+[Environment]
+JetPack: 6.2.3+b81
+L4T: R36, revision 5.2, GCID 46426093
+CUDA: 12.6 (Build cuda_12.6.r12.6/compiler.34714021_0)
+Python: 3.10.12 (GCC 11.4.0)
+CTranslate2: 4.4.0
+Whisper backend: whisper.cpp CUDA server
+Whisper server: third_party/whisper.cpp/build_jp6_cuda126/bin/whisper-server
+Whisper model: models/ggml-small.bin
+Whisper threads: 4
+NLLB model: models/nllb_600m_ct2_int8
+NLLB tokenizer: models/nllb_tokenizer
+NLLB device: cuda
+NLLB compute type: int8_float16
+Beam size: 1
+Power mode: MAXN_SUPER (mode 2)
+
+[Canonical input]
+N01-N20: 20 WAV
+J01-J30: 30 WAV
+Total: 50 WAV
+input_sha256.csv is byte-identical to both comparison/20261004_003735
+and comparison/20261003_021555.

@@ -10,26 +10,20 @@ import subprocess
 import time
 import uuid
 from pathlib import Path
+from src.runtime_paths import PROJECT_ROOT
 
-
-PROJECT_DIR = Path(
-    os.getenv(
-        "SAYFE_PROJECT_ROOT",
-        str(Path(__file__).resolve().parents[2]),
-    )
-).resolve()
 
 WHISPER_SERVER_EXE = Path(
     os.getenv(
         "CONSTRUCTION_SAFETY_WHISPER_SERVER",
-        "whisper-server",
+        str(PROJECT_ROOT / "third_party" / "whisper.cpp" / "build_jp6_cuda126" / "bin" / "whisper-server"),
     )
 )
 
 WHISPER_MODEL = Path(
     os.getenv(
         "CONSTRUCTION_SAFETY_WHISPER_MODEL",
-        str(PROJECT_DIR / "models" / "ggml-small.bin"),
+        str(PROJECT_ROOT / "models" / "ggml-small.bin"),
     )
 )
 
@@ -50,7 +44,7 @@ WHISPER_HOST = os.getenv(
 WHISPER_PORT = int(
     os.getenv(
         "CONSTRUCTION_SAFETY_WHISPER_PORT",
-        "8080",
+    "18080",
     )
 )
 
@@ -64,6 +58,10 @@ WHISPER_TIMEOUT = float(
 _whisper_process: subprocess.Popen | None = None
 
 
+# =========================================================
+# Whisper hallucination guard
+# BridgeCast 최종본의 필터 구조를 건설안전용으로 이식
+# =========================================================
 
 HALLUCINATION_EXACT = {
     "[끝]",
@@ -104,7 +102,10 @@ def _compact_korean(
 def is_hallucination_text(
     text: str,
 ) -> bool:
-   
+    """
+    Whisper가 무음/잡음을 실제 발화처럼 생성한
+    명백한 메타성 결과를 제거한다.
+    """
 
     normalized = " ".join(
         text.strip().split()
@@ -116,7 +117,8 @@ def is_hallucination_text(
     if normalized in HALLUCINATION_EXACT:
         return True
 
-  
+    # 짧은 괄호/대괄호 메타성 출력
+    # 예: (끝), [구독&좋아요]
     if re.fullmatch(
         r"[\[\(<].{0,20}[\]\)>]",
         normalized,
@@ -130,7 +132,13 @@ def is_low_value_short_transcript(
     text: str,
     duration_seconds: float,
 ) -> bool:
-  
+    """
+    BridgeCast의 short transcript guard를
+    건설안전 키워드에 맞춰 적용한다.
+
+    2초 미만 입력은 더 엄격하게 검사하되,
+    실제 안전 핵심어가 있으면 유지한다.
+    """
 
     if duration_seconds >= 2.0:
         return False
@@ -174,7 +182,8 @@ def is_low_value_short_transcript(
     ):
         return False
 
-   
+    # BridgeCast와 동일하게 짧고 정보량이 낮은
+    # 비안전 발화 후보를 제거
     if len(
         _compact_korean(normalized)
     ) <= 12:
@@ -349,7 +358,8 @@ def _multipart_body(
     add_field("language", "ko")
     add_field("translate", "false")
 
-
+    # 건설현장 안전관리 도메인 initial prompt
+    # 전체 평가문장을 넣지 않고 핵심 용어만 제공한다.
     add_field(
         "prompt",
         (
@@ -357,8 +367,11 @@ def _multipart_body(
             "작업자, 중장비, 위험구역, 굴착기, 지게차, "
             "유해가스, 가스 누출, 산소 농도, 환기, 후앙, "
             "안전모, 안전대, 안전난간, 대피, 정지, 차단, "
-            "곰방, 가베, 공구리, 와꾸, 단도리, 나라시, "
-            "노리비끼, 바라시, 아시바, 하이바 등의 "
+            "곰방, 가베, 공구리, 가네, 나라시, 야리끼리, "
+            "오함마, 아시바, 덴고, 취부, 말비계, 달비계, "
+            "벽린제, 판넬, 작업중지, 접근금지, 보호구, 추락, "
+            "감전, 화기엄금, 용접, 타설, 양중, 조립, 해체, "
+            "와꾸, 단도리, 노리비끼, 바라시, 하이바 등의 "
             "건설안전 및 현장용어가 포함될 수 있습니다."
         ),
     )

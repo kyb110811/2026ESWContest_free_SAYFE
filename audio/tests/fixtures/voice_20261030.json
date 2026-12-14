@@ -1,0 +1,112 @@
+[
+  {
+    "input_wav": "/home/user/construction_safety/output/realtime_safe_path/ko_input/20261030_130258_293_0001.wav",
+    "stt_raw": "오늘 공구리치니까 가네 먼저 잡아라.",
+    "stt_corrected": "오늘 콘크리트를 콘크리트 타설하니까 수직·수평을 먼저 맞춰라.",
+    "zh": "今天要浇筑混凝土，先把直角和位置校准好。",
+    "vi": "Hôm nay sẽ đổ bê tông, trước tiên hãy căn chỉnh góc vuông và vị trí cho chính xác.",
+    "status": "ok",
+    "all_safe": "True",
+    "fallback_used": "False",
+    "wav_sha256": "154489d628f0c810eb9e2a9209ada27882b3a9dfc9d018dbb90b03fbfddbc33e"
+  },
+  {
+    "input_wav": "/home/user/construction_safety/output/realtime_safe_path/ko_input/20261030_130323_324_0002.wav",
+    "stt_raw": "가다식 가기를 냈어 다시 한 번 밀어",
+    "stt_corrected": "가다식 가기를 냈어 다시 한 번 밀어",
+    "zh": "",
+    "vi": "",
+    "status": "translation_blocked",
+    "all_safe": "False",
+    "fallback_used": "",
+    "wav_sha256": "17aa4d68ad0016a160ca67127c2aad6c7625967028066884112fb22fdb689902"
+  },
+  {
+    "input_wav": "/home/user/construction_safety/output/realtime_safe_path/ko_input/20261030_130334_986_0003.wav",
+    "stt_raw": "나라시가 기돌됐어, 다시 한번 밀어.",
+    "stt_corrected": "바닥 고르기가 기돌됐어, 다시 한번 밀어.",
+    "zh": "",
+    "vi": "",
+    "status": "translation_blocked",
+    "all_safe": "False",
+    "fallback_used": "",
+    "wav_sha256": "5efd1190b9383f113319abd6617371b1ceebb754b0220729d63a19918ee1ac8e"
+  },
+  {
+    "input_wav": "/home/user/construction_safety/output/realtime_safe_path/ko_input/20261030_130347_284_0004.wav",
+    "stt_raw": "나라시가기 덜 됐어. 다시 한 번 밀어.",
+    "stt_corrected": "표면 평탄화 작업 덜 됐어, 다시 한 번 밀어.",
+    "zh": "表面找平还没做好，再找平一遍。",
+    "vi": "Bề mặt vẫn chưa được làm phẳng đạt yêu cầu, hãy làm phẳng lại một lượt nữa.",
+    "status": "ok",
+    "all_safe": "True",
+    "fallback_used": "False",
+    "wav_sha256": "3ccaf1ba499bff9188bdf02bffae3de9843412152ee79a03bb79210113a04bfa"
+  },
+  {
+    "input_wav": "/home/user/construction_safety/output/realtime_safe_path/ko_input/20261030_130411_063_0005.wav",
+    "stt_raw": "굴착기, 작업, 환경안에 들어가지 마세요.",
+    "stt_corrected": "굴착기, 작업, 환경안에 들어가지 마세요.",
+    "zh": "请勿进入或靠近危险区域。",
+    "vi": "Đừng đi vào máy đào, không đi vào công việc, không đi vào môi trường.",
+    "status": "ok",
+    "all_safe": "True",
+    "fallback_used": "True",
+    "wav_sha256": "85142bfd58bb684fbdbd0c85e97389f23dfca117cecc349427d36d96db878e61"
+  },
+  {
+    "input_wav": "/home/user/construction_safety/output/realtime_safe_path/ko_input/20261030_130425_643_0006.wav",
+    "stt_raw": "골척기 작업 반경안에 들어가지 마세요.",
+    "stt_corrected": "골척기 작업 반경안에 들어가지 마세요.",
+    "zh": "让你不要进入骨工作半径.",
+    "vi": "Đừng đi vào vòng tròn của việc làm xương.",
+    "status": "ok",
+    "all_safe": "True",
+    "fallback_used": "False",
+    "wav_sha256": "988e19a7c057aa7f89718e0bb28a41e8ad5a9b40f89094f026e0057e1a653b2b"
+  },
+  {
+    "input_wav": "/home/user/construction_safety/output/realtime_safe_path/ko_input/20261030_130439_871_0007.wav",
+    "stt_raw": "화제가 발생했습니다. 작업을 준단하고 대피하세요.",
+    "stt_corrected": "화재가 발생했습니다. 작업을 준단하고 대피하세요.",
+    "zh": "发生了火灾. 现在,请你立即离开.",
+    "vi": "Một vụ cháy xảy ra. Hãy sơ tán ngay lập tức.",
+    "status": "ok",
+    "all_safe": "True",
+    "fallback_used": "True",
+    "wav_sha256": "695734f1b70fdbb70ae3b5757f7589941af7eab77025351e3a83632e9abce51e"
+  },
+  {
+    "input_wav": "/home/user/construction_safety/output/realtime_safe_path/ko_input/20261030_130454_856_0008.wav",
+    "stt_raw": "화제가 발생했습니다. 작업을 좀 단하고 대피하세요.",
+    "stt_corrected": "화재가 발생했습니다. 작업을 좀 단하고 대피하세요.",
+    "zh": "发生了火灾. 让你做点点事,然后立即离开.",
+    "vi": "Một vụ cháy xảy ra. Hãy làm việc một chút và rời khỏi đây ngay lập tức.",
+    "status": "ok",
+    "all_safe": "True",
+    "fallback_used": "False",
+    "wav_sha256": "ba5b972a76bc025be4c44c243b84716880f077884eb377e99fcd6f6dac1a769f"
+  },
+  {
+    "input_wav": "/home/user/construction_safety/output/realtime_safe_path/ko_input/20261030_130508_188_0009.wav",
+    "stt_raw": "작업 전에 안전모할 안전대를 착용하세요.",
+    "stt_corrected": "작업 전에 안전모할 안전대를 착용하세요.",
+    "zh": "",
+    "vi": "",
+    "status": "translation_blocked",
+    "all_safe": "False",
+    "fallback_used": "",
+    "wav_sha256": "c44ca13d86245a1c5dddabf8ae848277c339dd676564eced087bbb16a88dbf38"
+  },
+  {
+    "input_wav": "/home/user/construction_safety/output/realtime_safe_path/ko_input/20261030_130519_018_0010.wav",
+    "stt_raw": "작업 전에 안전모와 안전대를 착용하세요.",
+    "stt_corrected": "작업 전에 안전모와 안전대를 착용하세요.",
+    "zh": "",
+    "vi": "",
+    "status": "translation_blocked",
+    "all_safe": "False",
+    "fallback_used": "",
+    "wav_sha256": "8a859989be290df40b4710bf4f51eaf46cf5ae07a5cecc6dc4bc49312a9eb848"
+  }
+]

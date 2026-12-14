@@ -1,0 +1,51 @@
+SAY:FE external runtime dependencies (verified from active code)
+
+Python environment:
+/home/user/construction_safety/venv_gpu/bin/python3
+
+Whisper server:
+/home/user/project/whisper.cpp/build/bin/whisper-server
+
+Whisper model:
+/home/user/project/models/ggml-small.bin
+
+NLLB CTranslate2 model:
+/home/user/project/models/nllb_600m_ct2_int8
+Required model files: model.bin, config.json, shared_vocabulary.json
+
+Piper executable:
+/home/user/project/piper_linux/piper/piper
+
+Piper Chinese model/config:
+/home/user/project/piper_models/zh_CN-huayan-medium.onnx
+/home/user/project/piper_models/zh_CN-huayan-medium.onnx.json
+
+Piper Vietnamese model/config:
+/home/user/project/piper_models/vi_VN-vais1000-medium.onnx
+/home/user/project/piper_models/vi_VN-vais1000-medium.onnx.json
+
+nRF5340 serial/device requirements:
+Serial port: /dev/ttyACM0
+Serial baud: 115200
+Auracast ALSA device: plughw:CARD=Audio,DEV=0
+Broadcast names: CHINESE, VIETNAMESE
+
+BTD700 ALSA device:
+plughw:CARD=B700,DEV=0
+
+ESP32 BLE:
+Device name: ESP32C3_MQ
+MAC=AA:BB:CC:DD:EE:01
+Threshold=1000
+
+Deployment Bluetooth addresses supplied for this verified installation:
+Vision Jetson Bluetooth MAC: AA:BB:CC:DD:EE:04
+Audio Jetson Bluetooth MAC: AA:BB:CC:DD:EE:03
+Vision event RFCOMM channel: 1
+
+System commands/devices used by active code:
+/usr/bin/python3, aplay, arecord, lsof, ps
+
+Note: third_party/ is not required at runtime because CTranslate2 4.4.0 is
+installed as a complete package in venv_gpu. The pip freeze line retains its
+original local build provenance.
