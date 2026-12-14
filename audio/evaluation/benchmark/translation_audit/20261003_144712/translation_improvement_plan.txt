@@ -1,0 +1,100 @@
+SAYFE translation audit — improvement plan (analysis only)
+Source: benchmark/comparison/20261003_021555 stored CSVs and current production source
+No benchmark/model inference was run. No production file was changed.
+
+Actual production flow confirmed
+STT raw
+-> recover_construction_stt()
+-> normalize_text()
+-> normalize_construction_korean()
+-> guarded verified lookup (recovered, normalized, construction-normalized, raw)
+-> if unmatched, translate_dual_safe()
+-> preprocess_for_translation() and NLLB per semantic unit
+-> per-unit Safety Guard and source-bound fallback
+-> joined-result Safety Guard
+-> unverified_field_block_reason() outer fail-closed
+-> only a non-blocked result reaches foreign TTS
+
+Audit totals
+- 50 sentences: OK 27, MINOR_ERROR 7, MAJOR_ERROR 11, BLOCKED 5.
+- Chinese MAJOR_ERROR: 11. Vietnamese MAJOR_ERROR: 8. These counts exclude BLOCKED rows, whose raw translation quality is reported separately.
+- Guard-passed MAJOR_ERROR sentences: 11 — N12, N13, N16, J10, J12, J14, J16, J19, J21, J27, J30.
+- BLOCKED classifications: J09/J17/J20/J26/J28 are ACTUAL_TRANSLATION_ERROR. No blocked row is proven to be a pure Guard false positive from the stored evidence.
+- Verified/fuzzy usage: verified_translation_used=False for all 50 rows. Offline read-only matching of raw/recovered/corrected/processed forms found no exact, alias, normalized, or fuzzy match. Therefore this benchmark contains no evidence that Verified/Fuzzy supplied a translation.
+
+Processed Korean audit
+- Directly damaged before NLLB: N16 (정비 -> 전비), J20 (바닥 -> 바다; 들어오지 -> 뷰러오지), J28 (사람 없는지 -> 살아몁는지).
+- Meaning retained but exact rewrite weakened by punctuation/spacing: J17, J26, J27, J30.
+- Current construction term normalization itself preserved the intended glossary meaning in the remaining rows. No stored evidence proves a new meaning was introduced by normalize_construction_korean() alone.
+
+Verified/Fuzzy logic audit
+- exact match compares normalized whole sentences.
+- alias match accepts only explicit STT_ALIASES whole-sentence entries.
+- normalized match checks whole-sentence source forms.
+- restricted fuzzy requires a construction anchor, no detected semantic conflict, _same_instruction(), score >= 0.78, and candidate margin >= 0.08.
+- _has_semantic_conflict() explicitly checks up/down, first/later, and polarity for place/install, enter, use, and approach.
+- It does not explicitly enumerate inside/outside, before/after, on/off, raise/lower, exists/not-exists, people present/absent, quantity, or general condition changes. However _same_instruction() currently requires equality after a small equipment-synonym skeleton, so nonidentical conflict text is rejected in practice. The requested conflict families were not exercised because no verified/fuzzy match occurred in these 50 rows.
+
+A. P0 — immediately fix safety-meaning errors
+1) J27: prevent a precondition from becoming the commanded action.
+   Problem: "before pouring, recheck formwork preparation" became "pour concrete" in both languages.
+   Files: src/translation/safety_guard.py detect_required_concepts(); src/translation/safety_fallback.py apply_safety_fallback(); src/translation/safety_preprocessor.py phrase matching.
+   Fix type: add a before-context exclusion for concrete_pouring analogous to floor_leveling_start; require fallback to preserve target/action/sequence or use a complete source-bound candidate.
+   Speed impact: negligible rule checks; no model change.
+   IDs: J27.
+2) Preserve source target/location/condition in generic fallback.
+   Problem: no_entry and no_material_storage fallbacks passed while deleting the specific hazard area or timing.
+   Files: src/translation/safety_fallback.py; src/translation/safety_guard.py.
+   Fix type: source-bound structured fallback or refuse fallback unless target/location/condition roles validate.
+   Speed impact: small deterministic validation overhead.
+   IDs: N12, J10, J12, J16, J19, J21.
+3) Add role-aware false-negative checks.
+   Problem: marker presence passed changed actions/states.
+   Files: src/translation/safety_guard.py.
+   Fix type: validate target/action/polarity/location-direction/condition-sequence bundles, not only independent markers.
+   Speed impact: small rule-based overhead.
+   IDs: N13, J14, J30, plus fallback cases above.
+
+B. P1 — Guard false positive / false negative
+- False negatives are proven for 11 all_safe=True sentences listed above; prioritize J27, N13, J14, and generic fallback omissions.
+- Pure blocked false positives are not proven: every blocked row has at least one material translation error.
+- J20/J26 reveal a visibility gap: internal Guard was unchecked, then the outer field_semantics fail-closed blocked them. Keep fail-closed behavior while adding explicit semantic concepts so the logged reason identifies missing roles.
+- Files: src/translation/safety_guard.py; src/stt/construction_stt_recovery.py unverified_field_block_reason().
+- Speed impact: negligible.
+
+C. P2 — field terminology / Canonical Korean
+- Add only evidence-backed, context-limited recovery for N16, J20, and J28. Avoid unrestricted substring replacement.
+- Make canonical phrase matching tolerant of harmless punctuation and spacing for J17, J26, J27, J30 while preserving negative/direction/condition tokens.
+- Files: src/safety/normalizer.py; src/stt/construction_stt_recovery.py; src/translation/safety_preprocessor.py.
+- Speed impact: negligible.
+
+D. P3 — Verified Translation candidates
+- Strong candidates are repeated, safety-critical instruction families after Korean normalization is made stable: N12; N13; J10/J12/J16/J19/J21; J27; J30.
+- Blocked rows J09/J17/J20/J26/J28 should not be added as loose fuzzy entries. First repair the source Korean and then add only whole-sentence, field-confirmed translations with Guard contracts.
+- Current 50-row data proves zero Verified/Fuzzy usage, so adding candidates may improve determinism but its benefit must be measured in a later authorized benchmark.
+- Files: src/translation/verified_site_translations.py and matching field contracts, only after human approval of ZH/VI text.
+- Speed impact: likely lower latency for matched sentences because NLLB is bypassed.
+
+E. P4 — remaining pure NLLB errors
+- Clear NLLB-dominant IDs after excluding source/fallback faults: N02, N10, N11, N13, J01, J02, J06, J09, J14, J26.
+- Some rows also need Guard coverage; do not treat Guard pass as translation accuracy.
+- First address deterministic source, Guard, and fallback faults before changing the model.
+
+F. Beam 1/2/4 experiment needed now?
+NO.
+Reason: the highest-risk errors are deterministic preprocessing, Guard concept/context, and generic fallback defects, and five blocked rows include upstream Korean damage or missing field-role validation. A beam experiment now would mix these known causes with model-search effects and cannot repair J27's fallback inversion. Reconsider only after P0-P2 fixes and a separately authorized same-50 benchmark.
+
+Priority ordered by current evidence
+1. SAFETY_GUARD + SAFETY_FALLBACK: J27 action/sequence inversion and generic fallback role loss.
+2. STT_RECOVERY/NORMALIZER: N16, J20, J28 evidence-backed source repair.
+3. SAFETY_PREPROCESSOR punctuation/spacing robustness: J17, J26, J27, J30.
+4. Role-aware Guard coverage: N13, J14, J30 and all generic fallback cases.
+5. Human-approved Verified Translation expansion for recurrent safety instruction families.
+6. Remaining NLLB-only quality cases.
+7. Beam comparison only after the deterministic issues are removed.
+
+Most direct high-leverage change location
+- src/translation/safety_guard.py detect_required_concepts()/validate_translation(), paired with src/translation/safety_fallback.py apply_safety_fallback(). This pair affects J27 and six generic-fallback major errors without a model setting change.
+
+Human-review caveat
+- This audit uses stored Korean, Chinese, and Vietnamese text only. J16 Vietnamese is especially awkward and should receive bilingual human confirmation. Such uncertainty is noted rather than treated as proof that Guard safety equals translation accuracy.

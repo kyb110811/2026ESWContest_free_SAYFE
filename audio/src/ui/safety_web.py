@@ -4,24 +4,24 @@ import csv
 import os
 import signal
 import subprocess
-import sys
 import time
+from src.translation.language_support import blocked_broadcast_languages, broadcast_block_status
+
+from src.audio.foreign_slots import request_assignment
+from src.runtime_paths import OUTPUT_ROOT, PROJECT_ROOT, PYTHON_BIN, hardware_enabled
 
 app = Flask(__name__)
 
-ROOT = Path(
-    os.getenv(
-        "SAYFE_PROJECT_ROOT",
-        str(Path(__file__).resolve().parents[2]),
-    )
-).resolve()
-LOG_CSV = ROOT / "output" / "realtime_safe_path" / "safe_path_log.csv"
+ROOT = PROJECT_ROOT
+LOG_CSV = OUTPUT_ROOT / "realtime_safe_path" / "safe_path_log.csv"
 
 state = {
     "running": False,
     "languages": ["ko", "zh", "vi"],
 }
 
+# The controller is launched only by /api/start.  Keep an explicit initial
+# value so /api/state works before the first broadcast request.
 broadcast_process = None
 
 
@@ -356,17 +356,17 @@ body {
 
             <label class="language selected" id="box-ko">
                 <input type="checkbox" id="lang-ko" checked>
-                <div class="language-name">KOREAN</div>
+                <div class="language-name">KOREAN<br><small>Korean · BTD700 · KO 고정</small></div>
             </label>
 
             <label class="language selected" id="box-zh">
                 <input type="checkbox" id="lang-zh" checked>
-                <div class="language-name">CHINESE</div>
+                <div class="language-name">FOREIGN A<br><small>Chinese · nRF LEFT</small></div>
             </label>
 
             <label class="language selected" id="box-vi">
                 <input type="checkbox" id="lang-vi" checked>
-                <div class="language-name">VIETNAMESE</div>
+                <div class="language-name">FOREIGN B<br><small>Vietnamese · nRF RIGHT</small></div>
             </label>
 
         </div>
@@ -402,12 +402,12 @@ body {
         </div>
 
         <div class="translation-block" id="zhBlock">
-            <div class="language-label">CHINESE</div>
+            <div class="language-label">FOREIGN A · CHINESE · LEFT</div>
             <div class="translation" id="zhText">-</div>
         </div>
 
         <div class="translation-block" id="viBlock">
-            <div class="language-label">VIETNAMESE</div>
+            <div class="language-label">FOREIGN B · VIETNAMESE · RIGHT</div>
             <div class="translation" id="viText">-</div>
         </div>
 
@@ -556,7 +556,8 @@ async function toggleBroadcast() {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    languages: languages
+                    languages: languages,
+                    foreign_slots: {FOREIGN_A: "zh", FOREIGN_B: "vi"}
                 })
             }
         );
@@ -744,7 +745,8 @@ def index():
 
 @app.route("/api/state")
 def api_state():
-   
+    # 컨트롤러가 마이크/ALSA 오류 등으로 종료된 경우 UI가 ON AIR로
+    # 남지 않도록 실제 자식 프로세스 상태를 반영한다.
     if (
         broadcast_process is not None
         and broadcast_process.poll() is not None
@@ -794,6 +796,9 @@ def api_history():
 def api_start():
     global broadcast_process
 
+    if not hardware_enabled():
+        return jsonify({"ok": False, "error": "개발본 방송 실행은 비활성화되어 있습니다."}), 403
+
     if broadcast_process is not None and broadcast_process.poll() is None:
         return jsonify({
             "ok": False,
@@ -806,6 +811,18 @@ def api_start():
         "languages",
         ["ko", "zh", "vi"],
     )
+
+    from src.translation.language_support import invalid_language_status
+    language_error = invalid_language_status(languages)
+    if language_error:
+        return jsonify(language_error), 400
+
+    if blocked_broadcast_languages(languages):
+        return jsonify(broadcast_block_status(languages)), 400
+
+    assignment, slot_error = request_assignment(data.get("foreign_slots"))
+    if slot_error:
+        return jsonify(slot_error), 400
 
     valid = [
         lang
@@ -821,13 +838,18 @@ def api_start():
 
     env = os.environ.copy()
 
+    env["SAYFE_FOREIGN_A"] = assignment.foreign_a
+    env["SAYFE_FOREIGN_B"] = assignment.foreign_b
     env["SAYFE_LANGUAGES"] = ",".join(valid)
     env["TOKENIZERS_PARALLELISM"] = "false"
+    env["CONSTRUCTION_SAFETY_NLLB_MODEL"] = os.environ.get(
+        "CONSTRUCTION_SAFETY_NLLB_MODEL", str(ROOT / "models" / "nllb_600m_ct2_int8")
+    )
     env["CONSTRUCTION_SAFETY_TRANSLATION_DEVICE"] = "cuda"
     env["PYTHONPATH"] = str(ROOT)
 
     command = [
-        sys.executable,
+        str(PYTHON_BIN),
         str(ROOT / "scripts" / "ui_mic_controller.py"),
     ]
 
@@ -884,12 +906,13 @@ if __name__ == "__main__":
 
     print("=" * 60)
     print("SAY:FE Safety Broadcast UI")
-    print("http://0.0.0.0:5000")
+    port = int(os.environ.get("SAYFE_UI_PORT", "15000"))
+    print(f"http://127.0.0.1:{port}")
     print("=" * 60)
 
     app.run(
-        host="0.0.0.0",
-        port=5000,
+        host="0.0.0.0" if hardware_enabled() else "127.0.0.1",
+        port=port,
         debug=False,
         threaded=True,
     )

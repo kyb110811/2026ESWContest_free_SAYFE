@@ -1,0 +1,32 @@
+{
+  "verified_at": "2026-11-05T20:22:19.701544+00:00",
+  "suites": [
+    "test_control_ble_service.py",
+    "test_control_ble_health.py",
+    "test_device_health.py",
+    "test_watchdog_recovery_integration.py",
+    "test_ui_polling.py",
+    "test_broadcast_view.py",
+    "test_ui_candidate_banner.py",
+    "test_final_ui_contract.py",
+    "test_ui_state_sync.py",
+    "test_vision_watchdog_ui.py",
+    "test_gas_watchdog_ui.py",
+    "test_vision_heartbeat.py",
+    "test_vision_heartbeat_reconnect.py",
+    "test_vision_bridge.py",
+    "test_vision_reset.py",
+    "test_gas_watchdog.py",
+    "test_esp32_ble_ui_service.py",
+    "test_gas_status_fast_path.py",
+    "test_dev_runtime_paths.py",
+    "test_fast_path_ui_integration.py",
+    "test_fast_path_ui_texts.py"
+  ],
+  "tests_run": 288,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "success": true,
+  "scope": "Isolated mocks, temporary status files, local sockets, Flask API and GJS DOM harness; no live hardware"
+}

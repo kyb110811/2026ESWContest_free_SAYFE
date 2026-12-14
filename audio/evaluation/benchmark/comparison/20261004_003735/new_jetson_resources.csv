@@ -1,0 +1,2 @@
+﻿completed,total_cases,benchmark_total_sec,cpu_mean_percent,cpu_peak_percent,ram_peak_mb,swap_peak_mb,gpu_mean_percent,gpu_peak_percent,tegrastats_ram_peak_mb,fallback_count,verified_translation_count,all_safe_true,operational_translation_generated,safety_validated_pass,blocked,unchecked,tts_generated,safety_validated_completion,failures,oom,oom_note
+39,50,110.75865883500046,49.68082445576656,100.0,4924.07421875,0.25,33.781399808245446,99.0,4781.0,31,0,39,50,39,11,4,39,39,11,False,Legacy-compatible field; no kernel OOM detector was used

@@ -1,0 +1,58 @@
+================================================================================
+DUAL-LANGUAGE PIPER TTS BENCHMARK
+================================================================================
+
+[SEQUENTIAL]
+Completed             : 50/50
+Benchmark total       : 94.8253 sec
+Pair wall Mean        : 1.8963 sec
+Pair wall P50         : 1.8460 sec
+Pair wall P95         : 2.1817 sec
+
+ZH First Audio Mean   : 0.8887 sec
+ZH First Audio P50    : 0.8537 sec
+ZH First Audio P95    : 1.0383 sec
+
+VI First Audio Mean   : 1.7999 sec
+VI First Audio P50    : 1.7686 sec
+VI First Audio P95    : 2.0198 sec
+
+Both Ready Mean       : 1.7999 sec
+Both Ready P50        : 1.7686 sec
+Both Ready P95        : 2.0198 sec
+
+CPU Mean              : 43.95%
+CPU Peak              : 100.00%
+RAM Peak              : 2635.6 MB
+SWAP Peak             : 442.5 MB
+OOM                    : False
+
+[PARALLEL]
+Completed             : 50/50
+Benchmark total       : 79.7945 sec
+Pair wall Mean        : 1.5956 sec
+Pair wall P50         : 1.5317 sec
+Pair wall P95         : 2.0723 sec
+
+ZH First Audio Mean   : 1.4326 sec
+ZH First Audio P50    : 1.3969 sec
+ZH First Audio P95    : 1.8896 sec
+
+VI First Audio Mean   : 1.3357 sec
+VI First Audio P50    : 1.2942 sec
+VI First Audio P95    : 1.8212 sec
+
+Both Ready Mean       : 1.5090 sec
+Both Ready P50        : 1.4593 sec
+Both Ready P95        : 1.8968 sec
+
+CPU Mean              : 71.03%
+CPU Peak              : 100.00%
+RAM Peak              : 2773.4 MB
+SWAP Peak             : 442.5 MB
+OOM                    : False
+
+================================================================================
+PARALLEL FIRST-AUDIO IMPROVEMENT
+================================================================================
+Both-ready Mean improvement : 16.16%

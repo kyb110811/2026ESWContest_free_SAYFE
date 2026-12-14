@@ -1,3 +1,5 @@
+"""Bluetooth RFCOMM receiver for newline-framed Vision safety events."""
+
 from __future__ import annotations
 
 import json
@@ -15,6 +17,7 @@ FAST_PATH_EVENT = "WORKER_IN_EQUIPMENT_ZONE"
 
 
 class NewlineJsonDecoder:
+    """Incrementally decode zero or more JSON objects from stream chunks."""
 
     def __init__(self) -> None:
         self._buffer = b""
@@ -42,25 +45,48 @@ class NewlineJsonDecoder:
 
 def dispatch_vision_event(
     data: dict[str, Any],
-    trigger: Callable[[str], object] | None = None,
+    trigger: Callable[..., object] | None = None,
 ) -> bool:
-  
+    """Map the supported Vision event and its A/B zone onto Fast Path.
+
+    Fast Path owns the mode decision: explicit three-channel mode ignores the
+    zone and broadcasts KO/ZH/VI, while SITE A/B mode sends the selected
+    language only to the matching physical SITE slot.  Missing or malformed
+    zones keep the fail-safe legacy call, which broadcasts all three languages.
+    """
     if data.get("event") != VISION_EVENT:
         return False
 
     if trigger is None:
-      
+        # Lazy import keeps stream parsing usable on machines without audio deps.
         from src.safety.fast_path import trigger_fast_path
 
         trigger = trigger_fast_path
 
-    LOGGER.warning("[SAY:FE BT] %s -> %s", VISION_EVENT, FAST_PATH_EVENT)
-    trigger(FAST_PATH_EVENT)
+    raw_zone = data.get("zone")
+    zone = raw_zone.strip().upper() if isinstance(raw_zone, str) else ""
+    if zone in {"A", "B"}:
+        LOGGER.warning(
+            "[SAY:FE BT] %s zone=%s -> %s",
+            VISION_EVENT,
+            zone,
+            FAST_PATH_EVENT,
+        )
+        trigger(FAST_PATH_EVENT, zone=zone)
+    else:
+        if raw_zone is not None:
+            LOGGER.warning(
+                "[SAY:FE BT] invalid zone=%r; using three-language fail-safe",
+                raw_zone,
+            )
+        LOGGER.warning("[SAY:FE BT] %s -> %s", VISION_EVENT, FAST_PATH_EVENT)
+        trigger(FAST_PATH_EVENT)
     return True
 
 
 class BluetoothEventListener:
-    
+    """Restartable-client RFCOMM server running in one daemon thread."""
+
     def __init__(
         self,
         channel: int = 1,
@@ -129,7 +155,7 @@ class BluetoothEventListener:
                         pass
                     LOGGER.warning("[SAY:FE BT] client disconnected")
         except Exception:
-           
+            # Bluetooth support/permissions/bind failures cannot stop Safe Path.
             LOGGER.exception("[SAY:FE BT] listener unavailable; Safe Path continues")
         finally:
             if server is not None:

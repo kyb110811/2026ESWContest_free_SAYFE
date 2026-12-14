@@ -1,0 +1,8 @@
+﻿stage,ram_used_mb,ram_delta_mb,ram_available_mb,swap_used_mb,tegrastats_ram_mb,tegrastats_swap_mb,gpu_percent
+baseline,2385.7,0.0,5065.5,468.8,2256.0,469.0,0.0
+whisper_loaded,2609.8,224.0,4841.4,468.8,2480.0,469.0,0.0
+nllb_loaded,3967.4,1581.6,3483.9,468.8,3838.0,469.0,0.0
+zh_tts_active,4042.5,1656.8,3408.7,468.8,3913.0,469.0,0.0
+vi_tts_active,4042.6,1656.9,3408.6,468.8,3914.0,469.0,0.0
+dual_tts_active,4119.7,1734.0,3331.5,468.8,3990.0,469.0,0.0
+full_safe_path_after_translation,4932.3,2546.6,2518.9,468.8,4740.0,469.0,0.0

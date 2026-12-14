@@ -1,0 +1,60 @@
+================================================================================
+CONSTRUCTION SAFETY VOICE E2E - 50 SENTENCES
+================================================================================
+
+Completed               : 50/50
+Failures                : 0
+Benchmark total         : 150.0926 sec
+
+[STT]
+Mean                     : 0.6335 sec
+P50                      : 0.6129 sec
+P95                      : 0.7202 sec
+
+[TRANSLATION]
+Mean                     : 0.5207 sec
+P50                      : 0.4570 sec
+P95                      : 0.7029 sec
+
+[PARALLEL TTS]
+Mean                     : 1.8470 sec
+P50                      : 1.8571 sec
+P95                      : 2.2741 sec
+
+[E2E FIRST AUDIO - ZH]
+Mean                     : 2.7043 sec
+P50                      : 2.6382 sec
+P95                      : 3.1675 sec
+
+[E2E FIRST AUDIO - VI]
+Mean                     : 2.6766 sec
+P50                      : 2.5914 sec
+P95                      : 3.2362 sec
+
+[E2E BOTH LANGUAGES READY]
+Mean                     : 2.8062 sec
+P50                      : 2.7434 sec
+P95                      : 3.2668 sec
+
+[E2E COMPLETE]
+Mean                     : 3.0016 sec
+P50                      : 2.9180 sec
+P95                      : 3.6798 sec
+
+[SAFETY]
+Fallback used            : 36/50
+Final all_safe=True      : 50/50
+
+[RESOURCES]
+CPU Mean                 : 50.34%
+CPU Peak                 : 100.00%
+GPU Mean                 : 30.69%
+GPU Peak                 : 99.00%
+RAM Peak (psutil)        : 6045.9 MB
+RAM Peak (tegrastats)    : 5891.0 MB
+SWAP Peak                : 469.0 MB
+OOM                      : False
+
+NOTE:
+- 본 E2E는 이미 녹음된 WAV 입력 시점부터 외국어 TTS 출력까지의 Post-Utterance 처리 지연이다.
+- 실제 마이크/VAD 환경의 발화 시작부터의 전체 지연은 실시간 통합 단계에서 별도로 측정한다.

@@ -1,0 +1,65 @@
+{
+  "time_utc": "2026-11-05T19:52:13.722415+00:00",
+  "scope": "Existing model-free STT recovery/translation semantic checks. Backend imports and inference are existing test doubles; no actual model inference, devices, network or production writes.",
+  "suites": [
+    "test_field_semantics_regression.py",
+    "test_construction_stt_recovery.py",
+    "test_voice_20261030_regression.py",
+    "test_translation_candidates.py",
+    "test_translation_history.py",
+    "test_safe_path_final_semantics.py",
+    "test_priority1_stop_evacuate_gas_leak.py",
+    "test_safety_fallback_phase2_roles.py",
+    "test_safety_fallback_phase4b_roles.py",
+    "test_safety_guard_phase1_roles.py",
+    "test_safety_guard_phase3_b1_conditions.py",
+    "test_safety_guard_phase4a_semantics.py",
+    "test_translation_semantic_guard.py",
+    "test_phase3b2_full_sentence_fallback.py",
+    "test_stale_general_discard.py",
+    "test_offline_free_safety_regression.py"
+  ],
+  "tests_run": 408,
+  "failures": [],
+  "errors": [],
+  "skips": [],
+  "excluded_unavailable_legacy_checks": [
+    {
+      "test": "test_construction_stt_recovery.ConstructionSttRecoveryTests.test_gold1_confirmed_microphone_wavs_recover_without_changing_existing_match",
+      "reason": "Historical output/gold22_live WAV/result fixture is absent from both original and copied project trees."
+    },
+    {
+      "test": "test_translation_candidates.RemovedLanguageTests.test_legacy_nllb_functions_and_runtime_configuration_unchanged",
+      "reason": "Historical output/th_replacement/backup_path.txt is absent from original/copied project tree; no historical migration snapshot was invented."
+    },
+    {
+      "test": "test_translation_candidates.RemovedLanguageTests.test_removed_api_language_or_slot_never_launches",
+      "reason": "Historical output/th_replacement/backup_path.txt is absent from original/copied project tree; no historical migration snapshot was invented."
+    },
+    {
+      "test": "test_translation_candidates.RemovedLanguageTests.test_removed_code_is_not_translation_or_capability_language",
+      "reason": "Historical output/th_replacement/backup_path.txt is absent from original/copied project tree; no historical migration snapshot was invented."
+    },
+    {
+      "test": "test_translation_candidates.RemovedLanguageTests.test_removed_worker_controller_and_tts_requests_rejected",
+      "reason": "Historical output/th_replacement/backup_path.txt is absent from original/copied project tree; no historical migration snapshot was invented."
+    },
+    {
+      "test": "test_translation_candidates.UnsupportedBroadcastTests.test_api_rejects_text_only_selections_without_launch",
+      "reason": "Legacy safety_web API test predates hardware gate and lacks its mock; current safety_web_final PTT tests are verified separately."
+    },
+    {
+      "test": "test_translation_candidates.UnsupportedBroadcastTests.test_direct_worker_and_controller_reject_before_startup",
+      "reason": "Legacy AST-only test omits require_hardware_enabled from extracted function namespace; current final entry-point gate tests are verified separately."
+    },
+    {
+      "test": "test_translation_candidates.UnsupportedBroadcastTests.test_existing_ui_language_selections",
+      "reason": "Legacy safety_web API test predates hardware gate and lacks its mock; current safety_web_final PTT tests are verified separately."
+    },
+    {
+      "test": "test_offline_free_safety_regression.OfflineFreeSafetyRegressionTests.test_recorded_wav_hashes_match_copied_fixture",
+      "reason": "Historical production WAV absolute paths are intentionally not mounted in isolated runner; recorded text and synthetic guard tests remain included."
+    }
+  ],
+  "success": true
+}

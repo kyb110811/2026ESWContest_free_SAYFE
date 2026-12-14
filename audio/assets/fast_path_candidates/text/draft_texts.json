@@ -1,0 +1,13 @@
+{
+  "status": "DRAFT - pending review; do not auto-translate or edit without approval",
+  "EXPLOSION": {
+    "ko": "경고! 폭발로 의심되는 소리가 감지되었습니다. 즉시 작업을 중단하고 안전한 장소로 대피하십시오.",
+    "zh": "警告！检测到疑似爆炸声。请立即停止作业，撤离至安全区域。",
+    "vi": "Cảnh báo! Đã phát hiện âm thanh nghi là tiếng nổ. Hãy lập tức dừng công việc và sơ tán đến khu vực an toàn."
+  },
+  "SIREN": {
+    "ko": "주의! 현장 경보음이 감지되었습니다. 작업을 중단하고 안전관리자의 안내를 확인하십시오.",
+    "zh": "注意！检测到现场警报声。请停止作业，并确认现场安全管理人员的指示。",
+    "vi": "Chú ý! Đã phát hiện âm thanh cảnh báo tại công trường. Hãy dừng công việc và kiểm tra hướng dẫn của cán bộ an toàn."
+  }
+}

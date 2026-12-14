@@ -1,0 +1,57 @@
+{
+  "engine": "GJS",
+  "scope": "Extracted production JavaScript with deterministic DOM/fetch/timers; no browser layout or hardware",
+  "production": "/work/source/src/ui/safety_web_final.py",
+  "passed": 12,
+  "total": 12,
+  "cases": [
+    {
+      "name": "normal → fault → normal retains hazard and historical flags",
+      "passed": true
+    },
+    {
+      "name": "network error makes all cards/pills unknown, preserves hazard, then recovers",
+      "passed": true
+    },
+    {
+      "name": "HTTP errors never render their body",
+      "passed": true
+    },
+    {
+      "name": "invalid JSON and invalid schemas cannot preserve stale health",
+      "passed": true
+    },
+    {
+      "name": "partial nested responses cannot clear the existing hazard before rejection",
+      "passed": true
+    },
+    {
+      "name": "actual Flask API and production broadcast modes validate and render",
+      "passed": true
+    },
+    {
+      "name": "single flight suppresses overlapping polls and times out ignored abort",
+      "passed": true
+    },
+    {
+      "name": "late failed-generation success never overwrites newer recovered state",
+      "passed": true
+    },
+    {
+      "name": "stalled JSON body times out, releases gate, ignores late body",
+      "passed": true
+    },
+    {
+      "name": "old completion cannot release the gate for a newer pending poll",
+      "passed": true
+    },
+    {
+      "name": "Audio unknown and fault remain explicit instead of becoming standby",
+      "passed": true
+    },
+    {
+      "name": "repeated failures and recovery leave no timers or control requests",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Model-free / device-free unit tests need only: Flask stack + numpy (see requirements.txt) and the standard library.
+# The isolated runner (workspace_launcher/RUN_ISOLATED.sh) additionally uses: bubblewrap (/usr/bin/bwrap), gjs, coreutils.
+Flask==3.0.3
+numpy==1.24.4

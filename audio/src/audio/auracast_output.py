@@ -1,3 +1,11 @@
+"""Non-blocking foreign-slot PCM delivery for the nRF5340 transmitter.
+
+The nRF5340 USB audio interface receives one S16_LE stereo stream:
+left is FOREIGN_A and right is FOREIGN_B (default languages: ZH / VI).
+Each slot has its own PCM queue.  The mixer never waits for a matching
+WAV: when one queue has audio, the other stereo channel is filled with silence.
+"""
+
 from __future__ import annotations
 
 import json
@@ -12,6 +20,11 @@ from typing import Callable, Literal
 
 import numpy as np
 
+from src.audio.foreign_slots import (
+    FOREIGN_A, FOREIGN_B, FOREIGN_SLOTS, DEFAULT_FOREIGN_SLOTS,
+    ForeignSlotAssignment, assignment_error, runtime_assignment,
+)
+
 
 TARGET_RATE = 48000
 NRF_DEVICE = "plughw:CARD=Audio,DEV=0"
@@ -20,6 +33,7 @@ PCM_FRAMES_PER_CHUNK = TARGET_RATE * PCM_CHUNK_MS // 1000
 PCM_CHUNK_BYTES = PCM_FRAMES_PER_CHUNK * 2
 SILENCE_MONO = b"\x00" * PCM_CHUNK_BYTES
 Language = Literal["zh", "vi"]
+Route = Literal["zh", "vi", "FOREIGN_A", "FOREIGN_B"]
 
 
 def _load_mono_16bit(path: Path) -> tuple[np.ndarray, int]:
@@ -34,7 +48,7 @@ def _load_mono_16bit(path: Path) -> tuple[np.ndarray, int]:
 
     audio = np.frombuffer(frames, dtype=np.int16)
     if channels == 2:
-        
+        # Piper is mono today, but retain the previous down-mix behaviour.
         audio = audio.reshape(-1, 2).mean(axis=1).astype(np.int16)
     elif channels != 1:
         raise RuntimeError(f"Unsupported channel count: {channels}")
@@ -53,7 +67,7 @@ def _resample(audio: np.ndarray, src_rate: int) -> np.ndarray:
 
 
 def wav_to_pcm_chunks(path: Path) -> list[bytes]:
-    
+    """Convert one completed Piper WAV into fixed-duration mono PCM chunks."""
     audio, rate = _load_mono_16bit(path)
     audio = _resample(audio, rate)
     if len(audio) == 0:
@@ -67,7 +81,7 @@ def wav_to_pcm_chunks(path: Path) -> list[bytes]:
 
 
 def _piper_sample_rate(config_path: Path) -> int:
-   
+    """Read Piper's native raw-output rate from its model configuration."""
     with config_path.open(encoding="utf-8") as config_file:
         config = json.load(config_file)
     try:
@@ -77,7 +91,7 @@ def _piper_sample_rate(config_path: Path) -> int:
 
 
 class _StreamingResampler:
-   
+    """Small stateful linear resampler that emits PCM before stdout closes."""
 
     def __init__(self, source_rate: int) -> None:
         if source_rate <= 0:
@@ -133,29 +147,45 @@ class _StreamingResampler:
 
 
 class AuracastPlaybackQueue:
- 
+    """One asynchronous stereo playback worker with independent FOREIGN_A and FOREIGN_B queues."""
+
     def __init__(
         self,
         *,
         device: str = NRF_DEVICE,
         max_queue_seconds: float = 30.0,
         sink: Callable[[bytes], None] | None = None,
+        slot_assignment: ForeignSlotAssignment = DEFAULT_FOREIGN_SLOTS,
     ) -> None:
+        error = assignment_error(slot_assignment, require_default=sink is None)
+        if error:
+            raise ValueError(error["status"])
+        self.slot_assignment = slot_assignment
         max_chunks = max(1, round(max_queue_seconds * 1000 / PCM_CHUNK_MS))
-       
-        self.zh_pcm_queue: queue.Queue[bytes] = queue.Queue(maxsize=max_chunks)
-        self.vi_pcm_queue: queue.Queue[bytes] = queue.Queue(maxsize=max_chunks)
+        # These are intentionally separate queues: neither producer/consumer
+        # needs a completed WAV or a queue item from the other language.
+        self.foreign_a_pcm_queue: queue.Queue[bytes] = queue.Queue(maxsize=max_chunks)
+        self.foreign_b_pcm_queue: queue.Queue[bytes] = queue.Queue(maxsize=max_chunks)
+        self._slot_queues = {
+            FOREIGN_A: self.foreign_a_pcm_queue, FOREIGN_B: self.foreign_b_pcm_queue,
+        }
         self._device = device
         self._sink = sink
         self._condition = threading.Condition()
         self._stopping = False
         self._stop_event = threading.Event()
         self._process: subprocess.Popen[bytes] | None = None
-        self._first_get = {"zh": False, "vi": False}
-        self._first_write = {"zh": False, "vi": False}
-        self._first_put = {"zh": False, "vi": False}
+        self._first_get = {slot: False for slot in FOREIGN_SLOTS}
+        self._first_write = {slot: False for slot in FOREIGN_SLOTS}
+        self._first_put = {slot: False for slot in FOREIGN_SLOTS}
+        # Observers armed by Fast Path: called once with the wall-clock time of the next write
+        # that carries real (non-silence) PCM.  Pure observation; output is unchanged.
+        self._write_watchers: list[Callable[[float, bool, bool], None]] = []
 
-       
+        # Fast Path preemption generation.
+        # Safe Path producer는 시작 시 generation을 기억하고,
+        # Fast Path가 generation을 증가시키면 기존 producer의
+        # 이후 PCM은 자동으로 폐기된다.
         self._generation = 0
 
         self._thread = threading.Thread(
@@ -163,11 +193,22 @@ class AuracastPlaybackQueue:
         )
         self._thread.start()
 
-    def enqueue_wav(self, language: Language, wav_path: Path) -> int:
-      
+    @property
+    def zh_pcm_queue(self):
+        """Legacy language alias; physical routing belongs to the slot."""
+        return self._slot_queues[self.slot_assignment.slot_for("zh")]
+
+    @property
+    def vi_pcm_queue(self):
+        return self._slot_queues[self.slot_assignment.slot_for("vi")]
+
+    def enqueue_wav(self, language: Route, wav_path: Path) -> int:
+        """Queue one language as soon as its TTS file exists; never wait for peer."""
+        language = self._resolve_slot(language)
         chunks = wav_to_pcm_chunks(wav_path)
         pcm_queue = self._queue_for(language)
-      
+        # Reject a whole utterance before adding any of it.  This bound prevents
+        # unbounded latency/memory growth during rapid consecutive speech.
         if pcm_queue.qsize() + len(chunks) > pcm_queue.maxsize:
             raise RuntimeError(f"{language} PCM queue full; utterance not queued")
         for chunk in chunks:
@@ -176,7 +217,7 @@ class AuracastPlaybackQueue:
 
     def stream_piper(
         self,
-        language: Language,
+        language: Route,
         text: str,
         *,
         piper: Path,
@@ -185,11 +226,16 @@ class AuracastPlaybackQueue:
         wav_path: Path | None = None,
         env: dict[str, str] | None = None,
     ) -> tuple[float, int]:
-       
+        """Stream one Piper ``--output_raw`` process directly to its PCM queue.
+
+        ``wav_path`` is optional archival output.  It is written while stdout is
+        read, so saving the WAV never forms a playback barrier.
+        """
+        language = self._resolve_slot(language)
         source_rate = _piper_sample_rate(config)
         started = time.perf_counter()
 
-        
+        # Safe Path TTS 시작 시점의 generation을 저장한다.
         generation = self.current_generation()
 
         self._begin_utterance(language, started)
@@ -236,14 +282,19 @@ class AuracastPlaybackQueue:
 
     def stream_raw_pcm(
         self,
-        language: Language,
+        language: Route,
         raw_stream: object,
         source_rate: int,
         wav_writer: wave.Wave_write | None = None,
         *,
         generation: int | None = None,
     ) -> int:
-       
+        """Read raw mono S16_LE incrementally and enqueue fixed playback frames.
+
+        This public seam also makes the no-barrier streaming behaviour testable
+        without Piper hardware/models.
+        """
+        language = self._resolve_slot(language)
         resampler = _StreamingResampler(source_rate)
         pending = bytearray()
         trailing = b""
@@ -271,7 +322,8 @@ class AuracastPlaybackQueue:
                 )
                 del pending[:PCM_CHUNK_BYTES]
 
-               
+                # Fast Path 선점으로 generation이 바뀌면
+                # 기존 Safe Path의 남은 PCM은 폐기한다.
                 if (
                     generation is not None
                     and generation != self.current_generation()
@@ -310,21 +362,29 @@ class AuracastPlaybackQueue:
         return chunks
 
     def pending_chunks(self) -> dict[str, int]:
-        return {"zh": self.zh_pcm_queue.qsize(), "vi": self.vi_pcm_queue.qsize()}
+        """Legacy language-keyed status; slot-keyed status is also available."""
+        return {self.slot_assignment.language_for(slot): pcm_queue.qsize()
+                for slot, pcm_queue in self._slot_queues.items()}
+
+    def pending_slot_chunks(self) -> dict[str, int]:
+        return {slot: pcm_queue.qsize() for slot, pcm_queue in self._slot_queues.items()}
 
     def current_generation(self) -> int:
         with self._condition:
             return self._generation
 
     def preempt(self) -> int:
-        
+        """
+        Immediately invalidate current Safe Path producers and
+        discard queued ZH/VI PCM before a Fast Path alert.
+        """
         with self._condition:
             self._generation += 1
             generation = self._generation
 
             cleared = {}
 
-            for language in ("zh", "vi"):
+            for language in FOREIGN_SLOTS:
                 pcm_queue = self._queue_for(language)
                 count = 0
 
@@ -335,7 +395,7 @@ class AuracastPlaybackQueue:
                     except queue.Empty:
                         break
 
-                cleared[language] = count
+                cleared[self.slot_assignment.language_for(language)] = count
 
                 self._first_put[language] = False
                 self._first_get[language] = False
@@ -343,17 +403,18 @@ class AuracastPlaybackQueue:
 
             self._condition.notify_all()
 
+        cleared_summary = " ".join(
+            f"cleared_{language}={count}" for language, count in cleared.items()
+        )
         print(
-            f"[AURACAST PREEMPT] generation={generation} "
-            f"cleared_zh={cleared['zh']} "
-            f"cleared_vi={cleared['vi']}",
+            f"[AURACAST PREEMPT] generation={generation} {cleared_summary}",
             flush=True,
         )
 
         return generation
 
     def stop(self) -> None:
-      
+        """Stop promptly; no worker join can deadlock on an ALSA write."""
         with self._condition:
             self._stopping = True
             self._condition.notify_all()
@@ -361,16 +422,29 @@ class AuracastPlaybackQueue:
         self._close_process()
         self._thread.join(timeout=2)
 
-    def _queue_for(self, language: Language) -> queue.Queue[bytes]:
-        if language == "zh":
-            return self.zh_pcm_queue
-        if language == "vi":
-            return self.vi_pcm_queue
-        raise ValueError(f"Unsupported Auracast language: {language}")
+    def _resolve_slot(self, route):
+        if route in FOREIGN_SLOTS:
+            return route
+        return self.slot_assignment.slot_for(route)
 
-    def _put_chunk(self, language: Language, chunk: bytes, *, block: bool = True) -> None:
+    def _queue_for(self, language: Route) -> queue.Queue[bytes]:
+        return self._slot_queues[self._resolve_slot(language)]
+
+    def enqueue_slot_wav(self, slot, wav_path):
+        if slot not in FOREIGN_SLOTS:
+            raise ValueError(f"Unknown foreign slot: {slot}")
+        return self.enqueue_wav(slot, wav_path)
+
+    def stream_slot_piper(self, slot, text, **kwargs):
+        if slot not in FOREIGN_SLOTS:
+            raise ValueError(f"Unknown foreign slot: {slot}")
+        return self.stream_piper(slot, text, **kwargs)
+
+    def _put_chunk(self, language: Route, chunk: bytes, *, block: bool = True) -> None:
+        language = self._resolve_slot(language)
         pcm_queue = self._queue_for(language)
         if block:
+            # Keep producers bounded without making shutdown wait on a full queue.
             while not self._stopping:
                 try:
                     pcm_queue.put(chunk, timeout=0.1)
@@ -387,20 +461,22 @@ class AuracastPlaybackQueue:
         with self._condition:
             self._condition.notify()
 
-    def _begin_utterance(self, language: Language, started: float) -> None:
-       
+    def _begin_utterance(self, language: Route, started: float) -> None:
+        language = self._resolve_slot(language)
+        # These markers are per TTS request (not merely per application run).
         with self._condition:
             self._first_put[language] = False
             self._first_get[language] = False
             self._first_write[language] = False
         self._log_timestamp(language, "TTS_START", started)
 
-    @staticmethod
-    def _log_timestamp(language: Language, event: str, when: float | None = None) -> None:
+    def _log_timestamp(self, language: Route, event: str, when: float | None = None) -> None:
+        language = self.slot_assignment.language_for(self._resolve_slot(language))
         stamp = time.perf_counter() if when is None else when
         print(f"[AURACAST][{language.upper()}] {event}={stamp:.6f}", flush=True)
 
-    def _take_or_silence(self, language: Language) -> bytes:
+    def _take_or_silence(self, language: Route) -> bytes:
+        language = self._resolve_slot(language)
         pcm_queue = self._queue_for(language)
         try:
             chunk = pcm_queue.get_nowait()
@@ -414,29 +490,58 @@ class AuracastPlaybackQueue:
     def _consume(self) -> None:
         while True:
             with self._condition:
-                while (not self._stopping and self.zh_pcm_queue.empty()
-                       and self.vi_pcm_queue.empty()):
+                while (not self._stopping and self.foreign_a_pcm_queue.empty()
+                       and self.foreign_b_pcm_queue.empty()
+                       and not self._playback_process_running()):
                     self._condition.wait()
                 if self._stopping:
                     return
 
-            
-            zh = self._take_or_silence("zh")
-            vi = self._take_or_silence("vi")
+            # LEFT = FOREIGN_A, RIGHT = FOREIGN_B, independent of language.  An empty queue is
+            # explicitly silence, not a barrier for the populated queue.
+            foreign_a = self._take_or_silence(FOREIGN_A)
+            foreign_b = self._take_or_silence(FOREIGN_B)
             stereo = np.column_stack((
-                np.frombuffer(zh, dtype="<i2"),
-                np.frombuffer(vi, dtype="<i2"),
+                np.frombuffer(foreign_a, dtype="<i2"),
+                np.frombuffer(foreign_b, dtype="<i2"),
             )).astype("<i2", copy=False).tobytes()
-            self._write(stereo, zh != SILENCE_MONO, vi != SILENCE_MONO)
+            self._write(stereo, foreign_a != SILENCE_MONO, foreign_b != SILENCE_MONO)
+            # Keep ALSA's pipe close to real time.  Besides bounding latency,
+            # this lets an independently arriving peer PCM chunk join on the
+            # following 20 ms frame instead of being hidden behind a large pipe
+            # buffer of silence.
             self._stop_event.wait(PCM_CHUNK_MS / 1000)
 
-    def _write(self, stereo: bytes, has_zh: bool, has_vi: bool) -> None:
-        for language, has_pcm in (("zh", has_zh), ("vi", has_vi)):
+    def _playback_process_running(self) -> bool:
+        """Return whether an ALSA stream needs its next real-time PCM frame."""
+        return (self._sink is None and self._process is not None
+                and self._process.poll() is None)
+
+    def watch_first_write(self, callback: Callable[[float, bool, bool], None]) -> None:
+        """Call ``callback(wall_time, has_a, has_b)`` once, right after the next real-PCM write."""
+        with self._condition:
+            self._write_watchers.append(callback)
+
+    def _notify_write_watchers(self, has_a: bool, has_b: bool) -> None:
+        if not (has_a or has_b) or not self._write_watchers:
+            return
+        with self._condition:
+            watchers, self._write_watchers = self._write_watchers, []
+        stamp = time.time()
+        for callback in watchers:
+            try:
+                callback(stamp, has_a, has_b)
+            except Exception:  # noqa: BLE001 - observation must never stop playback
+                pass
+
+    def _write(self, stereo: bytes, has_a: bool, has_b: bool) -> None:
+        for language, has_pcm in ((FOREIGN_A, has_a), (FOREIGN_B, has_b)):
             if has_pcm and not self._first_write[language]:
                 self._first_write[language] = True
                 self._log_timestamp(language, "PLAYBACK_FIRST_WRITE")
         if self._sink is not None:
             self._sink(stereo)
+            self._notify_write_watchers(has_a, has_b)
             return
         try:
             if self._process is None or self._process.poll() is not None:
@@ -452,6 +557,7 @@ class AuracastPlaybackQueue:
                 raise RuntimeError("aplay stdin unavailable")
             self._process.stdin.write(stereo)
             self._process.stdin.flush()
+            self._notify_write_watchers(has_a, has_b)
         except (BrokenPipeError, OSError, RuntimeError) as exc:
             # Playback failure must not kill STT/translation or strand its worker.
             print(f"Auracast playback error: {exc}", flush=True)
@@ -477,11 +583,14 @@ _shared_lock = threading.Lock()
 
 
 def get_auracast_playback() -> AuracastPlaybackQueue:
-   
+    """Return the process-wide asynchronous FOREIGN_A/B playback queue."""
     global _shared_playback
     with _shared_lock:
         if _shared_playback is None:
-            _shared_playback = AuracastPlaybackQueue()
+            assignment, error = runtime_assignment()
+            if error:
+                raise ValueError(error["status"])
+            _shared_playback = AuracastPlaybackQueue(slot_assignment=assignment)
         return _shared_playback
 
 
@@ -494,7 +603,11 @@ def stop_auracast_playback() -> None:
 
 
 def play_zh_vi(zh_wav: Path, vi_wav: Path) -> tuple[Path, Path]:
-   
+    """Legacy API kept for archived launch scripts; it is now non-blocking.
+
+    New code must enqueue each language from its own TTS completion callback so
+    it does not wait for both arguments to exist.
+    """
     playback = get_auracast_playback()
     playback.enqueue_wav("zh", zh_wav)
     playback.enqueue_wav("vi", vi_wav)

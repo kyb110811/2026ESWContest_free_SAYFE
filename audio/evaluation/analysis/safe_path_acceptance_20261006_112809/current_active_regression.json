@@ -1,0 +1,12 @@
+{
+  "total": 529,
+  "pass": 525,
+  "fail": 4,
+  "failure_ids": [
+    "test_legacy_nllb_functions_and_runtime_configuration_unchanged (test_translation_candidates.RemovedLanguageTests)",
+    "test_default_process_gold_and_general_results_match_backup (test_foreign_slots.RuntimeSlotTests)",
+    "test_ko_source_and_setup_commands_unchanged (test_foreign_slots.SlotDefinitionTests)",
+    "test_nllb_pcm_safety_and_ko_files_unchanged (test_piper_wav.PiperWavTests)"
+  ],
+  "functional_safety_failures": []
+}

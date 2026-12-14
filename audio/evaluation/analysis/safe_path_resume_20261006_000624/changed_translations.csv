@@ -1,0 +1,5 @@
+id,language,before,after,regression,notes
+N04,zh,氧气浓度过低。 不要进入工作室.,氧气浓度过低。 请勿进入作业区域。,False,작업장 범위를 작위 구역/작업 구역으로 보존; 사무실로 축소하지 않음
+N04,vi,Nó có hàm lượng oxy thấp. Đừng vào phòng làm việc.,Nó có hàm lượng oxy thấp. Không được vào khu vực làm việc.,False,작업장 범위를 작위 구역/작업 구역으로 보존; 사무실로 축소하지 않음
+N10,vi,Đừng vào khu vực nguy hiểm cho đến khi công việc xây dựng lớn kết thúc.,Không được vào khu vực nguy hiểm cho đến khi hoạt động của máy móc hạng nặng kết thúc.,False,중장비 동작 종료까지 위험구역 진입금지의 대상·행동·극성·조건을 보존
+N14,vi,Đừng đi dưới những thứ đang được nâng lên.,Không được đi qua khu vực phía dưới.,True,NEW SEMANTIC REGRESSION: 인양 중인 하중/그 하부 관계가 일반 하부 구역으로 축소. Guard PASS 및 TTS 파일 생성. 정상 raw 후보가 새 정규식에 거부된 뒤 불완전 fallback으로 교체됨.

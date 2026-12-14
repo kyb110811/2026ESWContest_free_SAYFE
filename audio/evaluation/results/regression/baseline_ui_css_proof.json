@@ -1,0 +1,52 @@
+{
+  "baseline_origin": "/home/user/SAYFE_ZONE_ROUTING_DEV_20261105",
+  "method": "Read-only copies of original source/tests checked in isolated runner; original code not executed",
+  "css_identical_to_original": true,
+  "css_sha256": "34422072af9d593be2f181758a76d231775ed451bf6a0272fc188e5088a505b9",
+  "original_file_sha256": {
+    "safety_web_final.py": "23529a397b0979252b64a637d4307c1577577a560a3f487c50b4c089e2373b07",
+    "test_fast_path_ui_texts.py": "ba16dacf9aec8812010467cad31d23dee239bd4314c7b872bc26f34982bdb806",
+    "test_final_ui_contract.py": "dd58413b6bf842170d039adeecd0493e813f7f11e1d4ae52f929bec2974a733c"
+  },
+  "original_tests_equal_to_development_before_correction": {
+    "test_final_ui_contract.py": true,
+    "test_fast_path_ui_texts.py": true
+  },
+  "preexisting_mismatches": [
+    {
+      "test": "test_final_ui_contract.py",
+      "selector": ".app",
+      "old_assertion": "grid-template-rows: auto auto",
+      "original_css_rule": "min-height: 100vh; padding: 10px 16px 12px; display: grid; grid-template-rows: auto minmax(min-content, 1fr); gap: 10px;",
+      "old_assertion_passes_on_original": false
+    },
+    {
+      "test": "test_fast_path_ui_texts.py",
+      "selector": ".app",
+      "old_assertion": "grid-template-rows: auto auto",
+      "original_css_rule": "min-height: 100vh; padding: 10px 16px 12px; display: grid; grid-template-rows: auto minmax(min-content, 1fr); gap: 10px;",
+      "old_assertion_passes_on_original": false
+    },
+    {
+      "test": "test_fast_path_ui_texts.py",
+      "selector": ".main-card",
+      "old_assertion": "align-self: start",
+      "original_css_rule": "grid-column: 1; grid-row: 1; padding: 0; display: flex; flex-direction: column; overflow: visible; border: 3px solid var(--line);",
+      "old_assertion_passes_on_original": false
+    },
+    {
+      "test": "test_fast_path_ui_texts.py",
+      "selector": ".main-band",
+      "old_assertion": "flex: 0 0 auto",
+      "original_css_rule": "flex: 1 1 auto; justify-content: center; border-radius: 11px 11px 0 0; padding: 10px 24px 12px; background: #e2e8f0; color: #1e293b; display: flex; flex-direction: column; gap: 6px;",
+      "old_assertion_passes_on_original": false
+    },
+    {
+      "test": "test_fast_path_ui_texts.py",
+      "selector": ":root --fs-text",
+      "old_assertion": "--fs-text: clamp(16px, min(2.95vh, 1.68vw), 36px)",
+      "original_css_rule": "--fs-text: clamp(16px, min(2.7vh, 1.55vw), 32px);",
+      "old_assertion_passes_on_original": false
+    }
+  ]
+}

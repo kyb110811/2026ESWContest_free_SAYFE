@@ -1,0 +1,6 @@
+{
+  "_comment": "결선 시연 현장 구성(최종 2026-11-06). A=208동(굴착기 구역 · BTD700 '208 CHINA' 중국어), B=104동(Gas ESP32 설치 구역 · nRF BIG 0 '104 CHINA' 중국어 + BIG 1 '104 VIETNAM' 베트남어). Vision zone: 관측 로그 기준 CAM1·CAM2=A, CAM3=B (CAM3 굴착기 이벤트는 로그에 없음). 굴착기=해당 구역만, 폭발음·가스=Global Emergency(전 구역 3출력). languages 는 그 건물의 '구역 이벤트' 계획입니다.",
+  "A": {"building": "208동", "languages": ["zh"]},
+  "B": {"building": "104동", "languages": ["zh", "vi"]},
+  "event_sites": {"GAS": "B"}
+}

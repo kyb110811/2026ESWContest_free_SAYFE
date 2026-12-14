@@ -1,0 +1,53 @@
+================================================================================
+NLLB EXECUTION MODE BENCHMARK
+================================================================================
+
+[SEQUENTIAL]
+Completed : 50/50
+Total     : 36.5776 sec
+Mean      : 0.7315 sec
+P50       : 0.6998 sec
+P95       : 1.0322 sec
+CPU Mean  : 8.0%
+CPU Peak  : 27.0%
+GPU Mean  : 95.78%
+GPU Peak  : 98.0%
+RAM Peak  : 3713.0 MB
+SWAP Peak : 442.0 MB
+OOM       : False
+
+[BATCH]
+Completed : 50/50
+Total     : 24.5034 sec
+Mean      : 0.49 sec
+P50       : 0.4523 sec
+P95       : 0.6809 sec
+CPU Mean  : 7.21%
+CPU Peak  : 23.8%
+GPU Mean  : 96.01%
+GPU Peak  : 99.0%
+RAM Peak  : 3686.0 MB
+SWAP Peak : 442.0 MB
+OOM       : False
+
+[PARALLEL]
+Completed : 50/50
+Total     : 34.6522 sec
+Mean      : 0.693 sec
+P50       : 0.6605 sec
+P95       : 0.994 sec
+CPU Mean  : 15.54%
+CPU Peak  : 32.8%
+GPU Mean  : 92.93%
+GPU Peak  : 99.0%
+RAM Peak  : 3699.0 MB
+SWAP Peak : 442.0 MB
+OOM       : False
+
+[PARALLEL OVERLAP]
+max_active_batches >= 2 : 50/50
+Mean overlap estimate    : 0.6385 sec
+
+NOTE:
+- max_active_batches >= 2이면 CTranslate2 worker 관점에서 동시 batch 실행이 관찰됨.
+- tegrastats 로그와 jtop 화면을 함께 확인해 GPU/RAM 사용을 교차 검증할 것.

@@ -1,0 +1,24 @@
+{
+  "source": "/home/user/SAYFE_ZONE_ROUTING_DEV_20261105",
+  "copy": "/home/user/SAYFE_WATCHDOG_RECOVERY_DEV_20261106/source",
+  "verified_at": "2026-11-06T04:06:20.531169+09:00",
+  "files": 2085,
+  "directories": 324,
+  "symlinks": {
+    "venv_gpu": "/home/user/construction_safety/venv_gpu",
+    "models/nllb_tokenizer": "/home/user/construction_safety/models/nllb_tokenizer"
+  },
+  "file_bytes": 101108801,
+  "original_changes": [],
+  "copy_differences": [],
+  "comparison": "SHA-256 file contents, entry types, symlink targets, modes, and mtime_ns",
+  "final_preservation_check_at": "2026-11-06T04:12:03.150155+09:00",
+  "original_differences_from_baseline": [],
+  "copy_differences_from_baseline": [],
+  "planning_artifacts": [
+    "README.md",
+    "DEVELOPMENT_PLAN.md"
+  ],
+  "implementation_changed": false,
+  "tests_run": false
+}

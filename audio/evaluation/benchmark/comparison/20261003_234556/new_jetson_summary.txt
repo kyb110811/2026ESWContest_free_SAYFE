@@ -1,0 +1,77 @@
+SAYFE OLD VS NEW JETSON - 50 SENTENCE COMPARISON
+========================================================================
+Result directory: /home/user/construction_safety/benchmark/comparison/20261003_234556
+Input: N01-N20 and J01-J30 (50 WAVs)
+Old E2E successful: 50/50
+New E2E successful: 41/50
+New failures/blocks: 9/50
+
+Metric definitions
+- Raw CER = STT 원문과 정답의 글자 단위 오류율
+- Corrected CER = 현장용어/오인식 보정 이후 글자 단위 오류율
+- Raw WER = STT 원문과 정답의 단어 단위 오류율
+- Corrected WER = 보정 이후 단어 단위 오류율
+- P50 = 전체 측정값의 절반이 이 시간 이내 처리됨
+- P95 = 전체 측정값의 95%가 이 시간 이내 처리됨
+- ZH First Audio = WAV 입력부터 중국어 첫 TTS PCM 준비까지
+- VI First Audio = WAV 입력부터 베트남어 첫 TTS PCM 준비까지
+- Both Languages Ready = 두 언어 모두 첫 PCM이 준비될 때까지
+- E2E Complete = WAV 입력부터 ZH/VI TTS 전체 생성 완료까지
+- Initial Safety Pass = fallback 전 NLLB 원 번역의 Guard 통과
+- Fallback Count = 안전 의미 보강용 fallback 사용 문장 수
+- Final Safety Pass = 최종 ZH/VI 결과의 Guard 통과
+- CPU/GPU/RAM/SWAP = benchmark 중 시스템 전체 자원 사용량
+
+[Speed]
+Metric | Old | New | Difference | Improvement
+STT MEAN | 0.6335s | 0.6205s | -0.0130s | +2.06% latency reduction
+STT P50 | 0.6129s | 0.6264s | +0.0135s | -2.20% latency reduction
+STT P95 | 0.7202s | 0.7424s | +0.0222s | -3.08% latency reduction
+Translation MEAN | 0.5207s | 0.3919s | -0.1288s | +24.73% latency reduction
+Translation P50 | 0.4570s | 0.3712s | -0.0857s | +18.76% latency reduction
+Translation P95 | 0.7029s | 0.5515s | -0.1514s | +21.54% latency reduction
+Parallel TTS MEAN | 1.8470s | 1.4625s | -0.3846s | +20.82% latency reduction
+Parallel TTS P50 | 1.8571s | 1.4618s | -0.3953s | +21.28% latency reduction
+Parallel TTS P95 | 2.2741s | 1.7623s | -0.5118s | +22.51% latency reduction
+ZH First Audio MEAN | 2.7043s | 2.2985s | -0.4058s | +15.01% latency reduction
+ZH First Audio P50 | 2.6382s | 2.2603s | -0.3779s | +14.32% latency reduction
+ZH First Audio P95 | 3.1675s | 2.6268s | -0.5406s | +17.07% latency reduction
+VI First Audio MEAN | 2.6766s | 2.2065s | -0.4701s | +17.56% latency reduction
+VI First Audio P50 | 2.5914s | 2.2453s | -0.3462s | +13.36% latency reduction
+VI First Audio P95 | 3.2362s | 2.6584s | -0.5778s | +17.85% latency reduction
+Both Languages Ready MEAN | 2.8062s | 2.3196s | -0.4866s | +17.34% latency reduction
+Both Languages Ready P50 | 2.7434s | 2.2903s | -0.4530s | +16.51% latency reduction
+Both Languages Ready P95 | 3.2668s | 2.6649s | -0.6019s | +18.43% latency reduction
+E2E Complete MEAN | 3.0016s | 2.4763s | -0.5254s | +17.50% latency reduction
+E2E Complete P50 | 2.9180s | 2.4090s | -0.5090s | +17.44% latency reduction
+E2E Complete P95 | 3.6798s | 2.9974s | -0.6824s | +18.54% latency reduction
+
+[Accuracy]
+Metric | Old | New | Change
+Raw CER | 4.88% | 4.56% | -0.33 percentage points
+Corrected CER | 1.76% | 0.77% | -1.00 percentage points
+Raw WER | 18.73% | 20.83% | +2.10 percentage points
+Corrected WER | 12.03% | 11.74% | -0.29 percentage points
+Initial Safety Pass | 14/50 (28.0%) | 9/50 (18.0%) | 
+Fallback Count | 36 | 31 | -5.0
+Final Safety Pass | 50/50 (100.0%) | 39/50 (78.0%) | 
+
+[Resources]
+Metric | Old | New
+CPU Mean | 50.33958904109589 % | 48.055197792088315 %
+CPU Peak | 100.0 % | 100.0 %
+GPU Mean | 30.69431117203564 % | 34.41984732824427 %
+GPU Peak | 99.0 % | 99.0 %
+RAM Peak | 6045.91015625 MB | 4639.03125 MB
+SWAP Peak | 469.0 MB | 0.0 MB
+OOM | False boolean | False boolean
+
+Comparison notes
+- Latency improvement is calculated only here as (old-new)/old*100.
+- CER/WER change is reported in percentage points, not relative accuracy improvement.
+- Translation semantic BLEU or other invented accuracy scores are not used.
+- Old STT accuracy, old Translation safety, and old E2E speed came from separate legacy runs.
+- New latency statistics include successful full E2E rows only; blocked rows remain in detailed CSVs.
+- Verified translations bypass NLLB, so they are excluded from New Initial NLLB Safety Pass denominator.
+- RF/ALSA/nRF5340/BTD700 transmission time is excluded.
+- Old OOM was hard-coded False; New retains the legacy-compatible field and records this limitation.

@@ -1,0 +1,15 @@
+SAFETY-AWARE TRANSLATION - 50 SENTENCES
+
+전체 문장 수       : 50
+Guard 검사 문장 수 : 39
+
+ZH Safety Pass     : 22/39 (56.41%)
+VI Safety Pass     : 28/39 (71.79%)
+Both Safety Pass   : 19/39 (48.72%)
+
+Mean latency       : 0.5017 sec
+Min latency        : 0.2551 sec
+Max latency        : 1.9023 sec
+
+ZH missing concepts: ['gas', 'no_entry', 'no_entry', 'no_entry', 'no_entry', 'hands_off', 'remove_flammable', 'electric_shock', 'keep_ventilation_on', 'ventilation', 'no_material_storage', 'no_entry', 'helmet', 'no_material_storage', 'no_entry', 'no_entry', 'no_touch']
+VI missing concepts: ['gas', 'gas', 'no_entry', 'hands_off', 'electric_shock', 'ventilation', 'no_material_storage', 'helmet', 'no_material_storage', 'no_entry', 'helmet']

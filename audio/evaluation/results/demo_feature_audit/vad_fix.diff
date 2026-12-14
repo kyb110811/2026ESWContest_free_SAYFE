@@ -1,0 +1,13 @@
+--- original/src/stt/vad_engine.py
++++ development/src/stt/vad_engine.py
+@@ -168,8 +168,9 @@
+                 print("VOICE START")
+ 
+                 triggered = True
++                # pre_roll already contains this start-event frame (even when
++                # configured preroll is zero); save it exactly once.
+                 recorded_frames = list(pre_roll)
+-                recorded_frames.append(raw)
+                 speech_ms = chunk_ms
+                 continue
+ 

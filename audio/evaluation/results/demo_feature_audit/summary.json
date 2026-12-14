@@ -1,0 +1,11 @@
+{
+  "audio_current_passed": 294,
+  "semantics_passed": 408,
+  "launcher_preflight_passed": 35,
+  "total_passed": 737,
+  "excluded_historical_or_outdated": 19,
+  "product_changes": [
+    "source/src/stt/vad_engine.py"
+  ],
+  "limits": "Isolated current-contract checks only; no actual model inference, microphone, BLE, USB, broadcast advertising or receiver listening checks."
+}

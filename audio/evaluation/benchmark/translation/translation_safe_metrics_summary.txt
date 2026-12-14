@@ -1,0 +1,17 @@
+SAFE NLLB TRANSLATION - 50 SENTENCES
+
+문장 수 : 50
+Mean : 0.5134 sec
+P50  : 0.4640 sec
+P95  : 0.7074 sec
+Min  : 0.2573 sec
+Max  : 1.8933 sec
+
+WARM 49
+Mean : 0.4852 sec
+P50  : 0.4638 sec
+P95  : 0.6966 sec
+Min  : 0.2573 sec
+Max  : 0.7977 sec
+
+Cold first inference : 1.8933 sec
